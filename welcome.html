@@ -1,2 +1,28 @@
 <!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Плохой Git, хороший Git</title>
-<style>body{margin:0;height:100svh;display:grid;place-items:center}img{width:100%;height:100%;max-height:100svh;object-fit:contain}</style><img src="brand.svg" alt="Плохой Git, хороший Git"></html>
+<style>body{margin:0;height:100svh;display:grid;place-items:center}svg{width:100%;height:100svh;display:block}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 248" role="img" aria-label="Плохой Git, хороший Git">
+<defs>
+ <linearGradient id="paper" x2="1" y2=".2"><stop stop-color="#fff"/><stop offset=".5" stop-color="#fff2e5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <linearGradient id="s" x2=".4" y2="1"><stop stop-color="#ffa872"/><stop offset=".55" stop-color="#ff542d"/><stop offset="1" stop-color="#bb290c"/></linearGradient>
+ <radialGradient id="fruit" cx=".32" cy=".2" r=".85"><stop stop-color="#ffdbaf"/><stop offset=".25" stop-color="#ff9563"/><stop offset=".7" stop-color="#ff5023"/><stop offset="1" stop-color="#c33714"/></radialGradient>
+ <radialGradient id="ink" cx=".3" cy=".2" r=".85"><stop stop-color="#9184f6"/><stop offset=".63" stop-color="#5447bb"/><stop offset="1" stop-color="#372485"/></radialGradient>
+ <g id="point"><circle r="19" fill="url(#fruit)"/><circle r="9" fill="#fff8eb"/></g>
+ <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#ffb89a"/></pattern>
+ <path id="line" d="M520 167 H582 C677 167 634 62 734 62 S788 167 890 167"/>
+</defs>
+<style>
+@keyframes hover{50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes pulse{0%{stroke-dashoffset:1}100%{stroke-dashoffset:-.235}}
+#mark{animation:hover 4s ease-in-out infinite}#light{animation:pulse 3.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="960" height="248" fill="url(#paper)"/>
+<path d="M450 15H911V224H490Z" fill="url(#dots)" opacity=".55"/>
+<g font-family="Arial, sans-serif" font-weight="900" font-size="66" letter-spacing="-3"><text x="32" y="110" fill="#25222e">Плохой Git,</text><text x="32" y="178" fill="#e44923">хороший Git</text></g>
+<g>
+<g fill="none" stroke-width="13" stroke-linecap="round"><path d="M520 167H890" stroke="#ff9e6d"/><use href="#line" stroke="#7465d5"/><path id="light" d="M520 167 H582 C677 167 634 62 734 62 S788 167 890 167" pathLength="1" stroke="#ffd3a2" stroke-dasharray=".085 1.15"/></g>
+<use href="#point" x="520" y="167"/><use href="#point" x="611" y="167"/><use href="#point" x="734" y="167"/><use href="#point" x="890" y="167"/>
+<circle r="19" cx="734" cy="62" fill="url(#ink)"/><circle cx="734" cy="62" r="9" fill="#fff"/>
+<g transform="translate(572 75)"><g id="mark"><g transform="rotate(-12)"><rect x="-40" y="-34" width="80" height="80" rx="19" fill="#bb381c"/><rect x="-40" y="-41" width="80" height="80" rx="19" fill="url(#s)"/><path d="M-15 -20V19M-15 6Q-15 -3 1 -3T16 -19" fill="none" stroke="#fff6de" stroke-width="7"/><g fill="#fff6de"><circle cx="-15" cy="-20" r="8"/><circle cx="-15" cy="19" r="8"/><circle cx="16" cy="-19" r="8"/></g></g></g></g>
+<path stroke="#ff8a4c" stroke-width="6" fill="none" stroke-linecap="round" d="M835 62l8 -15M852 77l18 -8M858 96l13 3"/>
+</g></svg>
+</html>

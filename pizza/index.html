@@ -1,29 +1,14 @@
 <!doctype html>
-<html lang="ru">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Практика Git</title>
-<link rel="stylesheet" href="style.css?v=4">
-<body>
-<main>
-<div id="snapshots" aria-label="Цена на каждом этапе"></div><div class="work">
-<section class="history panel">
-<div class="bar"><b>История</b><div id="refs"></div></div>
-<div id="canvas"><svg id="graph" role="img" aria-label="Граф коммитов"></svg><div id="labels"></div></div>
-<div id="detail" role="status"></div>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практика Git</title><link rel="stylesheet" href="studio.css">
+<body><main>
+<header><div><b>menu.txt</b><span id="state"></span></div><button id="mode" aria-expanded="false">Терминал</button></header>
+<section id="visual">
+<div id="snapshots"></div>
+<div class="history"><div id="canvas"><svg id="graph" aria-hidden="true"></svg><div id="labels"></div></div><div id="detail" aria-live="polite"></div></div>
+<pre id="file" hidden></pre>
 </section>
-<section class="shop panel">
-<div class="bar"><div role="group" aria-label="Вид файла"><button id="preview">Цена</button><button id="raw">menu.txt</button></div><small id="state"></small></div>
-<div id="front"><div class="prices" id="prices"></div></div>
-<div id="back" hidden><pre id="file"></pre><div id="edit"></div></div>
-</section>
-</div>
-<section id="task"><div id="progress"></div><div id="helptext"><div id="tip" aria-live="polite"></div></div><button id="action"></button></section>
-<details id="console"><summary>Ввести команду вручную</summary><section class="terminal">
-
-<div id="output" role="log"></div>
-<form id="shell"><label for="line">$</label><input id="line" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" placeholder="Команда Git" maxlength="140" aria-label="Команда Git"><button aria-label="Выполнить команду" title="Выполнить команду">OK</button></form>
-</section>
-</details></main>
-<script src="app.js?v=4"></script>
-</body></html>
+<section id="console" hidden><div id="output" role="log"></div>
+<form id="shell"><label for="line">$</label><input id="line" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" placeholder="Команда Git" maxlength="140" aria-label="Команда Git"><button>Выполнить</button></form></section>
+<footer><div id="tip" aria-live="polite"></div><div id="prices"></div><button id="action"></button></footer>
+</main><script src="app.js?v=7"></script></body></html>

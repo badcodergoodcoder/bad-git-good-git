@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s),el=(tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};
-let scene=0,repo,serial,selected,raw=false,history=[],pos=0,finished=new Set(),lastNode=null
+let scene=0,repo,serial,selected,raw=false,history=[],pos=0,lastNode=null
 const head=()=>repo.refs[repo.branch],current=()=>repo.commits[head()],money=p=>p+' ₽'
 const menu=p=>'Пепперони\n'+money(p)
 function write(msg,cls=''){let log=$('#output');log.append(el('div',cls,msg));log.scrollTop=log.scrollHeight}
@@ -35,40 +35,37 @@ function file(){
 }
 function edit(p){
  if(repo.work===p)return
- repo.work=p;raw=false;render();$('#task').scrollIntoView({block:'nearest'})
+ repo.work=p;raw=false;toggleTerminal(false)
 }
 function drawMenu(){
- $('#front').hidden=raw;$('#back').hidden=!raw
- $('#preview').setAttribute('aria-pressed',!raw);$('#raw').setAttribute('aria-pressed',raw)
- const dirty=repo.work!==repo.index,staged=repo.index!==current().price
- const state=$('#state');state.textContent=repo.conflict?'Конфликт':dirty?'Изменён':staged?'В индексе':'В коммите'
- state.style.setProperty('--dot',repo.conflict?'#e5411c':dirty?'#f3a132':staged?'#6385ce':'#39a77b')
- $('#file').textContent=file()
- if(repo.conflict&&repo.work===null){
-  $('#file').replaceChildren(...file().split('\n').map((line,i)=>el('span',i===2?'mine':i===4?'theirs':i===0?'':'marker',line)))
+ const state=$('#state')
+ state.textContent=repo.conflict?'Конфликт':scene===0?'':money(repo.work)
+ $('#file').hidden=!raw
+ $('.history').hidden=raw
+ if(raw){
+  $('#file').replaceChildren(...file().split('\n').map((line,i)=>el('span',i===2?'mine':i===4?'theirs':'',line)))
  }
- for(const target of [$('#prices'),$('#edit')]){
-  target.replaceChildren()
-  for(const p of [...new Set([...(scene===0?[600,650]:scene===3?[520,700]:[520,650]),...(repo.work?[repo.work]:[])])]){
-   let btn=el('button','',money(p));btn.setAttribute('aria-pressed',p===repo.work);btn.onclick=()=>edit(p);target.append(btn)
-  }
+ const prices=$('#prices')
+ prices.replaceChildren()
+ for(const p of scene===0?[600,650]:scene===3?[520,700]:[520,650]){
+  const btn=el('button','',money(p));btn.setAttribute('aria-pressed',p===repo.work);btn.onclick=()=>edit(p);prices.append(btn)
  }
 }
 function ancestors(id){let set=new Set();function walk(x){if(!set.has(x)){set.add(x);repo.commits[x].parents.forEach(walk)}}walk(id);return set}
 function drawGraph(){
  const box=$('#canvas'),svg=$('#graph'),labels=$('#labels')
  const oldTags=new Map([...labels.querySelectorAll('.tag')].map(t=>[t.textContent,[t.offsetLeft,t.offsetTop]]))
- const count=repo.commits.length,w=Math.max(box.clientWidth,88+(count-1)*50),h=box.clientHeight
- const lanes=repo.commits.some(c=>c.lane),pts=repo.commits.map((c,i)=>[44+(w-88)*i/(count-1),lanes?(c.lane?h-36:38):h*.46])
+ const count=repo.commits.length,w=Math.max(box.clientWidth,80+(count-1)*35),h=box.clientHeight
+ const lanes=repo.commits.some(c=>c.lane),pts=repo.commits.map((c,i)=>[44+(w-88)*i/(count-1),lanes?(c.lane?h-20:40):h*.54])
  svg.style.width=labels.style.width=w+'px';svg.setAttribute('viewBox','0 0 '+w+' '+h)
  let paths=''
- const col=l=>l?'#5278ce':'#f35730'
+ const col=l=>l?'#ff7139':'#007aff'
  labels.replaceChildren()
  for(const c of repo.commits){
   const [x,y]=pts[c.id]
   for(const p of c.parents){
    const [px,py]=pts[p],mid=(x+px)/2
-   paths+='<path class="'+(c.id===lastNode?'fresh':'')+'" d="M'+px+' '+py+' C'+mid+' '+py+' '+mid+' '+y+' '+x+' '+y+'" stroke="'+col(c.lane||repo.commits[p].lane)+'" stroke-width="4" fill="none" pathLength="1"/>'
+   paths+='<path class="'+(c.id===lastNode?'fresh':'')+'" d="M'+px+' '+py+' C'+mid+' '+py+' '+mid+' '+y+' '+x+' '+y+'" stroke="'+col(c.lane||repo.commits[p].lane)+'" stroke-width="3" fill="none" pathLength="1"/>'
   }
   const btn=el('button','node'+(head()===c.id?' current':'')+(selected===c.id?' selected':''))
   btn.style.cssText='left:'+x+'px;top:'+y+'px;--c:'+col(c.lane);btn.dataset.short=c.hash.slice(0,5)
@@ -93,12 +90,12 @@ function drawGraph(){
  }
  if(lastNode!==null)box.scrollLeft=Math.max(0,w-box.clientWidth)
  lastNode=null
- $('#refs').replaceChildren(el('small','','Вы в ветке'),el('span','',repo.branch))
+ 
  detail()
 }
 function detail(){
  let c=repo.commits[selected??head()]
- $('#detail').replaceChildren(el('strong','',c.hash),document.createTextNode(c.msg+' · '+money(c.price)))
+ $('#detail').replaceChildren(document.createTextNode(c.msg+' · '+money(c.price)))
 }
 function fail(t){throw new Error(t)}
 function clean(){if(repo.merging||repo.work!==repo.index||repo.index!==current().price)fail('Сначала завершите работу с menu.txt или начните сцену заново.')}
@@ -225,10 +222,6 @@ function goal(){
  if(r.index!==price||r.conflict)return [offset+2,r.conflict?'Подтвердите выбор.':'Подготовьте меню к коммиту.','git add menu.txt']
  return [offset+3,'Сохраните '+money(price)+' в истории.',scene===0?'git commit -m "Новая цена"':scene===1?'git commit -m "Скидка"':'git commit -m "Цена на субботу"']
 }
-function insert(cmd){
- $("#console").open=true
- $('#line').value=cmd;if(innerWidth>715)$('#line').focus({preventScroll:true});updateAction();$('#shell').scrollIntoView({block:'nearest'});$('#task').scrollIntoView({block:'nearest'})
-}
 function snapshot(){
  const strip=$('#snapshots')
  const before=[...strip.querySelectorAll('b')].map(n=>n.textContent)
@@ -241,46 +234,34 @@ function snapshot(){
    if(i)strip.append(el('span','','→'))
    item.append(value);strip.append(item)
    if(before[i]&&before[i]!==text&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-     value.animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'translateY(-3px)',color:'#8ce5b7'},{transform:'translateY(0)'}],{duration:520})
+     value.animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'translateY(-3px)',color:'#0071e3'},{transform:'translateY(0)'}],{duration:520})
    }
  })
 }
-function updateAction(){
- const cmd=goal()[2],btn=$('#action')
- if(!cmd.startsWith('git '))return
- btn.replaceChildren(el('span','',cmd));btn.title='Выполнить команду'
- btn.onclick=()=>{if($('#console').open&&$('#line').value.trim()&&$('#line').value.trim()!==cmd){insert(cmd);return}$('#line').value='';run(cmd)}
-
-}
-$('#line').oninput=updateAction
 function render(){
  snapshot()
- drawMenu();if(scene)drawGraph()
- const [step,tip,act,value]=goal(),total=[3,5,1,4][scene]
- if(act==='next')finished.add(scene);else finished.delete(scene)
- $('#progress').textContent=step?step+' из '+total:act==='next'?'Готово':'Подсказка'
+ drawMenu()
+ if(scene&&!raw&&$('#console').hidden)drawGraph()
+ const [,tip,act]=goal()
  $('#tip').textContent=tip
+ const price=act==='price'
+ $('#prices').hidden=!price
  const btn=$('#action')
- btn.className='';btn.removeAttribute('title')
- btn.hidden=act==='price'
- if(act==='price'){btn.textContent='К меню';btn.onclick=()=>{const target=$(raw?'#edit button':'#prices button');target.scrollIntoView({block:'center'});target.focus();flash(raw?'#edit':'#prices')}}
- else if(act==='next'){btn.textContent=scene===3?'К началу':'Дальше';btn.onclick=()=>navigate((scene+1)%4)}
- else if(act==='reset'){btn.hidden=true}
- else{btn.className='command';updateAction()}
+ btn.hidden=!act.startsWith('git ')
+ btn.textContent=btn.hidden?'':act
+ btn.onclick=()=>{if(!$('#console').hidden)toggleTerminal(false);run(act)}
 }
-const saved=new Map()
-function navigate(i){
- if(i===scene)return
- saved.set(scene,{repo,history,serial,raw,log:$('#output').innerHTML,input:$('#line').value})
- const prev=saved.get(i);start(i)
- if(prev){repo=prev.repo;serial=prev.serial;history=prev.history;pos=history.length;raw=prev.raw;$('#output').innerHTML=prev.log;$('#line').value=prev.input;render();$('#output').scrollTop=$('#output').scrollHeight}
- window.scrollTo(0,0)
+function toggleTerminal(open){
+ $('#console').hidden=!open
+ $('#visual').hidden=open
+ $('#mode').textContent=open?'К упражнению':'Терминал'
+ $('#mode').setAttribute('aria-expanded',open)
+ if(open){$('#line').focus({preventScroll:true});$('#output').scrollTop=$('#output').scrollHeight}
+ else render()
 }
-
-$('#line').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();pos=Math.max(0,Math.min(history.length,pos+(e.key==='ArrowUp'?-1:1)));e.target.value=history[pos]??'';updateAction()}}
-$('#shell').onsubmit=e=>{e.preventDefault();const t=$('#line').value;$('#line').value='';run(t);if(innerWidth<=715){$('#line').blur();const a=goal()[2];if(a==='price')$(raw?'#edit':'#prices').scrollIntoView({block:'center'});else $('#task').scrollIntoView({block:'nearest'})}else $('#line').focus({preventScroll:true})}
-$('#preview').onclick=()=>{raw=false;drawMenu()}
-$('#raw').onclick=()=>{raw=true;drawMenu()}
+$('#mode').onclick=()=>toggleTerminal($('#console').hidden)
+$('#line').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();pos=Math.max(0,Math.min(history.length,pos+(e.key==='ArrowUp'?-1:1)));e.target.value=history[pos]??''}}
+$('#shell').onsubmit=e=>{e.preventDefault();const t=$('#line').value;$('#line').value='';run(t);if(raw)toggleTerminal(false)}
 const initial=['commit','branch','merge','conflict'].indexOf(location.hash.slice(1))
 start(Math.max(0,initial))
-new ResizeObserver(()=>{if(scene)drawGraph();$('#action').hidden=goal()[2]==='price'}).observe($('#canvas'))
+new ResizeObserver(()=>{if(scene&&!raw&&$('#canvas').clientWidth)drawGraph()}).observe($('#canvas'))

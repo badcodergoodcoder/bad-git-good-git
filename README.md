@@ -10,7 +10,7 @@
 
 [Первый коммит](https://badcodergoodcoder.github.io/bad-git-good-git/pizza/#commit) · [Ветки](https://badcodergoodcoder.github.io/bad-git-good-git/pizza/#branch) · [Слияние](https://badcodergoodcoder.github.io/bad-git-good-git/pizza/#merge) · [Конфликт](https://badcodergoodcoder.github.io/bad-git-good-git/pizza/#conflict)
 
-Тренажёр моделирует работу Git с одним файлом. Все изменения живут во вкладке браузера. Команды можно вводить с клавиатуры или выбирать из подсказок.
+Тренажёр моделирует работу Git с одним файлом. Все изменения живут во вкладке браузера. Команды можно вводить с клавиатуры или запускать нажатием.
 
 ## Попробуйте сами
 
