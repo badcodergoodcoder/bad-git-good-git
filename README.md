@@ -21,3 +21,5 @@
 Для локального запуска откройте `index.html` в браузере. Сборка не требуется.
 
 [Плохой программист, хороший программист](https://t.me/badcodergoodcoder) · [VK](https://vk.ru/club244602508)
+
+Фото [Линуса Торвальдса](https://commons.wikimedia.org/wiki/File:Linus_Torvalds_(cropped).jpg) · автор неизвестен · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · файл с Wikimedia Commons без дополнительных изменений.
