@@ -39,3 +39,47 @@ form{margin:4px 12px 12px;border:1px solid #474751;background:#303039;min-height
 #task{scroll-margin-bottom:14px}#refs small{font:12px system-ui}
 @media(min-width:716px){header{height:62px}nav{margin-top:14px}h1{margin:12px 0 6px;font-size:clamp(30px,4vw,40px)}#story{margin-bottom:16px;max-width:900px;font-size:16px}#task{margin-top:13px;padding:12px 16px}#action.command{max-width:39%}}
 @media(max-width:715px){#helptext{flex-basis:70%}#action.command{flex-direction:row;flex-wrap:wrap;column-gap:14px}#task{align-items:flex-start}}
+
+/* One exercise at a time */
+main{max-width:890px}
+header{padding-block:10px}
+#chapters, #console{margin:12px 0;font-size:14px;color:#675c59}
+summary{cursor:pointer;width:fit-content;padding:5px}
+#console summary{margin:auto}
+#story,.ingredients,.art:after,.termbar span{display:none}
+.intro h1{font-size:clamp(23px,4vw,30px);margin:0}
+.intro{margin:10px 0 18px}
+.work{grid-template-columns:minmax(0,1.5fr) minmax(285px,1fr);grid-template-rows:auto;align-items:center}
+.history{height:242px}
+.shop{grid-row:auto}
+.art{height:95px;min-height:0;flex:none}
+.product{padding:10px 14px}
+.product h2,.product strong{font-size:18px}
+.prices{padding:0 12px 12px}
+#snapshots{display:none}
+[data-scene="0"] main{max-width:610px}
+[data-scene="0"] .work{display:block}
+[data-scene="0"] .history{display:none}
+[data-scene="0"] #snapshots{display:flex;margin:0 0 14px;padding:14px;border-radius:15px;background:#fff3eb;color:#422e26}
+#snapshots b,#snapshots span{color:#be4017}
+#task{align-items:center}
+.terminal{height:200px}
+@media(max-width:715px){.work{gap:8px}.shop,.history{width:100%}.history{height:215px}.art{height:75px}#task{margin-top:8px;padding:10px}#snapshots div{flex-direction:column}.intro{margin:4px 0 12px}#chapters{margin:5px 0}.logo b{font-size:14px}}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0}
+#reset, #chapters summary, #console summary{font:500 14px system-ui;color:#655e63}
+#reset{padding:7px}
+#console summary,#chapters summary{margin:0}
+#chapters,#console{margin:6px 0}
+.shop{min-height:0;height:auto}
+#front .prices{padding:16px}
+#prices button[aria-pressed=true],#edit button[aria-pressed=true]{background:#bd3817;color:white;border-color:#bd3817}
+#action.command{background:#bc3917;color:white;white-space:normal;overflow-wrap:anywhere;max-width:100%;padding:12px 15px}
+#action.command span{color:white}
+#action.command:hover{background:#972c12}
+.history .bar{min-height:40px}
+#canvas{background:#fff}
+#guide{color:#eee}
+#close{font-size:14px}
+#task{margin-bottom:14px}
+@media(min-width:716px){.work{grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr)}.shop{align-self:stretch;justify-content:center}.shop .bar{justify-content:space-between}#front{flex:0;margin:auto 0}#prices button{height:60px;font-size:18px}}
+@media(max-width:715px){.intro h1{font-size:21px}#task{gap:8px}#action.command{width:100%}#tip{font-size:15px}#front .prices{padding:10px}}

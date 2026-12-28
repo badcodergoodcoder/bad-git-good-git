@@ -1,57 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s),el=(tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};
-const icons={
-book:'M12 6Q8 3 2 5V20Q7 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
-reset:'M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10',close:'M5 5L19 19M5 19L19 5',
-term:'M4 6L10 12L4 18M12 18H20',clear:'M3 6H21M9 6V3H15V6M6 7L7 21H17L18 7M10 11V17M14 11V17',
-branch:'M6 3V15M6 15C6 8 18 15 18 8M3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M15 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
-eye:'M2 12Q12 -3 22 12Q12 27 2 12M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
-file:'M5 2H14L19 7V22H5ZM13 2V8H19M8 12H16M8 16H14',
-enter:'M20 5V15H4L10 9M4 15L10 21'};
-function icon(name){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>'}
-document.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
-$('#guide').setAttribute('aria-label','Команды Git');
-function pizza(){
- let seed=87;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
- const dots=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
- const pt=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
- function round(r,k){return 'M'+dots(100,i=>pt(r+k*(.6*Math.sin(i*.44)+.4*Math.cos(i*.69)+.14*rand()),i*Math.PI/50).join(',')+' ')+'Z'}
- function speck(n,r,palette,size){return dots(n,()=>{const [x,y]=pt(Math.sqrt(rand())*r,rand()*6.28);return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(.3+rand()*size)+'" ry="'+(.4+rand()*size*.75)+'" fill="'+palette[Math.floor(rand()*palette.length)]+'"/>'})}
- function at(id,x,y,a,s=1){return '<use href="#'+id+'" transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"/>'}
- const crust=round(109,3.2);
- $('#art').innerHTML=`<svg viewBox="0 0 374 260" aria-label="Пицца пепперони" role="img">
- <defs>
- <radialGradient id="bread" cx=".48" cy=".45" r=".55"><stop offset=".65" stop-color="#e77f21"/><stop offset=".83" stop-color="#ffb146"/><stop offset=".91" stop-color="#ffcc73"/><stop offset="1" stop-color="#cc6218"/></radialGradient>
- <linearGradient id="cheese" x2=".6" y2="1"><stop stop-color="#fff097"/><stop offset="1" stop-color="#ffb73f"/></linearGradient>
- <linearGradient id="sausage" x2=".5" y2="1"><stop stop-color="#ff7144"/><stop offset="1" stop-color="#cf2213"/></linearGradient>
- <linearGradient id="basil" x2=".2" y2="1"><stop stop-color="#9abf39"/><stop offset="1" stop-color="#197338"/></linearGradient>
- <g id="green"><path d="M-18 0Q-3 -22 19 0Q-1 18 -18 0" fill="#65411e" opacity=".26" transform="translate(0 3)"/><path d="M-18 0Q-3 -22 19 0Q-1 18 -18 0" fill="url(#basil)"/><path d="M-18 0Q-3 -22 19 0Q-1 -4 -18 0" fill="#b6d451" opacity=".45"/><path d="M-20 1Q-2 -4 13 0M-6 -1L0 -7M1 -1L7 4" fill="none" stroke="#d7e580" stroke-width="1"/></g>
- <g id="salami"><circle r="18" cy="3" fill="#ae3c0d" opacity=".45"/><circle r="17" cy="1.8" fill="#992518"/><circle r="17" fill="url(#sausage)" stroke="#bc3216" stroke-width="1.1"/><circle r="15" fill="none" stroke="#fc8044" stroke-width=".7"/>${speck(23,14,['#ffb364','#ff8053','#be351c','#e64221'],1.4)}</g>
- <filter id="soft" x="-50%" width="200%" y="-100%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
- </defs>
- <g fill="none" stroke="#eb743f" stroke-width="3.5" stroke-linecap="round"><path d="M47 86l12 7M62 72l7 12M42 106l11 1M308 180l12 2M302 191l10 9"/></g>
- <ellipse cx="187" cy="203" rx="102" ry="27" fill="#b75517" opacity=".23" filter="url(#soft)"/>
- <g id="pie"><g transform="translate(187 120) rotate(-12) scale(1.06 .89)">
- <path d="${crust}" transform="translate(-3 11)" fill="#b9531c"/><path d="${crust}" transform="translate(-1 7)" fill="#da7523"/>
- <path d="${crust}" fill="url(#bread)"/>
- ${dots(95,i=>{let [x,y]=pt(96+rand()*10,i*.33);return '<ellipse transform="translate('+x+' '+y+') rotate('+i*19+')" rx="'+(.6+rand()*3)+'" ry="1.25" opacity=".6" fill="'+(i%2?'#aa4917':'#ffe48c')+'"/>'})}
- <path d="${round(94,4)}" fill="#da4119"/><path d="${round(90,5)}" fill="url(#cheese)"/>
- ${speck(175,86,['#ff9828','#ffdf6e','#fff5ad','#f27c19'],4)}
- ${dots(8,i=>'<path transform="rotate('+i*45+')" d="M0 0L0 108" stroke="#ad441b" stroke-width="1.4" opacity=".47"/>')}
- ${dots(8,i=>at('salami',...pt(71,i*.7854+.39),i*39,1+rand()*.13))}
- ${dots(4,i=>at('salami',...pt(35,i*1.571+.44),i*57,.96))}
- ${dots(8,i=>at('green',...pt(53+rand()*13,i*.7854),i*42+20,.55+rand()*.21))}
- ${at('green',0,-2,120,.82)}${at('green',10,8,31,.6)}
- </g></g><g id="leaf">${at('green',50,183,-47,1.03)}${at('green',72,189,-18,.64)}${at('green',312,43,144,.87)}${at('green',333,56,37,.53)}</g>
- <g id="discount" transform="translate(284 62) rotate(11)" visibility="hidden"><path d="${round(33,3)}" fill="#e74c27" stroke="#fff" stroke-width="3"/><text y="6" font-size="17" fill="white" font-weight="800" text-anchor="middle">−20%</text></g></svg>`
-}
-pizza()
-const scenes=[
- ['Коммит','Новая цена в меню','Сыр подорожал. Нажмите 650 ₽ под пиццей, чтобы изменить цену в файле menu.txt. Потом сохраним эту версию меню в истории проекта.'],
- ['Ветки','Скидка на выходные','Сегодня пепперони стоит 650 ₽, а завтра будет стоить 520 ₽. Как подготовить субботнее меню, чтобы сегодня покупатели всё ещё видели старую цену?'],
- ['Слияние','Суббота, пиццерия открылась','Уже суббота, а в основном меню по-прежнему 650 ₽. В ветке weekend цена уже правильная. Давайте перенесём её в main, не редактируя файл ещё раз.'],
- ['Конфликт','Одна пицца, две цены','А если бы в пятницу коллега успел поднять цену до 700 ₽ в main? А мы уже пообещали покупателям пиццу за 520 ₽ в субботу. Попробуйте объединить ветки и оставить обещанную цену.']
-]
+const scenes=[['Коммит','Новая цена'],['Ветки','Скидка на выходные'],['Слияние','Слияние веток'],['Конфликт','Две цены в одном меню']]
 const actions=[
  ['git status','Проверить состояние файла и индекса'],
  ['git diff','Сравнить файл с тем, что уже в индексе'],
@@ -78,7 +27,7 @@ function create(price,msg,parents=[],lane=0){
  repo.commits.push({price,msg,parents,lane,hash,id});lastNode=id;return id
 }
 function start(i){
- scene=i;serial=0;history=[];pos=0;selected=null;raw=false
+ document.body.dataset.scene=i;$("#chapters").open=false;scene=i;serial=0;history=[];pos=0;selected=null;raw=false
  repo={branch:'main',commits:[],refs:{main:0},merging:null,conflict:false}
  const a=create(550,'Добавить пепперони')
  repo.refs.main=create(600,'Обновить меню',[a])
@@ -86,9 +35,9 @@ function start(i){
  if(i>=2)repo.refs.weekend=create(520,'Скидка на выходные',[2],1)
  if(i===3)repo.refs.main=create(700,'Поднять цену до 700 ₽',[2])
  repo.work=repo.index=current().price
- $('h1').textContent=scenes[i][1];$('#story').textContent=scenes[i][2]
+ $('h1').textContent=scenes[i][1]
  $('#output').replaceChildren();$('#line').value=''
- write('git status','cmd');status();render()
+ render()
 }
 function status(){
  const r=repo
@@ -105,7 +54,7 @@ function file(){
 }
 function edit(p){
  if(repo.work===p)return
- repo.work=p;raw=false;render();$('#price').classList.add('popping');$('#task').scrollIntoView({block:'nearest'})
+ repo.work=p;raw=false;render();$('#task').scrollIntoView({block:'nearest'})
 }
 function drawMenu(){
  $('#front').hidden=raw;$('#back').hidden=!raw
@@ -117,13 +66,9 @@ function drawMenu(){
  if(repo.conflict&&repo.work===null){
   $('#file').replaceChildren(...file().split('\n').map((line,i)=>el('span',i===2?'mine':i===4?'theirs':i===0?'':'marker',line)))
  }
- $('#price').textContent=repo.work===null?'?':money(repo.work)
- $('#price').classList.remove('popping');void $('#price').offsetWidth
- $('#discount').setAttribute('visibility',repo.work===520&&scene!==3?'visible':'hidden')
  for(const target of [$('#prices'),$('#edit')]){
   target.replaceChildren()
-  if(target.id==='edit'&&repo.conflict)target.append(el('p','',repo.work===null?'Выберите цену, которая останется в меню.':'Сохраните выбранный вариант в индексе.'))
-  for(const p of [520,600,650,700]){
+  for(const p of [...new Set([...(scene===0?[600,650]:scene===3?[520,700]:[520,650]),...(repo.work?[repo.work]:[])])]){
    let btn=el('button','',money(p));btn.setAttribute('aria-pressed',p===repo.work);btn.onclick=()=>edit(p);target.append(btn)
   }
  }
@@ -297,7 +242,7 @@ function goal(){
  let price=scene===0?650:520,offset=scene===0?0:1
  if(!r.merging&&!dirty&&!staged&&current().price===price){
 
-  if(scene===0)return done('Теперь во всех трёх местах по 650 ₽. Нажмите на предыдущую точку в истории, чтобы увидеть старую цену.')
+  if(scene===0)return done('Теперь во всех трёх местах по 650 ₽. В начале было 600 ₽. Теперь новая цена сохранена в истории.')
  }
  if(scene===1&&other.price===520&&r.branch==='main'&&!dirty&&!staged)return done('В main по-прежнему 650 ₽. Цена 520 ₽ сохранилась в weekend.')
  if(r.work!==price){
@@ -314,6 +259,7 @@ function goal(){
  return [offset+3,r.merging?'Git принял ваш выбор. Завершите слияние коммитом. Обе версии останутся в истории.':'Теперь в индексе '+money(r.index)+'. Команда git commit сохранит эту версию в истории. В кавычках после -m напишите, что изменилось.',scene===0?'git commit -m "Новая цена"':scene===1?'git commit -m "Скидка"':'git commit -m "Цена на субботу"']
 }
 function insert(cmd){
+ $("#console").open=true
  $('#line').value=cmd;if(innerWidth>715)$('#line').focus({preventScroll:true});updateAction();$('#shell').scrollIntoView({block:'nearest'});$('#task').scrollIntoView({block:'nearest'})
 }
 function snapshot(){
@@ -335,35 +281,30 @@ function snapshot(){
 function updateAction(){
  const cmd=goal()[2],btn=$('#action')
  if(!cmd.startsWith('git '))return
- const ready=$('#line').value.trim()===cmd
- const label=ready?'Выполнить ↵':'Вставить в терминал'
- btn.replaceChildren(el('span','',cmd),el('small','',label))
- btn.title=label
- btn.onclick=()=>ready?$('#shell').requestSubmit():insert(cmd)
+ btn.replaceChildren(el('span','',cmd));btn.title='Выполнить команду'
+ btn.onclick=()=>{if($('#console').open&&$('#line').value.trim()&&$('#line').value.trim()!==cmd){insert(cmd);return}$('#line').value='';run(cmd)}
+
 }
 $('#line').oninput=updateAction
-$('#why').onclick=()=>{
- const box=dialog('Как это работает?')
- const info=[
- ['Файл, индекс и коммит','Файл показывает цену, которую вы сейчас редактируете. В индексе лежит копия для следующего коммита. Коммит сохраняет подготовленный снимок проекта в истории.','Попробуйте после git add изменить цену ещё раз. Из трёх чисел поменяется только первое. Чтобы подготовить новую цену, снова выполните git add.'],
- ['Зачем две ветки','Ветка указывает на конкретный коммит. Сразу после создания weekend обе метки стоят у одной точки. Когда вы сделаете коммит в weekend, вперёд переместится только её метка.','Команда git switch main вернёт в файл версию из main. Чтобы снова увидеть скидку, выполните git switch weekend.'],
- ['Что такое Fast-forward','В main нет новых коммитов с тех пор, как появилась ветка weekend. Поэтому Git может просто передвинуть main вперёд по той же истории.','Перед слиянием проверьте, в какой вы ветке. В команду git merge вписывают имя той ветки, откуда берут изменения.'],
- ['Как прочитать конфликт','HEAD обозначает текущую версию. Между <<<<<<< HEAD и ======= записана цена из main. Между ======= и >>>>>>> weekend находится цена из weekend.','В настоящем файле нужно оставить нужную цену и убрать служебные строки. Здесь это делает кнопка с ценой. Затем выполните git add и git commit.']
- ][scene]
- box.append(el('b','',info[0]),el('p','',info[1]),el('p','',info[2]),el('p','','Команду можно напечатать или вставить из подсказки. Для запуска нажмите Enter или оранжевую кнопку со стрелкой.'))
-}
 function render(){
  snapshot()
- drawMenu();drawGraph()
+ drawMenu();if(scene)drawGraph()
  const [step,tip,act,value]=goal(),total=[3,5,1,4][scene]
  if(act==='next')finished.add(scene);else finished.delete(scene)
  $('#progress').textContent=step?step+' из '+total:act==='next'?'Готово':'Подсказка'
- $('#tip').textContent=tip
+ const prompts={
+ 'git switch -c weekend':'Подготовьте скидку в отдельной ветке.',
+ 'git merge weekend':scene===3?'Сравните обе цены.':'Перенесите скидку в main.',
+ 'git switch main':'Проверьте цену в main.',
+ 'git add menu.txt':repo.conflict?'Подтвердите выбор.':'Подготовьте меню к коммиту.'
+ }
+ $('#tip').textContent=act==='next'?['Цена 650 ₽ сохранена.','В main осталось 650 ₽. В weekend теперь 520 ₽.','Теперь и в main цена 520 ₽.','Конфликт решён. Итоговая цена 520 ₽.'][scene]:
+ act==='price'?'Выберите '+money(value)+'.':act.startsWith('git commit ')?'Сохраните '+money(repo.index)+' в истории.':prompts[act]||tip
  const btn=$('#action')
  btn.className='';btn.removeAttribute('title')
- btn.hidden=act==='price'&&innerWidth>715
+ btn.hidden=act==='price'
  if(act==='price'){btn.textContent='К меню';btn.onclick=()=>{const target=$(raw?'#edit button':'#prices button');target.scrollIntoView({block:'center'});target.focus();flash(raw?'#edit':'#prices')}}
- else if(act==='next'){btn.textContent=scene===3?'К началу':'Дальше →';btn.onclick=()=>navigate((scene+1)%4)}
+ else if(act==='next'){btn.textContent=scene===3?'К началу':'Дальше';btn.onclick=()=>navigate((scene+1)%4)}
  else if(act==='reset'){btn.textContent='Сначала';btn.onclick=reset}
  else{btn.className='command';updateAction()}
  document.querySelectorAll('nav button').forEach((n,i)=>{n.setAttribute('aria-current',scene===i);n.classList.toggle('done',finished.has(i)&&i!==scene);n.firstChild.textContent=finished.has(i)&&i!==scene?'✓':i+1})
@@ -374,7 +315,7 @@ function navigate(i){
  saved.set(scene,{repo,history,serial,raw,log:$('#output').innerHTML,input:$('#line').value})
  const prev=saved.get(i);start(i)
  if(prev){repo=prev.repo;serial=prev.serial;history=prev.history;pos=history.length;raw=prev.raw;$('#output').innerHTML=prev.log;$('#line').value=prev.input;render();$('#output').scrollTop=$('#output').scrollHeight}
- $('nav').scrollIntoView({block:'nearest'})
+ window.scrollTo(0,0)
 }
 function dialog(title){$('#dialogtitle').textContent=title;$('#content').replaceChildren();$('#modal').showModal();return $('#content')}
 function guide(){
@@ -400,4 +341,4 @@ $('#preview').onclick=()=>{raw=false;drawMenu()}
 $('#raw').onclick=()=>{raw=true;drawMenu()}
 const initial=['commit','branch','merge','conflict'].indexOf(location.hash.slice(1))
 start(Math.max(0,initial))
-new ResizeObserver(()=>{drawGraph();$('#action').hidden=goal()[2]==='price'&&innerWidth>715}).observe($('#canvas'))
+new ResizeObserver(()=>{if(scene)drawGraph();$('#action').hidden=goal()[2]==='price'}).observe($('#canvas'))
