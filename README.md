@@ -1,0 +1,23 @@
+[![Плохой Git, хороший Git](brand.svg)](https://badcodergoodcoder.github.io/bad-git-good-git/)
+
+<p align="center"><a href="https://badcodergoodcoder.github.io/bad-git-good-git/"><b>Открыть галерею</b></a>　·　<a href="https://stepik.org/course/313844/promo">Курс на Stepik</a>　·　<a href="https://badcodergoodcoder.github.io/bad-git-good-git/lab.html#cheat">Шпаргалка</a></p>
+
+## Пиццерия «Ветка»
+
+В пятницу пепперони стоит 650 ₽, в субботу будет 520 ₽. Как подготовить скидку сегодня и не поменять цену раньше времени?
+
+[![Открыть тренажёр](preview.png)](https://badcodergoodcoder.github.io/bad-git-good-git/pizza/#branch)
+
+[Первый коммит](https://badcodergoodcoder.github.io/bad-git-good-git/pizza/#commit) · [Ветки](https://badcodergoodcoder.github.io/bad-git-good-git/pizza/#branch) · [Слияние](https://badcodergoodcoder.github.io/bad-git-good-git/pizza/#merge) · [Конфликт](https://badcodergoodcoder.github.io/bad-git-good-git/pizza/#conflict)
+
+Тренажёр моделирует работу Git с одним файлом. Все изменения живут во вкладке браузера. Команды можно вводить с клавиатуры или выбирать из подсказок.
+
+## Попробуйте сами
+
+* [Что запомнит Git, если поменять файл после git add?](https://badcodergoodcoder.github.io/bad-git-good-git/lab.html#index)
+* [Чем отличаются merge и rebase?](https://badcodergoodcoder.github.io/bad-git-good-git/lab.html#rebase)
+* [В какой версии появилась ошибка?](https://badcodergoodcoder.github.io/bad-git-good-git/lab.html#bisect)
+
+Для локального запуска откройте `index.html` в браузере. Сборка не требуется.
+
+[Плохой программист, хороший программист](https://t.me/badcodergoodcoder) · [VK](https://vk.ru/club244602508)

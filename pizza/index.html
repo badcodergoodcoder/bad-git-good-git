@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Плохой Git, хороший Git · Пиццерия</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<main>
+<header>
+<div class="logo"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="8" fill="#f4502e" transform="rotate(45 20 20)"/><g stroke="white" stroke-width="2.6" fill="white"><path d="M12 11L28 27M19 18V30"/><circle cx="12" cy="11" r="2"/><circle cx="19" cy="18" r="2"/><circle cx="28" cy="27" r="2"/><circle cx="19" cy="29" r="2"/></g></svg><b>Плохой Git, <span>хороший Git</span></b></div>
+<div class="tools"><button id="guide"><i data-icon="book"></i>Команды</button><button id="reset" aria-label="Начать сцену заново" title="Начать сцену заново"><i data-icon="reset"></i></button></div>
+</header>
+<nav aria-label="Сцены"></nav>
+<section class="intro"><h1></h1><p id="story"></p></section>
+<div class="work">
+<section class="history panel">
+<div class="bar"><b><i data-icon="branch"></i>История</b><div id="refs"></div></div>
+<div id="canvas"><svg id="graph" role="img" aria-label="Граф коммитов"></svg><div id="labels"></div></div>
+<div id="detail" role="status"></div>
+</section>
+<section class="shop panel">
+<div class="bar"><div role="group" aria-label="Вид файла"><button id="preview"><i data-icon="eye"></i>Меню</button><button id="raw"><i data-icon="file"></i>menu.txt</button></div><small id="state"></small></div>
+<div id="front">
+<div class="art" id="art"></div>
+<div class="product"><div><h2>Пепперони</h2><div class="ingredients">Моцарелла, пепперони, томаты</div></div><strong id="price"></strong></div>
+<div class="prices" id="prices"></div>
+</div>
+<div id="back" hidden><pre id="file"></pre><div id="edit"></div></div>
+</section>
+<section class="terminal">
+<div class="termbar"><b><i data-icon="term"></i>Терминал</b><span>~/pizza</span><button id="clear" title="Очистить терминал" aria-label="Очистить терминал"><i data-icon="clear"></i></button></div>
+<div id="snapshots" aria-label="Цена на каждом этапе"></div>
+<div id="output" role="log"></div>
+<form id="shell"><label for="line">$</label><input id="line" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" placeholder="Введите команду или выберите подсказку" maxlength="140" aria-label="Команда Git"><button aria-label="Выполнить команду" title="Выполнить команду"><i data-icon="enter"></i></button></form>
+</section>
+</div>
+<section id="task"><div id="progress"></div><div id="helptext"><div id="tip" aria-live="polite"></div><button id="why">Как это работает?</button></div><button id="action"></button></section>
+</main>
+<dialog id="modal"><div class="bar"><b id="dialogtitle"></b><button id="close" aria-label="Закрыть"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<script src="app.js"></script>
+</body></html>
