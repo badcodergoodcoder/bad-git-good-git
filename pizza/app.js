@@ -193,51 +193,37 @@ function run(text){
   if(r.merging)fail('Чтобы отменить слияние, выполните git merge --abort.')
   if(cmd.includes('--staged'))r.index=current().price;else r.work=r.index;status()
  }
- else fail('Такой команды в тренажёре нет. Введите help, чтобы посмотреть доступные варианты.')
+ else fail('Такой команды в упражнении нет.')
  }catch(e){write(e.message,'error')}
  render()
 }
 function goal(){
  const r=repo,main=r.commits[r.refs.main],other=r.commits[r.refs.weekend],staged=current().price!==r.index,dirty=r.work!==r.index
- const done=t=>[0,t,'next']
- const reset=[0,'Вы изменили исходные условия задачи. Можно продолжить опыты или вернуть начальные цены.','reset']
- const undo=()=>dirty?[0,'В меню остались правки. Чтобы вернуть цену из индекса, отмените последнюю правку файла.','git restore menu.txt']:[0,'В индексе уже есть правка. Уберите её из индекса. Цена в файле пока сохранится.','git restore --staged menu.txt']
- if(r.merging&&scene!==3)return [0,'Для этой задачи слияние не нужно. Верните состояние до него.','git merge --abort']
- if(r.conflict&&r.work===null)return [2,'Git нашёл две цены для одной строки. Сверху цена из main, снизу из weekend. Нажмите 520 ₽ под файлом.','price',520]
- if(scene===1&&!other){
-  if(main.price!==650)return [0,'Цена в main уже изменилась. Начните заново и создайте ветку weekend до первого коммита со скидкой.','reset']
-  return [1,'Оставим основное меню в main. Команда git switch с флагом -c создаст ветку weekend и сразу переключит вас на неё.','git switch -c weekend']
+ const done=[0,['Цена 650 ₽ сохранена.','В main осталось 650 ₽. В weekend теперь 520 ₽.','Теперь и в main цена 520 ₽.','Конфликт решён. Итоговая цена 520 ₽.'][scene],'next']
+ const reset=[0,'Обновите страницу, чтобы вернуть исходные цены.','reset']
+ const undo=dirty?[0,'Отмените правку файла.','git restore menu.txt']:[0,'Уберите правку из индекса.','git restore --staged menu.txt']
+ if(r.merging&&scene!==3)return [0,'Отмените слияние.','git merge --abort']
+ if(r.conflict&&r.work===null)return [2,'Выберите 520 ₽.','price']
+ if(scene===1){
+  if(main.price!==650||r.merging)return reset
+  if(!other)return [1,'Подготовьте скидку в отдельной ветке.','git switch -c weekend']
  }
- if(scene===1&&(main.price!==650||r.merging))return reset
- if(r.branch!==(scene===1&&other?.price!==520?'weekend':'main')){
+ const toWeekend=scene===1&&other.price!==520
+ if(r.branch!==(toWeekend?'weekend':'main')){
   if(r.merging)return reset
-  if((dirty||staged)&&main.price!==other?.price)return undo()
-  return [scene===1&&other?.price===520?5:1,scene===1&&other?.price===520?'Скидка сохранена в weekend. Как думаете, какая цена появится в меню, если перейти обратно в main? Проверьте через git switch.':'Перейдите в нужную ветку.','git switch '+(scene===1&&other?.price!==520?'weekend':'main')]
+  if((dirty||staged)&&main.price!==other?.price)return undo
+  return toWeekend?[1,'Перейдите в weekend.','git switch weekend']:[scene===1?5:1,'Проверьте цену в main.','git switch main']
  }
  if(scene>=2&&!r.merging){
-  if(ancestors(head()).has(r.refs.weekend)&&main.price===520&&!dirty&&!staged)return done(scene===2?'Метка main догнала weekend. Цена стала 520 ₽. Отдельный коммит слияния не понадобился, ведь в main за это время ничего не меняли.':'Оставили 520 ₽. К новой точке ведут две линии, потому что этот коммит объединил изменения из обеих веток.')
-  if(dirty||staged)return undo()
-  if(ancestors(head()).has(r.refs.weekend))return [0,'Ветки уже объединены, но в меню осталась другая цена. Повторите слияние с начальных условий.','reset']
-  return [1,scene===2?'Сейчас мы в main. После git merge weekend сюда попадут изменения из weekend. Проследите за меткой main.':'На этот раз обе ветки меняли одну строку. Выполните git merge weekend и посмотрите, что покажет Git.','git merge weekend']
+  if(dirty||staged)return undo
+  if(ancestors(head()).has(r.refs.weekend))return main.price===520?done:reset
+  return [1,scene===3?'Сравните обе цены.':'Перенесите скидку в main.','git merge weekend']
  }
- let price=scene===0?650:520,offset=scene===0?0:1
- if(!r.merging&&!dirty&&!staged&&current().price===price){
-
-  if(scene===0)return done('Теперь во всех трёх местах по 650 ₽. В начале было 600 ₽. Теперь новая цена сохранена в истории.')
- }
- if(scene===1&&other.price===520&&r.branch==='main'&&!dirty&&!staged)return done('В main по-прежнему 650 ₽. Цена 520 ₽ сохранилась в weekend.')
- if(r.work!==price){
-  let tip='Сейчас в файле '+money(r.work)+'. Нажмите '+money(price)+' под '+(raw?'файлом.':'пиццей.')
-  if(scene===1&&!dirty&&!staged)tip='Вы в weekend. Пока у обеих веток одна история. Нажмите 520 ₽ под '+(raw?'файлом.':'пиццей.')
-  if(dirty&&r.index===price)tip='В индексе уже '+money(price)+', а в файле '+money(r.work)+'. Чтобы обе цены совпали, выберите '+money(price)+' ещё раз.'
-  return [offset+1,tip,'price',price]
- }
- if(r.index!==price||r.conflict){
-   const tip=r.conflict?'В файле осталась одна цена. Выполните git add, чтобы Git запомнил ваш выбор и счёл конфликт решённым.':
-    'В файле уже '+money(r.work)+', в индексе пока '+money(r.index)+'. Команда git add скопирует файл в индекс. Там Git собирает изменения для следующего коммита.'
-   return [offset+2,tip,'git add menu.txt']
- }
- return [offset+3,r.merging?'Git принял ваш выбор. Завершите слияние коммитом. Обе версии останутся в истории.':'Теперь в индексе '+money(r.index)+'. Команда git commit сохранит эту версию в истории. В кавычках после -m напишите, что изменилось.',scene===0?'git commit -m "Новая цена"':scene===1?'git commit -m "Скидка"':'git commit -m "Цена на субботу"']
+ const price=scene===0?650:520,offset=scene===0?0:1
+ if(!r.merging&&!dirty&&!staged&&(scene===0?main.price===650:!toWeekend))return done
+ if(r.work!==price)return [offset+1,'Выберите '+money(price)+'.','price']
+ if(r.index!==price||r.conflict)return [offset+2,r.conflict?'Подтвердите выбор.':'Подготовьте меню к коммиту.','git add menu.txt']
+ return [offset+3,'Сохраните '+money(price)+' в истории.',scene===0?'git commit -m "Новая цена"':scene===1?'git commit -m "Скидка"':'git commit -m "Цена на субботу"']
 }
 function insert(cmd){
  $("#console").open=true
@@ -273,20 +259,13 @@ function render(){
  const [step,tip,act,value]=goal(),total=[3,5,1,4][scene]
  if(act==='next')finished.add(scene);else finished.delete(scene)
  $('#progress').textContent=step?step+' из '+total:act==='next'?'Готово':'Подсказка'
- const prompts={
- 'git switch -c weekend':'Подготовьте скидку в отдельной ветке.',
- 'git merge weekend':scene===3?'Сравните обе цены.':'Перенесите скидку в main.',
- 'git switch main':'Проверьте цену в main.',
- 'git add menu.txt':repo.conflict?'Подтвердите выбор.':'Подготовьте меню к коммиту.'
- }
- $('#tip').textContent=act==='next'?['Цена 650 ₽ сохранена.','В main осталось 650 ₽. В weekend теперь 520 ₽.','Теперь и в main цена 520 ₽.','Конфликт решён. Итоговая цена 520 ₽.'][scene]:
- act==='price'?'Выберите '+money(value)+'.':act.startsWith('git commit ')?'Сохраните '+money(repo.index)+' в истории.':prompts[act]||tip
+ $('#tip').textContent=tip
  const btn=$('#action')
  btn.className='';btn.removeAttribute('title')
  btn.hidden=act==='price'
  if(act==='price'){btn.textContent='К меню';btn.onclick=()=>{const target=$(raw?'#edit button':'#prices button');target.scrollIntoView({block:'center'});target.focus();flash(raw?'#edit':'#prices')}}
  else if(act==='next'){btn.textContent=scene===3?'К началу':'Дальше';btn.onclick=()=>navigate((scene+1)%4)}
- else if(act==='reset'){btn.hidden=true;$('#tip').textContent='Чтобы вернуть исходные цены, обновите страницу.'}
+ else if(act==='reset'){btn.hidden=true}
  else{btn.className='command';updateAction()}
 }
 const saved=new Map()
