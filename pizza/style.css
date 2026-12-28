@@ -83,3 +83,15 @@ summary{cursor:pointer;width:fit-content;padding:5px}
 #task{margin-bottom:14px}
 @media(min-width:716px){.work{grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr)}.shop{align-self:stretch;justify-content:center}.shop .bar{justify-content:space-between}#front{flex:0;margin:auto 0}#prices button{height:60px;font-size:18px}}
 @media(max-width:715px){.intro h1{font-size:21px}#task{gap:8px}#action.command{width:100%}#tip{font-size:15px}#front .prices{padding:10px}}
+main{padding:12px 14px;max-width:800px}
+.history{height:208px}
+#front .prices{padding:10px}
+#task{min-height:52px;margin:10px 0 4px;padding:9px 12px}
+#console summary{font-size:13px}
+#console{margin:2px 0}
+.shop .bar,.history .bar{min-height:36px}
+.shop .bar button{height:36px}
+#action.command{padding:9px 12px}
+#detail{min-height:30px;padding:5px 12px}
+@media(min-width:716px){.shop{align-self:center}.work{grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);gap:12px}#prices button{height:46px;font-size:16px}}
+@media(max-width:715px){main{padding:8px}.history{height:210px}}

@@ -2,11 +2,10 @@
 <html lang="ru">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Плохой Git, хороший Git · Пиццерия</title>
-<link rel="stylesheet" href="style.css?v=3">
+<title>Практика Git</title>
+<link rel="stylesheet" href="style.css?v=4">
 <body>
 <main>
-<section class="intro"><h1></h1><button id="reset">Заново</button></section>
 <div id="snapshots" aria-label="Цена на каждом этапе"></div><div class="work">
 <section class="history panel">
 <div class="bar"><b>История</b><div id="refs"></div></div>
@@ -21,12 +20,10 @@
 </div>
 <section id="task"><div id="progress"></div><div id="helptext"><div id="tip" aria-live="polite"></div></div><button id="action"></button></section>
 <details id="console"><summary>Ввести команду вручную</summary><section class="terminal">
-<div class="termbar"><button id="guide">Команды</button><button id="clear" title="Очистить терминал" aria-label="Очистить терминал">Очистить</button></div>
 
 <div id="output" role="log"></div>
 <form id="shell"><label for="line">$</label><input id="line" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" placeholder="Команда Git" maxlength="140" aria-label="Команда Git"><button aria-label="Выполнить команду" title="Выполнить команду">OK</button></form>
 </section>
-</details><details id="chapters"><summary>Все упражнения</summary><nav aria-label="Сцены"></nav></details></main>
-<dialog id="modal"><div class="bar"><b id="dialogtitle"></b><button id="close" aria-label="Закрыть">Закрыть</button></div><div id="content"></div></dialog>
-<script src="app.js?v=3"></script>
+</details></main>
+<script src="app.js?v=4"></script>
 </body></html>

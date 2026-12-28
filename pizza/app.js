@@ -1,23 +1,5 @@
 'use strict';
 const $=s=>document.querySelector(s),el=(tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};
-const scenes=[['Коммит','Новая цена'],['Ветки','Скидка на выходные'],['Слияние','Слияние веток'],['Конфликт','Две цены в одном меню']]
-const actions=[
- ['git status','Проверить состояние файла и индекса'],
- ['git diff','Сравнить файл с тем, что уже в индексе'],
- ['git diff --staged','Посмотреть изменения для следующего коммита'],
- ['git add menu.txt','Подготовить текущую версию файла к коммиту'],
- ['git commit -m "Обновить цену"','Создать коммит из содержимого индекса'],
- ['git log --oneline','Показать историю текущей ветки'],
- ['git branch','Посмотреть список веток'],
- ['git switch -c weekend','Создать ветку и перейти в неё'],
- ['git switch main','Вернуться в основную ветку'],
- ['git switch weekend','Перейти к подготовленной скидке'],
- ['git merge weekend','Влить weekend в текущую ветку'],
- ['git merge --abort','Отменить незавершённое слияние'],
- ['git restore menu.txt','Вернуть в файл версию из индекса'],
- ['git restore --staged menu.txt','Взять версию из последнего коммита в индекс'],
- ['cat menu.txt','Прочитать файл']
-]
 let scene=0,repo,serial,selected,raw=false,history=[],pos=0,finished=new Set(),lastNode=null
 const head=()=>repo.refs[repo.branch],current=()=>repo.commits[head()],money=p=>p+' ₽'
 const menu=p=>'Пепперони\n'+money(p)
@@ -27,7 +9,7 @@ function create(price,msg,parents=[],lane=0){
  repo.commits.push({price,msg,parents,lane,hash,id});lastNode=id;return id
 }
 function start(i){
- document.body.dataset.scene=i;$("#chapters").open=false;scene=i;serial=0;history=[];pos=0;selected=null;raw=false
+ document.body.dataset.scene=i;scene=i;serial=0;history=[];pos=0;selected=null;raw=false
  repo={branch:'main',commits:[],refs:{main:0},merging:null,conflict:false}
  const a=create(550,'Добавить пепперони')
  repo.refs.main=create(600,'Обновить меню',[a])
@@ -35,7 +17,6 @@ function start(i){
  if(i>=2)repo.refs.weekend=create(520,'Скидка на выходные',[2],1)
  if(i===3)repo.refs.main=create(700,'Поднять цену до 700 ₽',[2])
  repo.work=repo.index=current().price
- $('h1').textContent=scenes[i][1]
  $('#output').replaceChildren();$('#line').value=''
  render()
 }
@@ -179,7 +160,7 @@ function run(text){
  let m
  try{
  if(cmd==='clear')$('#output').replaceChildren()
- else if(cmd==='help'||cmd==='git help')guide()
+ else if(cmd==='help'||cmd==='git help')write('Попробуйте git status.')
  else if(cmd==='cat menu.txt')write(file())
  else if(cmd==='ls')write('menu.txt')
  else if(cmd==='git status')status()
@@ -305,9 +286,8 @@ function render(){
  btn.hidden=act==='price'
  if(act==='price'){btn.textContent='К меню';btn.onclick=()=>{const target=$(raw?'#edit button':'#prices button');target.scrollIntoView({block:'center'});target.focus();flash(raw?'#edit':'#prices')}}
  else if(act==='next'){btn.textContent=scene===3?'К началу':'Дальше';btn.onclick=()=>navigate((scene+1)%4)}
- else if(act==='reset'){btn.textContent='Сначала';btn.onclick=reset}
+ else if(act==='reset'){btn.hidden=true;$('#tip').textContent='Чтобы вернуть исходные цены, обновите страницу.'}
  else{btn.className='command';updateAction()}
- document.querySelectorAll('nav button').forEach((n,i)=>{n.setAttribute('aria-current',scene===i);n.classList.toggle('done',finished.has(i)&&i!==scene);n.firstChild.textContent=finished.has(i)&&i!==scene?'✓':i+1})
 }
 const saved=new Map()
 function navigate(i){
@@ -317,24 +297,7 @@ function navigate(i){
  if(prev){repo=prev.repo;serial=prev.serial;history=prev.history;pos=history.length;raw=prev.raw;$('#output').innerHTML=prev.log;$('#line').value=prev.input;render();$('#output').scrollTop=$('#output').scrollHeight}
  window.scrollTo(0,0)
 }
-function dialog(title){$('#dialogtitle').textContent=title;$('#content').replaceChildren();$('#modal').showModal();return $('#content')}
-function guide(){
- const box=dialog('Команды Git')
- box.append(el('p','','Выберите команду, чтобы подставить её в терминал. В тренажёре один файл menu.txt и две возможные ветки, main и weekend.'))
- for(const [cmd,info] of actions){
-  const b=el('button');b.append(el('code','',cmd),el('span','',info));b.onclick=()=>{$('#modal').close();insert(cmd)};box.append(b)
- }
-}
-function reset(){
- const box=dialog('Начать сцену заново?')
- box.append(el('p','','Изменения в этой сцене будут потеряны. Остальные сцены сохранятся.'))
- let b=el('button','accept','Начать заново')
- b.onclick=()=>{$('#modal').close();finished.delete(scene);saved.delete(scene);start(scene)}
- box.append(b)
-}
-scenes.forEach(([name],i)=>{const b=el('button');b.append(el('em','',i+1),name);b.onclick=()=>navigate(i);$('nav').append(b)})
-$('#reset').onclick=reset;$('#guide').onclick=guide;$('#close').onclick=()=>$('#modal').close()
-$('#clear').onclick=()=>{$('#output').replaceChildren();$('#line').focus()}
+
 $('#line').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();pos=Math.max(0,Math.min(history.length,pos+(e.key==='ArrowUp'?-1:1)));e.target.value=history[pos]??'';updateAction()}}
 $('#shell').onsubmit=e=>{e.preventDefault();const t=$('#line').value;$('#line').value='';run(t);if(innerWidth<=715){$('#line').blur();const a=goal()[2];if(a==='price')$(raw?'#edit':'#prices').scrollIntoView({block:'center'});else $('#task').scrollIntoView({block:'nearest'})}else $('#line').focus({preventScroll:true})}
 $('#preview').onclick=()=>{raw=false;drawMenu()}
