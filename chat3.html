@@ -8,25 +8,42 @@
 .bubble svg{width:52px;min-width:52px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 3px 9px #38204617}
 .bubble[data-who=me]>div{background:#f4f0ff}.bubble[data-who=me] strong{color:#6732b3}
 @media(max-width:600px){.bubble svg{width:38px;min-width:38px}}
-body{padding:5px 3px}#stage{display:flow-root}.chat,.box{margin:0}.compare+.box{margin-top:10px}.bubble{max-width:100%}.terminal{margin:0;padding:14px}.terminal pre{max-height:92px;overflow:auto;overflow-wrap:anywhere}.terminal pre:empty{display:block;margin:0}.terminal form{margin:0}.social{padding:18px 0}.choices{flex-wrap:wrap}#stage .hero{min-height:0;height:100vh}body:has(.hero){padding:0}.chat{gap:8px}.bubble>div{padding:8px 13px}.bubble p{line-height:1.38}.bubble small{display:inline-block}.paper{padding:10px 14px}.box{padding:14px}output{font-size:15px;line-height:1.35}@media(max-width:550px){body{font-size:14px}.choices button{font-size:13px;padding:7px}.bubble>div{padding:6px 9px}.bubble small{font-size:11px}.terminal input{min-width:0}.terminal button{font-size:13px}.compare{gap:6px}.paper{padding:9px}.hero #art{width:46%}}</style></head><body><div id="stage" data-step="2"><div class="chat"><div data-who="a">Вспомнил! Я утром отдельно сохранил новый адрес. А потом уже взялся за скидку.</div></div></div><script>
+body{padding:1px 3px}.bubble svg{flex:none}.bubble>div{font-size:16px;line-height:1.35}.bubble p{line-height:1.4}.bubble>div{padding:7px 13px}.chat{gap:7px}
+.terminal{height:144px;display:flex;flex-direction:column;justify-content:flex-end;padding:11px 15px}.terminal pre{min-height:0;line-height:1.4}.terminal pre:empty:before{content:"~/pizza";color:#c2bad9}.terminal pre:empty{margin:auto 0}.terminal form{border-top:1px solid #ffffff20;padding-top:5px}
+.doc p{margin:8px 0 0}.doc pre{margin:4px 0}.box .choices{margin-top:6px}.box .check{margin-top:10px}.paper div{margin:3px 0}.paper strong{font-size:22px}.paper{line-height:1.35}.box{padding:12px 14px}output{display:inline-block;margin:0 0 0 12px;max-width:calc(100% - 154px);vertical-align:middle}output:empty{display:none}
+.social{position:relative;isolation:isolate;overflow:hidden;padding:0;height:146px;display:grid;place-content:center;background:radial-gradient(ellipse at 17% 50%,#ffe4cf,transparent 49%),radial-gradient(ellipse at 86% 50%,#dceeff,transparent 50%);border-radius:22px}
+.social h2{font-size:24px;margin:0 0 8px}.social a{animation:none;margin:3px 5px;padding:8px 16px;color:#232536}.social a:hover{transform:translateY(-2px)}.wing{width:calc(50% - 160px);position:absolute;top:0;bottom:0;height:100%;left:0;z-index:-1}.wing.right{left:auto;right:0;transform:scaleX(-1)}.wing .parcel{animation:bob 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}.right .parcel{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(7deg)}}
+@media(max-width:660px){.wing{display:none}.social h2{font-size:21px}.social a{font-size:15px;padding:8px 12px}.bubble>div{font-size:14px;padding:6px 9px}.bubble small{font-size:11px}.bubble strong{font-size:13px}.bubble svg{min-width:36px;width:36px}.paper{font-size:14px}output{display:block;margin:7px 0 0;max-width:none;font-size:14px}.choices{gap:5px}.choices button{padding:7px;font-size:13px}.box{padding:10px}.doc{font-size:14px}}
+body{padding:5px 3px}#stage{display:flow-root}.chat,.box{margin:0}.compare+.box{margin-top:10px}.bubble{max-width:100%}.terminal{margin:0;padding:14px}.terminal pre{max-height:92px;overflow:auto;overflow-wrap:anywhere}.terminal pre:empty{display:block;margin:0}.terminal form{margin:0}.social{padding:18px 0}.choices{flex-wrap:wrap}#stage .hero{min-height:0;height:100vh}body:has(.hero){padding:0}.chat{gap:8px}.bubble>div{padding:8px 13px}.bubble p{line-height:1.38}.bubble small{display:inline-block}.paper{padding:10px 14px}.box{padding:14px}output{font-size:15px;line-height:1.35}@media(max-width:550px){body{font-size:14px}.choices button{font-size:13px;padding:7px}.bubble>div{padding:6px 9px}.bubble small{font-size:11px}.terminal input{min-width:0}.terminal button{font-size:13px}.compare{gap:6px}.paper{padding:9px}.hero #art{width:46%}}body{padding:1px 3px}.bubble svg{flex:none}.bubble>div{font-size:16px;line-height:1.35}.bubble p{line-height:1.4}.bubble>div{padding:7px 13px}.chat{gap:7px}
+.terminal{height:calc(100vh - 2px);display:flex;flex-direction:column;justify-content:flex-end;padding:11px 15px}.terminal pre{min-height:0;line-height:1.4}.terminal pre:empty:before{content:"~/pizza";color:#c2bad9}.terminal pre:empty{margin:auto 0}.terminal form{border-top:1px solid #ffffff20;padding-top:5px}
+.doc p{margin:8px 0 0}.doc pre{margin:4px 0}.box .choices{margin-top:6px}.box .check{margin-top:10px}.paper div{margin:3px 0}.paper strong{font-size:22px}.paper{line-height:1.35}.box{padding:12px 14px}output{display:inline-block;margin:0 0 0 12px;max-width:calc(100% - 154px);vertical-align:middle}output:empty{display:none}
+.social{position:relative;isolation:isolate;overflow:hidden;padding:0;height:146px;display:grid;place-content:center;background:radial-gradient(ellipse at 17% 50%,#ffe4cf,transparent 49%),radial-gradient(ellipse at 86% 50%,#dceeff,transparent 50%);border-radius:22px}
+.social h2{font-size:24px;margin:0 0 8px}.social a{animation:none;margin:3px 5px;padding:8px 16px;color:#232536}.social a:hover{transform:translateY(-2px)}.wing{width:calc(50% - 160px);position:absolute;top:0;bottom:0;height:100%;left:0;z-index:-1}.wing.right{left:auto;right:0;transform:scaleX(-1)}.wing .parcel{animation:bob 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}.right .parcel{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(7deg)}}
+@media(max-width:660px){.wing{display:none}.social h2{font-size:21px}.social a{font-size:15px;padding:8px 12px}.bubble>div{font-size:14px;padding:6px 9px}.bubble small{font-size:11px}.bubble strong{font-size:13px}.bubble svg{min-width:36px;width:36px}.paper{font-size:14px}output{display:block;margin:7px 0 0;max-width:none;font-size:14px}.choices{gap:5px}.choices button{padding:7px;font-size:13px}.box{padding:10px}.doc{font-size:14px}}
+</style></head><body><div id="stage" data-step="2"><div class="chat"><div data-who="a">Вспомнил! Я утром отдельно сохранил новый адрес. А потом уже взялся за скидку.</div></div></div><script>
 const $=s=>document.querySelector(s)
 function portrait(who,i){
  if(who==='l')return `<svg viewBox="0 0 100 100" aria-hidden="true">
- <defs><linearGradient id="peach${i}" x2=".5" y2="1"><stop stop-color="#ffefd3"/><stop offset="1" stop-color="#ffc188"/></linearGradient></defs>
- <circle cx="50" cy="50" r="50" fill="url(#peach${i})"/>
- <g transform="rotate(-5 50 50)">
- <path fill="#73312a" d="M10 72C18 56 5 9 47 8C91 3 80 52 92 70Q89 86 51 87Q16 84 10 72"/>
- <path fill="#e94b36" d="M8 104Q14 78 46 77Q84 74 93 105"/>
- <path fill="#fff8ef" d="M28 80L34 78L38 90H62L66 78L72 80L70 102H30Z"/>
- <path fill="#ffb584" d="M42 68V78Q50 88 58 78V68"/>
- <rect x="21" y="20" width="58" height="55" rx="27" fill="#ffcea3"/>
- <path fill="#843529" d="M19 57Q6 12 47 8Q86 6 81 57Q66 47 63 25Q52 39 27 41Q26 51 19 57"/>
- <path d="M24 29Q35 11 55 14" fill="none" stroke="#ae4e30" stroke-width="5" stroke-linecap="round"/>
- <g fill="#ff917b"><ellipse cx="31" cy="57" rx="6" ry="4"/><ellipse cx="69" cy="57" rx="6" ry="4"/></g>
- <path d="M32 51Q37 44 42 51M58 51Q63 44 68 51" stroke="#532629" stroke-width="3.7" fill="none" stroke-linecap="round"/>
- <path d="M43 60Q50 67 57 60" stroke="#ae4338" stroke-width="3" fill="none" stroke-linecap="round"/>
- <g fill="#fff3d5"><circle cx="19" cy="60" r="4"/><circle cx="81" cy="60" r="4"/></g>
- </g><\/svg>`
+<defs><linearGradient id="gold${i}" x2=".85" y2=".45"><stop stop-color="#d88930"/><stop offset=".34" stop-color="#ffdf79"/><stop offset=".64" stop-color="#fff3b6"/><stop offset="1" stop-color="#e6a442"/></linearGradient></defs>
+<circle cx="50" cy="50" r="50" fill="#ffd9dc"/>
+<g transform="rotate(-6 50 50)">
+<path fill="#c37723" d="M9 78C22 66 3 12 49 7Q84 4 85 49Q84 63 92 78Q58 96 9 78"/>
+<path fill="#ffb48d" d="M40 60V73Q8 79 10 105H92Q92 79 60 73V60"/>
+<path fill="#bb2147" d="M10 103L21 82Q40 79 50 94Q63 78 80 82L93 104"/>
+<path fill="#ffcfaa" d="M24 40Q25 12 54 14Q79 18 75 50C74 64 58 75 51 75S24 64 24 40"/>
+<path fill="url(#gold${i})" d="M6 83C24 71 5 51 16 28Q28 2 59 8C85 6 90 35 83 57Q81 74 92 80Q65 76 73 48Q73 32 62 24Q55 35 32 41C21 51 49 74 17 89Q24 81 22 72Q17 81 6 83"/>
+<path d="M19 45Q23 16 56 13Q27 22 19 45M70 15Q84 25 79 44Q79 25 70 15" fill="#fff6cc"/>
+<path d="M34 43Q39 40 45 43M57 43Q64 40 69 43" stroke="#99572f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path fill="#fff" d="M32 49Q38 45 45 49Q39 56 32 49M57 49Q63 45 70 49Q64 56 57 49"/>
+<g fill="#35323b"><circle cx="39" cy="49" r="3.6"/><circle cx="63" cy="49" r="3.6"/></g>
+<path fill="none" stroke="#562d28" stroke-width="2" d="M31 47Q34 49 36 48Q40 46 45 49M57 49Q62 46 66 48Q69 49 71 47"/>
+<g fill="white"><circle cx="40" cy="48" r="1"/><circle cx="64" cy="48" r="1"/></g>
+<path d="M51 51L49 56L52 57" fill="none" stroke="#dc8c6b" stroke-width="1.6"/>
+<path fill="#cf284b" d="M43 61Q48 59 51 61Q53 59 59 60Q52 70 43 61"/>
+<circle cx="27" cy="59" r="3.5" fill="white"/><circle cx="76" cy="59" r="3.5" fill="white"/>
+</g><\/svg>`
  const lena=who==='l',anton=who==='a',id='pic'+i
  const palette=lena?['#ffebbe','#ffac82','#a54429','#4c1e23','#ff7253','#cf3042']:anton?['#d4edff','#8badff','#45344b','#191527','#4d8aff','#2642b2']:['#eddfff','#b5a0fd','#ad6233','#633524','#9860ff','#6134bf']
  const grad=(k,a,b)=>`<linearGradient id="${id+k}" x2=".65" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
