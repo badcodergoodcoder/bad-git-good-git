@@ -10,90 +10,7 @@
 @media(max-width:600px){.bubble svg{width:38px;min-width:38px}}
 body{padding:5px 3px}#stage{display:flow-root}.chat,.box{margin:0}.compare+.box{margin-top:10px}.bubble{max-width:100%}.terminal{margin:0;padding:14px}.terminal pre{max-height:92px;overflow:auto;overflow-wrap:anywhere}.terminal pre:empty{display:block;margin:0}.terminal form{margin:0}.social{padding:18px 0}.choices{flex-wrap:wrap}#stage .hero{min-height:0;height:100vh}body:has(.hero){padding:0}.chat{gap:8px}.bubble>div{padding:8px 13px}.bubble p{line-height:1.38}.bubble small{display:inline-block}.paper{padding:10px 14px}.box{padding:14px}output{font-size:15px;line-height:1.35}@media(max-width:550px){body{font-size:14px}.choices button{font-size:13px;padding:7px}.bubble>div{padding:6px 9px}.bubble small{font-size:11px}.terminal input{min-width:0}.terminal button{font-size:13px}.compare{gap:6px}.paper{padding:9px}.hero #art{width:46%}}</style></head><body><div id="stage" data-step="2"><div class="box"><div class="choices" id="versions"><button>Четверг</button><button>Переезд</button><button>Скидка</button></div><div id="snapshot"></div></div></div><script>
 const $=s=>document.querySelector(s)
-function pizza(){
- let seed=87;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
- const dots=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
- const pt=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
- function round(r,k){return 'M'+dots(100,i=>pt(r+k*(.6*Math.sin(i*.44)+.4*Math.cos(i*.69)+.14*rand()),i*Math.PI/50).join(',')+' ')+'Z'}
- function speck(n,r,palette,size){return dots(n,()=>{const [x,y]=pt(Math.sqrt(rand())*r,rand()*6.28);return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(.3+rand()*size)+'" ry="'+(.4+rand()*size*.75)+'" fill="'+palette[Math.floor(rand()*palette.length)]+'"/>'})}
- function at(id,x,y,a,s=1){return '<use href="#'+id+'" transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"/>'}
- const crust=round(109,3.2);
- $('#art').innerHTML=`<svg viewBox="0 0 374 260" aria-label="Пицца пепперони" role="img">
- <defs>
- <radialGradient id="bread" cx=".48" cy=".45" r=".55"><stop offset=".65" stop-color="#e77f21"/><stop offset=".83" stop-color="#ffb146"/><stop offset=".91" stop-color="#ffcc73"/><stop offset="1" stop-color="#cc6218"/></radialGradient>
- <linearGradient id="cheese" x2=".6" y2="1"><stop stop-color="#fff097"/><stop offset="1" stop-color="#ffb73f"/></linearGradient>
- <linearGradient id="sausage" x2=".5" y2="1"><stop stop-color="#ff7144"/><stop offset="1" stop-color="#cf2213"/></linearGradient>
- <linearGradient id="basil" x2=".2" y2="1"><stop stop-color="#9abf39"/><stop offset="1" stop-color="#197338"/></linearGradient>
- <g id="green"><path d="M-18 0Q-3 -22 19 0Q-1 18 -18 0" fill="#65411e" opacity=".26" transform="translate(0 3)"/><path d="M-18 0Q-3 -22 19 0Q-1 18 -18 0" fill="url(#basil)"/><path d="M-18 0Q-3 -22 19 0Q-1 -4 -18 0" fill="#b6d451" opacity=".45"/><path d="M-20 1Q-2 -4 13 0M-6 -1L0 -7M1 -1L7 4" fill="none" stroke="#d7e580" stroke-width="1"/></g>
- <g id="salami"><circle r="18" cy="3" fill="#ae3c0d" opacity=".45"/><circle r="17" cy="1.8" fill="#992518"/><circle r="17" fill="url(#sausage)" stroke="#bc3216" stroke-width="1.1"/><circle r="15" fill="none" stroke="#fc8044" stroke-width=".7"/>${speck(23,14,['#ffb364','#ff8053','#be351c','#e64221'],1.4)}</g>
- <filter id="soft" x="-50%" width="200%" y="-100%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
- </defs>
- <g fill="none" stroke="#eb743f" stroke-width="3.5" stroke-linecap="round"><path d="M47 86l12 7M62 72l7 12M42 106l11 1M308 180l12 2M302 191l10 9"/></g>
- <ellipse cx="187" cy="203" rx="102" ry="27" fill="#b75517" opacity=".23" filter="url(#soft)"/>
- <g id="pie"><g transform="translate(187 120) rotate(-12) scale(1.06 .89)">
- <path d="${crust}" transform="translate(-3 11)" fill="#b9531c"/><path d="${crust}" transform="translate(-1 7)" fill="#da7523"/>
- <path d="${crust}" fill="url(#bread)"/>
- ${dots(95,i=>{let [x,y]=pt(96+rand()*10,i*.33);return '<ellipse transform="translate('+x+' '+y+') rotate('+i*19+')" rx="'+(.6+rand()*3)+'" ry="1.25" opacity=".6" fill="'+(i%2?'#aa4917':'#ffe48c')+'"/>'})}
- <path d="${round(94,4)}" fill="#da4119"/><path d="${round(90,5)}" fill="url(#cheese)"/>
- ${speck(175,86,['#ff9828','#ffdf6e','#fff5ad','#f27c19'],4)}
- ${dots(8,i=>'<path transform="rotate('+i*45+')" d="M0 0L0 108" stroke="#ad441b" stroke-width="1.4" opacity=".47"/>')}
- ${dots(8,i=>at('salami',...pt(71,i*.7854+.39),i*39,1+rand()*.13))}
- ${dots(4,i=>at('salami',...pt(35,i*1.571+.44),i*57,.96))}
- ${dots(8,i=>at('green',...pt(53+rand()*13,i*.7854),i*42+20,.55+rand()*.21))}
- ${at('green',0,-2,120,.82)}${at('green',10,8,31,.6)}
- </g></g><g id="leaf">${at('green',50,183,-47,1.03)}${at('green',72,189,-18,.64)}${at('green',312,43,144,.87)}${at('green',333,56,37,.53)}</g>
- <g id="discount" transform="translate(284 62) rotate(11)" visibility="hidden"><path d="${round(33,3)}" fill="#e74c27" stroke="#fff" stroke-width="3"/><text y="6" font-size="17" fill="white" font-weight="800" text-anchor="middle">−20%</text></g><\/svg>`
-}
-function portrait(who,i){
- const lena=who==='l',anton=who==='a',id='pic'+i
- const palette=lena?['#ffebbe','#ffac82','#a54429','#4c1e23','#ff7253','#cf3042']:anton?['#d4edff','#8badff','#45344b','#191527','#4d8aff','#2642b2']:['#eddfff','#b5a0fd','#ad6233','#633524','#9860ff','#6134bf']
- const grad=(k,a,b)=>`<linearGradient id="${id+k}" x2=".65" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
- const bg=grad('bg',...palette),hair=grad('hair',...palette.slice(2)),coat=grad('coat',...palette.slice(4))
- const paint=k=>'url(#'+id+k+')'
- return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>${bg+hair+coat+grad('skin','#ffe1b6','#f29b72')}<clipPath id="${id}clip"><circle cx="50" cy="50" r="50"/></clipPath></defs>
- <g clip-path="${paint('clip')}"><rect width="100" height="100" fill="${paint('bg')}"/>
- ${lena?'<path fill="'+paint('hair')+'" d="M11 72C19 60 7 33 23 17C35 3 52 5 59 9C84 7 87 34 85 50Q84 70 91 74Q87 94 50 91T11 72"/><path d="M18 63Q12 19 43 12" stroke="#e48045" fill="none" stroke-width="3"/>':''}
- <path fill="${paint('coat')}" d="M8 106Q13 76 49 75T92 106"/>
- <path d="M40 64V78Q51 94 60 78V64" fill="#e98a61"/>
- <g transform="rotate(${lena?-6:anton?4:-3} 50 50)">
- <g fill="#f5a279"><ellipse cx="24" cy="53" rx="6" ry="8"/><ellipse cx="76" cy="53" rx="6" ry="8"/></g>
- <rect x="24" y="19" width="52" height="56" rx="25" fill="${paint('skin')}"/>
- <path fill="${paint('hair')}" d="${lena?'M20 55Q10 15 47 11Q83 4 80 55Q71 51 63 28Q54 38 31 38Q31 50 20 55Z':anton?'M24 49Q12 36 21 27Q16 16 34 17Q42 2 55 12Q71 7 73 19Q86 23 76 49L70 42L68 31Q49 39 32 31L29 44Z':'M22 49Q10 35 19 26Q13 23 16 15Q26 21 39 11Q56 1 66 14Q84 14 77 49L70 39L66 29Q46 42 29 34L27 47Z' }"/>
- <g fill="none" stroke-linecap="round"><path d="M33 44Q38 41 43 43M57 43Q62 41 67 44" stroke="${palette[3]}" stroke-width="${lena?2:3}"/><path d="M50 52L48 57H51" stroke="#d7815a" stroke-width="2"/><path d="M42 61Q50 69 58 61" stroke="#9c4036" stroke-width="2.6"/></g>
- ${[38,62].map(x=>`<ellipse cx="${x}" cy="51" rx="3.2" ry="4.3" fill="#2a2131"/><circle cx="${x+1}" cy="49" r="1.1" fill="white"/><ellipse cx="${x<50?33:67}" cy="58" rx="5" ry="2.9" fill="#f57763" opacity=".56"/>`).join('')}
- ${anton?'<g fill="none" stroke="#282137" stroke-width="3.5"><rect x="27" y="44" width="20" height="16" rx="7"/><rect x="53" y="44" width="20" height="16" rx="7"/><path d="M47 49Q50 47 53 49"/></g>':lena?'<path d="M32 50l5 1M68 50l-5 1" stroke="#481c20" stroke-width="3" stroke-linecap="round"/><path d="M42 61Q50 65 58 61Q50 74 42 61" fill="#aa3940"/><g fill="#fff3ce" stroke="#fff6a4"><circle cx="23" cy="61" r="3.6"/><circle cx="77" cy="61" r="3.6"/></g>':''}
- </g>
- ${lena?'<path fill="#fff7df" d="M26 81L34 78L38 88H62L66 78L74 81L70 100H30Z"/>':anton?'<path fill="#fff" opacity=".85" d="M33 77L50 88L67 77L60 96H40Z"/>':''}
- </g><\/svg>`
-}
-const profiles={l:['Лена','Владелица пиццерии'],a:['Антон','Разработчик'],me:['Вы','Команда сайта']}
-function message(el,i){
- const who=el.dataset.who,[name,role]=profiles[who],txt=el.textContent
- el.className='bubble '+(who==='a'?'alt':'')
- el.innerHTML=portrait(who,i)+'<div><strong>'+name+'</strong><small>'+role+'</small><p></p></div>'
- el.querySelector('p').textContent=txt
-}
 const state={price:"",addr:"",v:2,log:[]},root=$("#stage"),i=Number(root.dataset.step)
- root.querySelectorAll('[data-who]').forEach(message)
- if($("#art"))pizza()
- if(i===1){
-  root.querySelectorAll('[data-key]').forEach(group=>{
-   const key=group.dataset.key
-   for(const b of group.children){
-    b.setAttribute('aria-pressed',b.textContent===state[key])
-    b.onclick=()=>{
-     state[key]=b.textContent
-     for(const x of group.children)x.setAttribute('aria-pressed',x===b)
-     $('output').textContent=''
-    }
-   }
-  })
-  $('.check').onclick=()=>{
-   const o=$('output'),price=state.price==='650 ₽',address=state.addr==='Садовая, 17А'
-   o.className=price&&address?'ok':''
-   o.textContent=!state.price||!state.addr?'Выберите цену и адрес выдачи.':price&&address?'Можно открываться. За пиццу возьмут 650 ₽, а покупатель придёт к новой двери.':!price&&!address?'Вы поставили субботнюю скидку и оставили вчерашний адрес. Сверьтесь с сообщениями Лены.':!price?'Адрес верный. А в какой день начинается скидка?':'Цена верная. Проверьте номер дома, у Лены в сообщении есть ещё одна буква.'
-  }
- }
  if($("#versions")){
  const rows=[['650','17','В четверг заказы выдавали в соседнем доме. Нужен более поздний снимок.'],['650','17А','Это меню подходит для пятницы. Смена адреса уже здесь, а скидки ещё нет.'],['520','17А','Это субботний вариант. Поищите снимок до скидки.']]
 
@@ -105,22 +22,5 @@ const state={price:"",addr:"",v:2,log:[]},root=$("#stage"),i=Number(root.dataset
  }
  for(const [n,b] of [...$('#versions').children].entries())b.onclick=()=>select(n)
  select(state.v)
- }
- if(i===3){
- const log=$('pre'),cmd=$('#cmd')
- log.textContent=state.log.join('\n')
- $('form').onsubmit=e=>{
- e.preventDefault()
- const x=cmd.value.trim().replace(/^\$\s*/,'').replace(/\s+/g,' ')
- if(!x)return
- cmd.value=''
- if(x==='clear')state.log=[]
- else{
- const response=x==='cat menu.txt'||x==='cat ./menu.txt'?'Пепперони 650 ₽\nСадовая, 17А':x==='ls'?'menu.txt':x==='pwd'?'~/pizza':x.startsWith('cat ')?'No such file or directory\nПроверьте имя файла через ls.':'Здесь доступны cat menu.txt, ls, pwd и clear.'
- state.log.push('$ '+x+'\n'+response);state.log=state.log.slice(-5)
- }
- log.textContent=state.log.join('\n')
- log.scrollTop=log.scrollHeight;cmd.focus()
- }
  }
 </script></body></html>
