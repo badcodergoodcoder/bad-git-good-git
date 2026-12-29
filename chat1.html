@@ -57,24 +57,25 @@ body:has(#stage[data-step] .chat){padding:1px 3px}
 const $=s=>document.querySelector(s)
 function portrait(who,i){
  if(who==='l')return `<svg viewBox="0 0 100 100" aria-hidden="true">
-<defs><linearGradient id="gold${i}" x2=".85" y2=".45"><stop stop-color="#d88930"/><stop offset=".34" stop-color="#ffdf79"/><stop offset=".64" stop-color="#fff3b6"/><stop offset="1" stop-color="#e6a442"/></linearGradient></defs>
-<circle cx="50" cy="50" r="50" fill="#ffd9dc"/>
-<g transform="rotate(-6 50 50)">
-<path fill="#c37723" d="M9 78C22 66 3 12 49 7Q84 4 85 49Q84 63 92 78Q58 96 9 78"/>
-<path fill="#ffb48d" d="M40 60V73Q8 79 10 105H92Q92 79 60 73V60"/>
-<path fill="#bb2147" d="M10 103L21 82Q40 79 50 94Q63 78 80 82L93 104"/>
-<path fill="#ffcfaa" d="M24 40Q25 12 54 14Q79 18 75 50C74 64 58 75 51 75S24 64 24 40"/>
-<path fill="url(#gold${i})" d="M6 83C24 71 5 51 16 28Q28 2 59 8C85 6 90 35 83 57Q81 74 92 80Q65 76 73 48Q73 32 62 24Q55 35 32 41C21 51 49 74 17 89Q24 81 22 72Q17 81 6 83"/>
-<path d="M19 45Q23 16 56 13Q27 22 19 45M70 15Q84 25 79 44Q79 25 70 15" fill="#fff6cc"/>
-<path d="M34 43Q39 40 45 43M57 43Q64 40 69 43" stroke="#99572f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-<path fill="#fff" d="M32 49Q38 45 45 49Q39 56 32 49M57 49Q63 45 70 49Q64 56 57 49"/>
-<g fill="#35323b"><circle cx="39" cy="49" r="3.6"/><circle cx="63" cy="49" r="3.6"/></g>
-<path fill="none" stroke="#562d28" stroke-width="2" d="M31 47Q34 49 36 48Q40 46 45 49M57 49Q62 46 66 48Q69 49 71 47"/>
-<g fill="white"><circle cx="40" cy="48" r="1"/><circle cx="64" cy="48" r="1"/></g>
-<path d="M51 51L49 56L52 57" fill="none" stroke="#dc8c6b" stroke-width="1.6"/>
-<path fill="#cf284b" d="M43 61Q48 59 51 61Q53 59 59 60Q52 70 43 61"/>
-<circle cx="27" cy="59" r="3.5" fill="white"/><circle cx="76" cy="59" r="3.5" fill="white"/>
-</g><\/svg>`
+<defs><linearGradient id="gold${i}" x2=".9" y2=".4"><stop stop-color="#ce924a"/><stop offset=".42" stop-color="#ffe7a8"/><stop offset="1" stop-color="#dfae5c"/></linearGradient></defs>
+<circle cx="50" cy="50" r="50" fill="#ffe3ce"/>
+<path fill="#ad713b" d="M18 70Q14 54 19 29Q21 8 50 7Q80 7 82 41L84 69Q61 82 18 70"/>
+<path fill="#efaa80" d="M40 63L39 75L24 81L50 95L76 81L61 75L60 63Z"/>
+<path fill="#294960" d="M6 105Q10 80 39 74Q50 89 61 74Q90 80 94 105Z"/>
+<path fill="#fffbeb" d="M39 73L50 84L61 73L69 77L61 88L56 85L50 100L44 85L39 88L31 77Z"/>
+<path fill="#437084" d="M31 77L41 100L26 89L31 86L23 81ZM69 77L59 100L74 89L69 86L77 81Z"/>
+<path fill="#ffd1ad" d="M24 39Q24 14 50 14Q77 14 76 43L74 55Q72 65 58 72Q50 76 42 72Q28 65 26 55Z"/>
+<path fill="url(#gold${i})" d="M16 69Q18 60 16 42Q14 8 46 6Q57 5 63 10Q84 12 83 43Q82 62 86 68Q77 73 69 68Q76 59 72 38Q64 34 59 22Q49 34 29 38Q24 53 31 69Q24 73 16 69Z"/>
+<path fill="#ffefbc" d="M21 39Q22 11 54 11Q29 17 21 39M65 14Q80 19 79 42Q76 24 65 14"/>
+<g fill="none" stroke-linecap="round">
+<path d="M33 42Q38 39 44 41M56 41Q62 39 67 42" stroke="#946035" stroke-width="2.5"/>
+<path d="M50 48L48 55Q49 56 52 55" stroke="#d58b68" stroke-width="1.8"/>
+<path d="M42 61Q50 67 58 61" stroke="#a94842" stroke-width="2.8"/>
+<path d="M37 58L35 61M63 58L65 61" stroke="#e8a182" stroke-width="1.5"/>
+</g>
+<g fill="#39303a"><ellipse cx="39" cy="48" rx="3" ry="3.6"/><ellipse cx="61" cy="48" rx="3" ry="3.6"/></g>
+<g fill="#fff"><circle cx="40" cy="47" r=".95"/><circle cx="62" cy="47" r=".95"/><circle cx="26" cy="57" r="3"/><circle cx="74" cy="57" r="3"/></g>
+<\/svg>`
  const lena=who==='l',anton=who==='a',id='pic'+i
  const palette=lena?['#ffebbe','#ffac82','#a54429','#4c1e23','#ff7253','#cf3042']:anton?['#d4edff','#8badff','#45344b','#191527','#4d8aff','#2642b2']:['#eddfff','#b5a0fd','#ad6233','#633524','#9860ff','#6134bf']
  const grad=(k,a,b)=>`<linearGradient id="${id+k}" x2=".65" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
