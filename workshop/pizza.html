@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практика Git</title><link rel="stylesheet" href="split.css">
+<body><main>
+<header><div><b>menu.txt</b><span id="state"></span></div></header>
+<section id="visual">
+<div id="snapshots"></div>
+<div class="history"><div id="canvas"><svg id="graph" aria-hidden="true"></svg><div id="labels"></div></div><div id="detail" aria-live="polite"></div></div>
+<pre id="file" hidden></pre>
+</section>
+<section id="console"><div id="output" role="log"></div>
+<form id="shell"><label for="line">$</label><input id="line" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" placeholder="Команда Git" maxlength="140" aria-label="Команда Git"><button>Выполнить</button></form></section>
+<footer><div id="tip" aria-live="polite"></div><div id="prices"></div><button id="action"></button></footer>
+</main><script src="split.js"></script></body></html>

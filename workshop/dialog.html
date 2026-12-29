@@ -1,0 +1,150 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Как устроен курс · Ветка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202638;font:17px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{width:min(94%,940px);margin:auto;padding:18px 0 36px}nav,footer,.line,.bubble,.brand,.choices{display:flex;align-items:center;gap:10px}nav,footer,.line{justify-content:space-between}nav{padding:0 0 15px;border-bottom:1px solid #ececf2;margin-bottom:20px;font-size:14px;color:#606575}nav div{display:flex;gap:5px}button,input,textarea{font:inherit}button,a{cursor:pointer;color:inherit;border:none;background:none}button:focus-visible,a:focus-visible{outline:3px solid #5372f7;outline-offset:3px}nav button{background:#e8e9ef;border-radius:6px;width:25px;height:23px;padding:0;font:600 12px system-ui}nav .on,.next{background:#ed4920;color:white}footer{border-top:1px solid #eeeef4;margin-top:24px;padding-top:16px}footer button,.check{font-size:15px;font-weight:600;padding:10px 20px;border-radius:12px}button:hover,a:hover{filter:brightness(.94)}p{margin:16px 0}b{color:#b43515}.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 82% 50%,#ffd29d,transparent 48%),linear-gradient(120deg,#fff5ea,#ffe6cb);border-radius:26px;padding:30px 5%;display:flex;align-items:center;min-height:225px}.hero h1{margin:8px 0 0;line-height:1.02;letter-spacing:-.055em;font-size:clamp(34px,5.4vw,58px)}h1 span{color:#df4017}.hero small{font-weight:650;color:#9d4126;font-size:14px}.hero #art{position:absolute;width:min(43%,326px);right:6%;top:48%;transform:translateY(-50%);z-index:-1}.hero svg{display:block;width:100%;overflow:visible;animation:float 7s ease-in-out infinite}.hero:before,.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#ef5428 0 14px,#fff3de 14px 28px)}.hero:before{bottom:8px;background-position:14px 0}.ticket{position:absolute;right:5%;bottom:17%;background:white;padding:9px 21px;border-radius:12px;box-shadow:0 8px 20px #9b3d172b;font-weight:750;font-size:22px;transform:rotate(8deg);animation:land .65s ease-out both}.ticket small{display:block;font-size:12px}.chat{margin:21px 0;display:grid;gap:12px}.bubble{align-items:flex-start;animation:appear .45s both;max-width:86%;justify-self:start}.bubble:nth-child(2){animation-delay:.5s}.bubble:nth-child(3){animation-delay:1s}.bubble>div{background:#fff1e9;padding:10px 18px 12px;border-radius:5px 19px 19px 19px}.bubble.alt>div{background:#edf2ff}.bubble strong{color:#b33d18;font-size:14px}.bubble.alt strong{color:#3055bd}.bubble small{font-size:13px;color:#576477;margin-left:9px}.bubble svg{width:44px;min-width:44px;display:block}.bubble p{margin:1px 0 0}.box{background:#f6f7fb;border-radius:20px;padding:22px;margin:18px 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.paper{background:white;border:1px solid #e3e5ed;padding:18px;border-radius:16px}.paper small{color:#686c80}.paper div{margin:15px 0 3px}.paper strong{font-size:26px}.choices{margin-top:9px;flex-wrap:wrap}.choices button,.check{background:#fff;border:1px solid #dddfee;border-radius:12px;padding:8px 15px}.choices button[aria-pressed=true]{background:#264cc7;color:white;border-color:#264cc7}.check{background:#ef4b22;color:white;border:none;margin-top:17px}output{display:block;font-weight:500;margin-top:12px}output:empty{margin:0}.ok{color:#12704c}code,pre{font:15px/1.6 ui-monospace,monospace}code{color:#9d3115;background:#fff0e9;border-radius:6px;padding:2px 5px}pre{white-space:pre-wrap;margin:0}.terminal{padding:20px;background:#201e35;color:white;border-radius:18px}.terminal form{display:flex;align-items:center;gap:10px;color:#ffa77f}.terminal input{flex:1;min-width:0;background:transparent;border:none;color:white;font:16px monospace;padding:10px}.terminal button{color:white;background:#ef4b22;padding:6px 14px;border-radius:11px}.social{text-align:center;background:radial-gradient(ellipse,#f1ebff,white 70%);padding:55px 0}.social h2{letter-spacing:-.04em;line-height:1.2}.social a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;margin:6px;background:white;box-shadow:0 6px 19px #54418a20;border-radius:14px;font-weight:600;text-decoration:none;animation:float 5s ease-in-out infinite}.social a+a{animation-delay:-2s}.social img{width:25px}textarea{width:100%;padding:14px;border:1px solid #ced2db;border-radius:14px}.scene{animation:appear .34s both}details{margin:15px 0}summary{color:#3651b5;cursor:pointer}.doc{animation:appear .35s both}.tiny{font-size:14px;color:#646b7b}
+@keyframes float{50%{transform:translateY(-5px) rotate(3deg)}}@keyframes land{from{opacity:0;transform:translateY(-16px) rotate(-8deg)}}@keyframes appear{from{opacity:0;transform:translateY(7px)}}
+@media(max-width:600px){body{font-size:16px}nav{align-items:flex-start;flex-direction:column}.hero{min-height:162px;padding:16px 4% 30px}.hero h1{font-size:8vw}.hero small{font-size:11px}.hero #art{right:0;width:min(47%,228px)}.ticket{font-size:15px;padding:3px 9px}.ticket small{font-size:9px}.bubble{max-width:100%;gap:6px}.bubble>div{padding:8px 12px}.bubble svg{min-width:32px;width:32px}.box,.paper{padding:12px}.paper{font-size:14px}.compare{gap:5px}.choices button{padding:7px 10px;font-size:14px}.terminal{padding:11px}.terminal button{font-size:14px}.terminal input{width:80px}.social a{padding:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.terminal input:focus,.terminal input:focus-visible{outline:none;box-shadow:none;caret-color:#ffb385}.terminal form:focus-within label{color:#ffbe8b;text-shadow:0 0 10px #ff7642}.terminal form:focus-within label:after{content:"";display:block;height:2px;background:#ff925b;border-radius:3px}
+.bubble svg{width:52px;min-width:52px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 3px 9px #38204617}
+.bubble[data-who=me]>div{background:#f4f0ff}.bubble[data-who=me] strong{color:#6732b3}
+@media(max-width:600px){.bubble svg{width:38px;min-width:38px}}
+body{padding:1px 3px}.bubble svg{flex:none}.bubble>div{font-size:16px;line-height:1.35}.bubble p{line-height:1.4}.bubble>div{padding:7px 13px}.chat{gap:7px}
+.terminal{height:144px;display:flex;flex-direction:column;justify-content:flex-end;padding:11px 15px}.terminal pre{min-height:0;line-height:1.4}.terminal pre:empty:before{content:"~/pizza";color:#c2bad9}.terminal pre:empty{margin:auto 0}.terminal form{border-top:1px solid #ffffff20;padding-top:5px}
+.doc p{margin:8px 0 0}.doc pre{margin:4px 0}.box .choices{margin-top:6px}.box .check{margin-top:10px}.paper div{margin:3px 0}.paper strong{font-size:22px}.paper{line-height:1.35}.box{padding:12px 14px}output{display:inline-block;margin:0 0 0 12px;max-width:calc(100% - 154px);vertical-align:middle}output:empty{display:none}
+.social{position:relative;isolation:isolate;overflow:hidden;padding:0;height:146px;display:grid;place-content:center;background:radial-gradient(ellipse at 17% 50%,#ffe4cf,transparent 49%),radial-gradient(ellipse at 86% 50%,#dceeff,transparent 50%);border-radius:22px}
+.social h2{font-size:24px;margin:0 0 8px}.social a{animation:none;margin:3px 5px;padding:8px 16px;color:#232536}.social a:hover{transform:translateY(-2px)}.wing{width:calc(50% - 160px);position:absolute;top:0;bottom:0;height:100%;left:0;z-index:-1}.wing.right{left:auto;right:0;transform:scaleX(-1)}.wing .parcel{animation:bob 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}.right .parcel{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(7deg)}}
+@media(max-width:660px){.wing{display:none}.social h2{font-size:21px}.social a{font-size:15px;padding:8px 12px}.bubble>div{font-size:14px;padding:6px 9px}.bubble small{font-size:11px}.bubble strong{font-size:13px}.bubble svg{min-width:36px;width:36px}.paper{font-size:14px}output{display:block;margin:7px 0 0;max-width:none;font-size:14px}.choices{gap:5px}.choices button{padding:7px;font-size:13px}.box{padding:10px}.doc{font-size:14px}}
+body{padding:5px 3px}#stage{display:flow-root}.chat,.box{margin:0}.compare+.box{margin-top:10px}.bubble{max-width:100%}.terminal{margin:0;padding:14px}.terminal pre{max-height:92px;overflow:auto;overflow-wrap:anywhere}.terminal pre:empty{display:block;margin:0}.terminal form{margin:0}.social{padding:18px 0}.choices{flex-wrap:wrap}#stage .hero{min-height:0;height:100vh}body:has(.hero){padding:0}.chat{gap:8px}.bubble>div{padding:8px 13px}.bubble p{line-height:1.38}.bubble small{display:inline-block}.paper{padding:10px 14px}.box{padding:14px}output{font-size:15px;line-height:1.35}@media(max-width:550px){body{font-size:14px}.choices button{font-size:13px;padding:7px}.bubble>div{padding:6px 9px}.bubble small{font-size:11px}.terminal input{min-width:0}.terminal button{font-size:13px}.compare{gap:6px}.paper{padding:9px}.hero #art{width:46%}}body{padding:1px 3px}.bubble svg{flex:none}.bubble>div{font-size:16px;line-height:1.35}.bubble p{line-height:1.4}.bubble>div{padding:7px 13px}.chat{gap:7px}
+.terminal{height:calc(100vh - 2px);display:flex;flex-direction:column;justify-content:flex-end;padding:11px 15px}.terminal pre{min-height:0;line-height:1.4}.terminal pre:empty:before{content:"~/pizza";color:#c2bad9}.terminal pre:empty{margin:auto 0}.terminal form{border-top:1px solid #ffffff20;padding-top:5px}
+.doc p{margin:8px 0 0}.doc pre{margin:4px 0}.box .choices{margin-top:6px}.box .check{margin-top:10px}.paper div{margin:3px 0}.paper strong{font-size:22px}.paper{line-height:1.35}.box{padding:12px 14px}output{display:inline-block;margin:0 0 0 12px;max-width:calc(100% - 154px);vertical-align:middle}output:empty{display:none}
+.social{position:relative;isolation:isolate;overflow:hidden;padding:0;height:146px;display:grid;place-content:center;background:radial-gradient(ellipse at 17% 50%,#ffe4cf,transparent 49%),radial-gradient(ellipse at 86% 50%,#dceeff,transparent 50%);border-radius:22px}
+.social h2{font-size:24px;margin:0 0 8px}.social a{animation:none;margin:3px 5px;padding:8px 16px;color:#232536}.social a:hover{transform:translateY(-2px)}.wing{width:calc(50% - 160px);position:absolute;top:0;bottom:0;height:100%;left:0;z-index:-1}.wing.right{left:auto;right:0;transform:scaleX(-1)}.wing .parcel{animation:bob 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}.right .parcel{animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(7deg)}}
+@media(max-width:660px){.wing{display:none}.social h2{font-size:21px}.social a{font-size:15px;padding:8px 12px}.bubble>div{font-size:14px;padding:6px 9px}.bubble small{font-size:11px}.bubble strong{font-size:13px}.bubble svg{min-width:36px;width:36px}.paper{font-size:14px}output{display:block;margin:7px 0 0;max-width:none;font-size:14px}.choices{gap:5px}.choices button{padding:7px;font-size:13px}.box{padding:10px}.doc{font-size:14px}}
+body:has(#stage[data-step] .chat){padding:1px 3px}
+#stage[data-step] .chat{min-height:calc(100vh - 2px);align-content:space-between}
+#stage[data-step] .bubble>div{padding-block:clamp(5px,calc((100vh - 160px)/6),12px)}
+#stage[data-step="5"] .bubble>div{padding-block:clamp(5px,calc((100vh - 104px)/4),11px)}
+#stage[data-step="2"] .bubble>div{padding-block:clamp(4px,calc((100vh - 50px)/2),9px)}
+@media(max-width:900px) and (max-height:205px){
+#stage[data-step] .bubble>div{font-size:14px;padding:5px 9px}
+#stage[data-step] .bubble p{line-height:1.28}
+#stage[data-step] .chat{gap:4px}
+}
+@media(max-width:660px){
+#stage[data-step] .bubble>div{padding:5px 9px}
+#stage[data-step] .bubble p{line-height:1.32}
+#stage[data-step] .chat{gap:5px}
+}
+@media(min-width:661px) and (max-width:790px) and (max-height:205px){
+#stage[data-step] .bubble>div{padding-block:3px}
+}
+@media(max-width:910px) and (min-height:206px){
+#stage[data-step="0"] .bubble>div{padding-block:6px}
+}
+@media(max-width:660px) and (max-height:205px){
+#stage[data-step="0"] .bubble>div{padding-block:3px}
+#stage[data-step="0"] .bubble p{line-height:1.2}
+}
+@media(max-width:610px) and (max-height:72px){#stage[data-step="2"] .bubble>div{padding-block:2px}}
+@media(max-width:550px) and (max-height:140px){#stage[data-step="5"] .bubble>div{padding-block:2px}#stage[data-step="5"] .bubble p{line-height:1.22}}
+@media(max-width:410px) and (max-height:250px){
+#stage[data-step="0"] .bubble>div{padding-block:3px}
+#stage[data-step="0"] .bubble p{line-height:1.2}
+}
+html,body{overflow:clip}
+@keyframes message-in{from{opacity:0;transform:scale(.975)}to{opacity:1;transform:scale(1)}}
+.bubble{animation-name:message-in;transform-origin:left center}
+#stage[data-step] .chat{min-height:calc(100vh - 3px)}
+#stage[data-step] .chat.compact{gap:4px}
+#stage[data-step] .chat.compact .bubble>div{padding:3px 9px;line-height:1.2}
+#stage[data-step] .chat.compact .bubble p{line-height:1.25}
+#stage[data-step] .chat.tight .bubble>div{font-size:13px}
+#stage[data-step] .chat.tight .bubble small{display:none}
+#stage[data-step] .chat{align-content:center;min-height:calc(100vh - 2px)}#stage[data-step] .chat .bubble>div{padding:8px 14px}#stage[data-step] .chat .bubble p{line-height:1.38}.bubble[data-who=k]>div{background:#f5efff}.bubble[data-who=k] strong{color:#664397}
+@media(max-width:600px){#stage[data-step] .chat .bubble>div{padding:5px 9px}.bubble small{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.bubble svg{animation:nod 1.2s ease-out}.bubble>div{animation:arrive .45s both}.bubble p{animation:arrive .36s .16s both}}
+@keyframes arrive{from{opacity:.1;transform:translateX(-3px)}}@keyframes nod{0%,100%{transform:rotate(0)}40%{transform:rotate(-7deg)}70%{transform:rotate(3deg)}}
+</style></head><body><div id="stage" data-step="0"><div class="chat"></div></div><script>
+const $=s=>document.querySelector(s)
+function portrait(who,i){
+ if(who==='k')return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#eadfff"/><path fill="#442039" d="M18 75Q1 14 46 12Q92 4 81 74Z"/><circle cx="61" cy="17" r="16" fill="#442039"/><path fill="#7155bc" d="M9 100Q15 74 50 74T91 100"/><rect x="41" y="60" width="18" height="22" rx="8" fill="#e4a17c"/><rect x="23" y="16" width="54" height="57" rx="25" fill="#ffca9e"/><path fill="#442039" d="M20 53Q10 15 40 12Q90 3 78 55L69 37Q57 39 41 27Q38 38 26 40Z"/><g fill="none" stroke="#55384f" stroke-width="3"><circle cx="38" cy="48" r="10"/><circle cx="62" cy="48" r="10"/><path d="M48 48H52M44 62Q50 68 56 62"/></g><circle cx="38" cy="48" r="3"/><circle cx="62" cy="48" r="3"/></svg>`
+
+ if(who==='l')return `<svg viewBox="0 0 100 100" aria-hidden="true">
+<defs>
+<linearGradient id="sun${i}" x2=".15" y2="1"><stop stop-color="#ffebaa"/><stop offset=".65" stop-color="#ffc865"/><stop offset="1" stop-color="#e99139"/></linearGradient>
+<linearGradient id="face${i}" x2=".98" y2=".3"><stop stop-color="#f5986e"/><stop offset=".6" stop-color="#ffcb9d"/><stop offset="1" stop-color="#ffdab0"/></linearGradient>
+</defs>
+<circle cx="50" cy="50" r="50" fill="#cfeee9"/>
+<path fill="#df8835" d="M32 23Q6 12 10 51Q14 71 3 75Q24 91 37 72Z"/>
+<path fill="url(#sun${i})" d="M34 24C20 12 6 26 8 48Q11 66 4 72C28 67 14 40 34 24"/>
+<path fill="#ce5044" d="M22 31Q19 19 31 18L38 26L28 35Z"/>
+<path fill="#f19b78" d="M41 59L61 66L60 79L72 85L43 94L29 83Q42 78 41 59"/>
+<path fill="#ea6049" d="M6 103Q12 83 34 77Q47 90 63 78Q84 81 93 103Z"/>
+<path fill="#fff3da" d="M29 79L34 76Q48 88 63 77L69 80Q49 97 29 79"/>
+<g transform="rotate(7 53 47)">
+<path fill="#d48235" d="M36 72Q18 63 19 39C20 2 72 0 82 30Q84 49 72 59Z"/>
+<path fill="url(#face${i})" d="M30 46Q32 19 59 19Q81 19 80 46Q80 55 76 62Q70 75 60 75C47 74 38 66 35 59C24 63 21 47 30 46"/>
+<path fill="#e78e67" d="M29 51Q31 48 34 54Q30 53 31 57Z"/>
+<path fill="#bd6b2e" d="M33 49Q34 23 55 15Q77 10 81 39Q69 36 64 26Q58 38 42 41L36 54Z"/>
+<path fill="url(#sun${i})" d="M23 54C11 29 30 3 54 7Q65 7 69 13Q85 16 84 42Q74 33 65 22C60 35 42 33 36 48Q22 41 29 57Z"/>
+<path fill="#fff3bf" d="M25 37Q28 9 58 11Q36 15 25 37M70 17Q79 18 81 32Z"/>
+<path fill="none" stroke="#905337" stroke-width="2.4" stroke-linecap="round" d="M43 43Q48 39 54 42M65 41Q70 38 74 41"/>
+<g fill="#382438"><ellipse cx="50" cy="49" rx="3.1" ry="3.9"/><ellipse cx="70" cy="48" rx="2.8" ry="3.7"/></g>
+<g fill="#fff"><circle cx="50.7" cy="47.6" r="1"/><circle cx="70.6" cy="46.6" r=".9"/><circle cx="32" cy="59" r="2.8"/></g>
+<g fill="#f38076" opacity=".58"><ellipse cx="45" cy="56" rx="5.6" ry="3"/><ellipse cx="74" cy="54.5" rx="3.6" ry="2.6"/></g>
+<path d="M61 50L64 55L61 56" stroke="#dd8966" fill="none" stroke-width="1.7" stroke-linecap="round"/>
+<path fill="#ad4943" d="M52 60Q59 63 68 59Q61 72 52 60"/>
+<path fill="#fff" d="M53 60Q59 62 67 59Q61 65 53 60"/>
+</g><\/svg>`
+ const lena=who==='l',anton=who==='a',id='pic'+i
+ const palette=lena?['#ffebbe','#ffac82','#a54429','#4c1e23','#ff7253','#cf3042']:anton?['#d4edff','#8badff','#45344b','#191527','#4d8aff','#2642b2']:['#eddfff','#b5a0fd','#ad6233','#633524','#9860ff','#6134bf']
+ const grad=(k,a,b)=>`<linearGradient id="${id+k}" x2=".65" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
+ const bg=grad('bg',...palette),hair=grad('hair',...palette.slice(2)),coat=grad('coat',...palette.slice(4))
+ const paint=k=>'url(#'+id+k+')'
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>${bg+hair+coat+grad('skin','#ffe1b6','#f29b72')}<clipPath id="${id}clip"><circle cx="50" cy="50" r="50"/></clipPath></defs>
+ <g clip-path="${paint('clip')}"><rect width="100" height="100" fill="${paint('bg')}"/>
+ ${lena?'<path fill="'+paint('hair')+'" d="M11 72C19 60 7 33 23 17C35 3 52 5 59 9C84 7 87 34 85 50Q84 70 91 74Q87 94 50 91T11 72"/><path d="M18 63Q12 19 43 12" stroke="#e48045" fill="none" stroke-width="3"/>':''}
+ <path fill="${paint('coat')}" d="M8 106Q13 76 49 75T92 106"/>
+ <path d="M40 64V78Q51 94 60 78V64" fill="#e98a61"/>
+ <g transform="rotate(${lena?-6:anton?4:-3} 50 50)">
+ <g fill="#f5a279"><ellipse cx="24" cy="53" rx="6" ry="8"/><ellipse cx="76" cy="53" rx="6" ry="8"/></g>
+ <rect x="24" y="19" width="52" height="56" rx="25" fill="${paint('skin')}"/>
+ <path fill="${paint('hair')}" d="${lena?'M20 55Q10 15 47 11Q83 4 80 55Q71 51 63 28Q54 38 31 38Q31 50 20 55Z':anton?'M24 49Q12 36 21 27Q16 16 34 17Q42 2 55 12Q71 7 73 19Q86 23 76 49L70 42L68 31Q49 39 32 31L29 44Z':'M22 49Q10 35 19 26Q13 23 16 15Q26 21 39 11Q56 1 66 14Q84 14 77 49L70 39L66 29Q46 42 29 34L27 47Z' }"/>
+ <g fill="none" stroke-linecap="round"><path d="M33 44Q38 41 43 43M57 43Q62 41 67 44" stroke="${palette[3]}" stroke-width="${lena?2:3}"/><path d="M50 52L48 57H51" stroke="#d7815a" stroke-width="2"/><path d="M42 61Q50 69 58 61" stroke="#9c4036" stroke-width="2.6"/></g>
+ ${[38,62].map(x=>`<ellipse cx="${x}" cy="51" rx="3.2" ry="4.3" fill="#2a2131"/><circle cx="${x+1}" cy="49" r="1.1" fill="white"/><ellipse cx="${x<50?33:67}" cy="58" rx="5" ry="2.9" fill="#f57763" opacity=".56"/>`).join('')}
+ ${anton?'<g fill="none" stroke="#282137" stroke-width="3.5"><rect x="27" y="44" width="20" height="16" rx="7"/><rect x="53" y="44" width="20" height="16" rx="7"/><path d="M47 49Q50 47 53 49"/></g>':lena?'<path d="M32 50l5 1M68 50l-5 1" stroke="#481c20" stroke-width="3" stroke-linecap="round"/><path d="M42 61Q50 65 58 61Q50 74 42 61" fill="#aa3940"/><g fill="#fff3ce" stroke="#fff6a4"><circle cx="23" cy="61" r="3.6"/><circle cx="77" cy="61" r="3.6"/></g>':''}
+ </g>
+ ${lena?'<path fill="#fff7df" d="M26 81L34 78L38 88H62L66 78L74 81L70 100H30Z"/>':anton?'<path fill="#fff" opacity=".85" d="M33 77L50 88L67 77L60 96H40Z"/>':''}
+ </g><\/svg>`
+}
+const profiles={k:['Катя','Редактор меню'],l:['Лена','Владелица пиццерии'],a:['Антон','Разработчик'],me:['Вы','Команда сайта']}
+function message(el,i){
+ const who=el.dataset.who,[name,role]=profiles[who],txt=el.textContent
+ el.className='bubble '+(who==='a'?'alt':'')
+ el.innerHTML=portrait(who,i)+'<div><strong>'+name+'</strong><small>'+role+'</small><p></p></div>'
+ el.querySelector('p').textContent=txt
+}
+const state={price:"",addr:"",v:2,log:[]},root=$("#stage"),i=Number(root.dataset.step)
+ const lines={"1": ["l", "Нашла ещё одну папку с меню. Она называется «Старое». Внутри файл «Новое». Вам переслать?", ""], "2": ["l", "Посмотри, пожалуйста, как будет выглядеть 700. Только я ещё не решила, оставим ли столько.", ""], "3": ["a", "Ты поменял цену на 650? Я открываю файл, а там 700.", ""], "4": ["k", "Я в подписи написала «журналы». Через месяц кто вспомнит, что это были журналы кассы?", ""], "5": ["l", "На витрине уже висит плакат с ценой 520. Оставляем её.", ""], "6": ["a", "Скинь, пожалуйста, ссылку на репозиторий. Я нашёл ошибку в адресе доставки.", ""], "7": ["a", "Дворов там тоже два. Напиши, пожалуйста, что вход рядом с аптекой.", "на проверке"], "8": ["l", "Хочу поставить у входа второй экран. Давайте пока покажем на обоих одно меню.", ""], "9": ["l", "На листовках номер правильный, а на сайте в конце две восьмёрки. Люди звонят в шиномонтаж.", ""], "10": ["a", "Я точно видел твою кнопку самовывоза. Даже успел нажать. Почему теперь и кнопки нет, и ветки нет?", ""], "11": ["l", "Сайт можем поменять хоть сейчас. А на кассах обновления ставят раз в месяц. Завтра приедет мастер. Что ему отдать?", ""], "12": ["a", "Нарисовал новый логотип. В письмах он уже появился. Почему на сайте старый?", ""], "13": ["l", "Завтра открываем вторую точку. В десять привезут печь. Пожалуйста, сделайте так, чтобы к десяти никто не приехал за пиццей.", "пятница, 18:40"], "14": ["a", "С адресом разобрался. А теперь я оставлю время 10 и просто поменяю пиццерию. Чек пересчитается?", ""], "15": ["l", "Первый заказ на Речной забрали. На Садовой к этому времени успели выдать уже девять. Спасибо!", "суббота, 11:04"], "16": ["a", "У меня есть минута. Можешь показать, что именно мы поменяли перед открытием?", ""]}
+const [who,body,info]=lines[location.hash.slice(1)]||lines["1"]
+if(info)profiles[who][1]=info
+const bubble=document.createElement('div')
+bubble.dataset.who=who
+bubble.textContent=body
+root.querySelector('.chat').append(bubble)
+message(bubble,0)
+
+function fitChat(){
+ const chat=root.querySelector('.chat')
+ chat.classList.remove('compact','tight')
+ for(const mode of ['compact','tight']){
+   if(chat.offsetHeight<=innerHeight-2) break
+   chat.classList.add(mode)
+ }
+}
+fitChat()
+addEventListener('resize',fitChat)
+document.fonts.ready.then(fitChat)
+</script></body></html>
