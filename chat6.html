@@ -66,23 +66,31 @@ html,body{overflow:clip}
 const $=s=>document.querySelector(s)
 function portrait(who,i){
  if(who==='l')return `<svg viewBox="0 0 100 100" aria-hidden="true">
-<defs><linearGradient id="gold${i}" x2=".9" y2=".4"><stop stop-color="#d99c48"/><stop offset=".42" stop-color="#ffe69a"/><stop offset="1" stop-color="#dfae5c"/></linearGradient></defs>
-<circle cx="50" cy="50" r="50" fill="#ffe3ce"/>
-<g transform="rotate(-4 50 50)"><path fill="#c88939" d="M12 81Q18 75 16 45Q14 7 50 7Q82 5 84 41Q82 71 90 81Q71 88 62 75L37 75Q26 88 12 81"/>
-<path fill="#efaa80" d="M40 63L39 75L24 81L50 95L76 81L61 75L60 63Z"/>
-<path fill="#bb4851" d="M6 105Q10 80 39 74Q50 89 61 74Q90 80 94 105Z"/>
-<path fill="#fff7e8" d="M31 77L39 74Q50 86 61 74L69 77Q50 103 31 77"/>
-<path fill="#ffd1ad" d="M24 39Q24 14 50 14Q77 14 76 43L74 55Q72 65 58 72Q50 76 42 72Q28 65 26 55Z"/>
-<path fill="url(#gold${i})" d="M10 78Q19 70 16 42Q14 8 46 6Q57 5 63 10Q84 12 83 43Q82 66 91 78Q68 80 72 57L72 38Q64 34 59 22Q49 34 29 38C19 57 42 78 18 86Q23 78 19 71L10 78Z"/>
-<path fill="#ffefbc" d="M21 39Q22 11 54 11Q29 17 21 39M65 14Q80 19 79 42Q76 24 65 14"/>
-<g fill="none" stroke-linecap="round">
-<path d="M33 42Q38 39 44 41M56 41Q62 39 67 42" stroke="#946035" stroke-width="2.5"/>
-<path d="M50 48L48 55Q49 56 52 55" stroke="#d58b68" stroke-width="1.8"/>
-<path d="M42 60Q50 68 58 60" stroke="#bc5656" stroke-width="2.8"/>
-<path d="M33 55h3M64 55h3" stroke="#ff9c8b" stroke-width="5"/>
-</g>
-<g fill="#39303a"><ellipse cx="39" cy="48" rx="3.3" ry="4"/><ellipse cx="61" cy="48" rx="3.3" ry="4"/></g>
-<g fill="#fff"><circle cx="40" cy="47" r=".95"/><circle cx="62" cy="47" r=".95"/><circle cx="26" cy="57" r="3"/><circle cx="74" cy="57" r="3"/></g>
+<defs>
+<linearGradient id="sun${i}" x2=".15" y2="1"><stop stop-color="#ffebaa"/><stop offset=".65" stop-color="#ffc865"/><stop offset="1" stop-color="#e99139"/></linearGradient>
+<linearGradient id="face${i}" x2=".98" y2=".3"><stop stop-color="#f5986e"/><stop offset=".6" stop-color="#ffcb9d"/><stop offset="1" stop-color="#ffdab0"/></linearGradient>
+</defs>
+<circle cx="50" cy="50" r="50" fill="#cfeee9"/>
+<path fill="#df8835" d="M32 23Q6 12 10 51Q14 71 3 75Q24 91 37 72Z"/>
+<path fill="url(#sun${i})" d="M34 24C20 12 6 26 8 48Q11 66 4 72C28 67 14 40 34 24"/>
+<path fill="#ce5044" d="M22 31Q19 19 31 18L38 26L28 35Z"/>
+<path fill="#f19b78" d="M41 59L61 66L60 79L72 85L43 94L29 83Q42 78 41 59"/>
+<path fill="#ea6049" d="M6 103Q12 83 34 77Q47 90 63 78Q84 81 93 103Z"/>
+<path fill="#fff3da" d="M29 79L34 76Q48 88 63 77L69 80Q49 97 29 79"/>
+<g transform="rotate(7 53 47)">
+<path fill="#d48235" d="M36 72Q18 63 19 39C20 2 72 0 82 30Q84 49 72 59Z"/>
+<path fill="url(#face${i})" d="M30 46Q32 19 59 19Q81 19 80 46Q80 55 76 62Q70 75 60 75C47 74 38 66 35 59C24 63 21 47 30 46"/>
+<path fill="#e78e67" d="M29 51Q31 48 34 54Q30 53 31 57Z"/>
+<path fill="#bd6b2e" d="M33 49Q34 23 55 15Q77 10 81 39Q69 36 64 26Q58 38 42 41L36 54Z"/>
+<path fill="url(#sun${i})" d="M23 54C11 29 30 3 54 7Q65 7 69 13Q85 16 84 42Q74 33 65 22C60 35 42 33 36 48Q22 41 29 57Z"/>
+<path fill="#fff3bf" d="M25 37Q28 9 58 11Q36 15 25 37M70 17Q79 18 81 32Z"/>
+<path fill="none" stroke="#905337" stroke-width="2.4" stroke-linecap="round" d="M43 43Q48 39 54 42M65 41Q70 38 74 41"/>
+<g fill="#382438"><ellipse cx="50" cy="49" rx="3.1" ry="3.9"/><ellipse cx="70" cy="48" rx="2.8" ry="3.7"/></g>
+<g fill="#fff"><circle cx="50.7" cy="47.6" r="1"/><circle cx="70.6" cy="46.6" r=".9"/><circle cx="32" cy="59" r="2.8"/></g>
+<g fill="#f38076" opacity=".58"><ellipse cx="45" cy="56" rx="5.6" ry="3"/><ellipse cx="74" cy="54.5" rx="3.6" ry="2.6"/></g>
+<path d="M61 50L64 55L61 56" stroke="#dd8966" fill="none" stroke-width="1.7" stroke-linecap="round"/>
+<path fill="#ad4943" d="M52 60Q59 63 68 59Q61 72 52 60"/>
+<path fill="#fff" d="M53 60Q59 62 67 59Q61 65 53 60"/>
 </g><\/svg>`
  const lena=who==='l',anton=who==='a',id='pic'+i
  const palette=lena?['#ffebbe','#ffac82','#a54429','#4c1e23','#ff7253','#cf3042']:anton?['#d4edff','#8badff','#45344b','#191527','#4d8aff','#2642b2']:['#eddfff','#b5a0fd','#ad6233','#633524','#9860ff','#6134bf']
