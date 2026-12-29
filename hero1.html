@@ -1,0 +1,126 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Как устроен курс · Ветка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202638;font:17px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{width:min(94%,940px);margin:auto;padding:18px 0 36px}nav,footer,.line,.bubble,.brand,.choices{display:flex;align-items:center;gap:10px}nav,footer,.line{justify-content:space-between}nav{padding:0 0 15px;border-bottom:1px solid #ececf2;margin-bottom:20px;font-size:14px;color:#606575}nav div{display:flex;gap:5px}button,input,textarea{font:inherit}button,a{cursor:pointer;color:inherit;border:none;background:none}button:focus-visible,a:focus-visible{outline:3px solid #5372f7;outline-offset:3px}nav button{background:#e8e9ef;border-radius:6px;width:25px;height:23px;padding:0;font:600 12px system-ui}nav .on,.next{background:#ed4920;color:white}footer{border-top:1px solid #eeeef4;margin-top:24px;padding-top:16px}footer button,.check{font-size:15px;font-weight:600;padding:10px 20px;border-radius:12px}button:hover,a:hover{filter:brightness(.94)}p{margin:16px 0}b{color:#b43515}.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 82% 50%,#ffd29d,transparent 48%),linear-gradient(120deg,#fff5ea,#ffe6cb);border-radius:26px;padding:30px 5%;display:flex;align-items:center;min-height:225px}.hero h1{margin:8px 0 0;line-height:1.02;letter-spacing:-.055em;font-size:clamp(34px,5.4vw,58px)}h1 span{color:#df4017}.hero small{font-weight:650;color:#9d4126;font-size:14px}.hero #art{position:absolute;width:min(43%,326px);right:6%;top:48%;transform:translateY(-50%);z-index:-1}.hero svg{display:block;width:100%;overflow:visible;animation:float 7s ease-in-out infinite}.hero:before,.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#ef5428 0 14px,#fff3de 14px 28px)}.hero:before{bottom:8px;background-position:14px 0}.ticket{position:absolute;right:5%;bottom:17%;background:white;padding:9px 21px;border-radius:12px;box-shadow:0 8px 20px #9b3d172b;font-weight:750;font-size:22px;transform:rotate(8deg);animation:land .65s ease-out both}.ticket small{display:block;font-size:12px}.chat{margin:21px 0;display:grid;gap:12px}.bubble{align-items:flex-start;animation:appear .45s both;max-width:86%;justify-self:start}.bubble:nth-child(2){animation-delay:.5s}.bubble:nth-child(3){animation-delay:1s}.bubble>div{background:#fff1e9;padding:10px 18px 12px;border-radius:5px 19px 19px 19px}.bubble.alt>div{background:#edf2ff}.bubble strong{color:#b33d18;font-size:14px}.bubble.alt strong{color:#3055bd}.bubble small{font-size:13px;color:#576477;margin-left:9px}.bubble svg{width:44px;min-width:44px;display:block}.bubble p{margin:1px 0 0}.box{background:#f6f7fb;border-radius:20px;padding:22px;margin:18px 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.paper{background:white;border:1px solid #e3e5ed;padding:18px;border-radius:16px}.paper small{color:#686c80}.paper div{margin:15px 0 3px}.paper strong{font-size:26px}.choices{margin-top:9px;flex-wrap:wrap}.choices button,.check{background:#fff;border:1px solid #dddfee;border-radius:12px;padding:8px 15px}.choices button[aria-pressed=true]{background:#264cc7;color:white;border-color:#264cc7}.check{background:#ef4b22;color:white;border:none;margin-top:17px}output{display:block;font-weight:500;margin-top:12px}output:empty{margin:0}.ok{color:#12704c}code,pre{font:15px/1.6 ui-monospace,monospace}code{color:#9d3115;background:#fff0e9;border-radius:6px;padding:2px 5px}pre{white-space:pre-wrap;margin:0}.terminal{padding:20px;background:#201e35;color:white;border-radius:18px}.terminal form{display:flex;align-items:center;gap:10px;color:#ffa77f}.terminal input{flex:1;min-width:0;background:transparent;border:none;color:white;font:16px monospace;padding:10px}.terminal button{color:white;background:#ef4b22;padding:6px 14px;border-radius:11px}.social{text-align:center;background:radial-gradient(ellipse,#f1ebff,white 70%);padding:55px 0}.social h2{letter-spacing:-.04em;line-height:1.2}.social a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;margin:6px;background:white;box-shadow:0 6px 19px #54418a20;border-radius:14px;font-weight:600;text-decoration:none;animation:float 5s ease-in-out infinite}.social a+a{animation-delay:-2s}.social img{width:25px}textarea{width:100%;padding:14px;border:1px solid #ced2db;border-radius:14px}.scene{animation:appear .34s both}details{margin:15px 0}summary{color:#3651b5;cursor:pointer}.doc{animation:appear .35s both}.tiny{font-size:14px;color:#646b7b}
+@keyframes float{50%{transform:translateY(-5px) rotate(3deg)}}@keyframes land{from{opacity:0;transform:translateY(-16px) rotate(-8deg)}}@keyframes appear{from{opacity:0;transform:translateY(7px)}}
+@media(max-width:600px){body{font-size:16px}nav{align-items:flex-start;flex-direction:column}.hero{min-height:162px;padding:16px 4% 30px}.hero h1{font-size:8vw}.hero small{font-size:11px}.hero #art{right:0;width:min(47%,228px)}.ticket{font-size:15px;padding:3px 9px}.ticket small{font-size:9px}.bubble{max-width:100%;gap:6px}.bubble>div{padding:8px 12px}.bubble svg{min-width:32px;width:32px}.box,.paper{padding:12px}.paper{font-size:14px}.compare{gap:5px}.choices button{padding:7px 10px;font-size:14px}.terminal{padding:11px}.terminal button{font-size:14px}.terminal input{width:80px}.social a{padding:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.terminal input:focus,.terminal input:focus-visible{outline:none;box-shadow:none;caret-color:#ffb385}.terminal form:focus-within label{color:#ffbe8b;text-shadow:0 0 10px #ff7642}.terminal form:focus-within label:after{content:"";display:block;height:2px;background:#ff925b;border-radius:3px}
+.bubble svg{width:52px;min-width:52px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 3px 9px #38204617}
+.bubble[data-who=me]>div{background:#f4f0ff}.bubble[data-who=me] strong{color:#6732b3}
+@media(max-width:600px){.bubble svg{width:38px;min-width:38px}}
+body{padding:5px 3px}#stage{display:flow-root}.chat,.box{margin:0}.compare+.box{margin-top:10px}.bubble{max-width:100%}.terminal{margin:0;padding:14px}.terminal pre{max-height:92px;overflow:auto;overflow-wrap:anywhere}.terminal pre:empty{display:block;margin:0}.terminal form{margin:0}.social{padding:18px 0}.choices{flex-wrap:wrap}#stage .hero{min-height:0;height:100vh}body:has(.hero){padding:0}.chat{gap:8px}.bubble>div{padding:8px 13px}.bubble p{line-height:1.38}.bubble small{display:inline-block}.paper{padding:10px 14px}.box{padding:14px}output{font-size:15px;line-height:1.35}@media(max-width:550px){body{font-size:14px}.choices button{font-size:13px;padding:7px}.bubble>div{padding:6px 9px}.bubble small{font-size:11px}.terminal input{min-width:0}.terminal button{font-size:13px}.compare{gap:6px}.paper{padding:9px}.hero #art{width:46%}}</style></head><body><div id="stage" data-step="0"><div class="hero"><div><small>Пиццерия «Ветка»</small><h1>Плохой Git,<br><span>хороший Git</span></h1></div><div id="art"></div><div class="ticket"><small>Пепперони</small>520 ₽</div></div></div><script>
+const $=s=>document.querySelector(s)
+function pizza(){
+ let seed=87;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ const dots=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const pt=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
+ function round(r,k){return 'M'+dots(100,i=>pt(r+k*(.6*Math.sin(i*.44)+.4*Math.cos(i*.69)+.14*rand()),i*Math.PI/50).join(',')+' ')+'Z'}
+ function speck(n,r,palette,size){return dots(n,()=>{const [x,y]=pt(Math.sqrt(rand())*r,rand()*6.28);return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(.3+rand()*size)+'" ry="'+(.4+rand()*size*.75)+'" fill="'+palette[Math.floor(rand()*palette.length)]+'"/>'})}
+ function at(id,x,y,a,s=1){return '<use href="#'+id+'" transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"/>'}
+ const crust=round(109,3.2);
+ $('#art').innerHTML=`<svg viewBox="0 0 374 260" aria-label="Пицца пепперони" role="img">
+ <defs>
+ <radialGradient id="bread" cx=".48" cy=".45" r=".55"><stop offset=".65" stop-color="#e77f21"/><stop offset=".83" stop-color="#ffb146"/><stop offset=".91" stop-color="#ffcc73"/><stop offset="1" stop-color="#cc6218"/></radialGradient>
+ <linearGradient id="cheese" x2=".6" y2="1"><stop stop-color="#fff097"/><stop offset="1" stop-color="#ffb73f"/></linearGradient>
+ <linearGradient id="sausage" x2=".5" y2="1"><stop stop-color="#ff7144"/><stop offset="1" stop-color="#cf2213"/></linearGradient>
+ <linearGradient id="basil" x2=".2" y2="1"><stop stop-color="#9abf39"/><stop offset="1" stop-color="#197338"/></linearGradient>
+ <g id="green"><path d="M-18 0Q-3 -22 19 0Q-1 18 -18 0" fill="#65411e" opacity=".26" transform="translate(0 3)"/><path d="M-18 0Q-3 -22 19 0Q-1 18 -18 0" fill="url(#basil)"/><path d="M-18 0Q-3 -22 19 0Q-1 -4 -18 0" fill="#b6d451" opacity=".45"/><path d="M-20 1Q-2 -4 13 0M-6 -1L0 -7M1 -1L7 4" fill="none" stroke="#d7e580" stroke-width="1"/></g>
+ <g id="salami"><circle r="18" cy="3" fill="#ae3c0d" opacity=".45"/><circle r="17" cy="1.8" fill="#992518"/><circle r="17" fill="url(#sausage)" stroke="#bc3216" stroke-width="1.1"/><circle r="15" fill="none" stroke="#fc8044" stroke-width=".7"/>${speck(23,14,['#ffb364','#ff8053','#be351c','#e64221'],1.4)}</g>
+ <filter id="soft" x="-50%" width="200%" y="-100%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+ </defs>
+ <g fill="none" stroke="#eb743f" stroke-width="3.5" stroke-linecap="round"><path d="M47 86l12 7M62 72l7 12M42 106l11 1M308 180l12 2M302 191l10 9"/></g>
+ <ellipse cx="187" cy="203" rx="102" ry="27" fill="#b75517" opacity=".23" filter="url(#soft)"/>
+ <g id="pie"><g transform="translate(187 120) rotate(-12) scale(1.06 .89)">
+ <path d="${crust}" transform="translate(-3 11)" fill="#b9531c"/><path d="${crust}" transform="translate(-1 7)" fill="#da7523"/>
+ <path d="${crust}" fill="url(#bread)"/>
+ ${dots(95,i=>{let [x,y]=pt(96+rand()*10,i*.33);return '<ellipse transform="translate('+x+' '+y+') rotate('+i*19+')" rx="'+(.6+rand()*3)+'" ry="1.25" opacity=".6" fill="'+(i%2?'#aa4917':'#ffe48c')+'"/>'})}
+ <path d="${round(94,4)}" fill="#da4119"/><path d="${round(90,5)}" fill="url(#cheese)"/>
+ ${speck(175,86,['#ff9828','#ffdf6e','#fff5ad','#f27c19'],4)}
+ ${dots(8,i=>'<path transform="rotate('+i*45+')" d="M0 0L0 108" stroke="#ad441b" stroke-width="1.4" opacity=".47"/>')}
+ ${dots(8,i=>at('salami',...pt(71,i*.7854+.39),i*39,1+rand()*.13))}
+ ${dots(4,i=>at('salami',...pt(35,i*1.571+.44),i*57,.96))}
+ ${dots(8,i=>at('green',...pt(53+rand()*13,i*.7854),i*42+20,.55+rand()*.21))}
+ ${at('green',0,-2,120,.82)}${at('green',10,8,31,.6)}
+ </g></g><g id="leaf">${at('green',50,183,-47,1.03)}${at('green',72,189,-18,.64)}${at('green',312,43,144,.87)}${at('green',333,56,37,.53)}</g>
+ <g id="discount" transform="translate(284 62) rotate(11)" visibility="hidden"><path d="${round(33,3)}" fill="#e74c27" stroke="#fff" stroke-width="3"/><text y="6" font-size="17" fill="white" font-weight="800" text-anchor="middle">−20%</text></g><\/svg>`
+}
+function portrait(who,i){
+ const lena=who==='l',anton=who==='a',id='pic'+i
+ const palette=lena?['#ffebbe','#ffac82','#a54429','#4c1e23','#ff7253','#cf3042']:anton?['#d4edff','#8badff','#45344b','#191527','#4d8aff','#2642b2']:['#eddfff','#b5a0fd','#ad6233','#633524','#9860ff','#6134bf']
+ const grad=(k,a,b)=>`<linearGradient id="${id+k}" x2=".65" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
+ const bg=grad('bg',...palette),hair=grad('hair',...palette.slice(2)),coat=grad('coat',...palette.slice(4))
+ const paint=k=>'url(#'+id+k+')'
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>${bg+hair+coat+grad('skin','#ffe1b6','#f29b72')}<clipPath id="${id}clip"><circle cx="50" cy="50" r="50"/></clipPath></defs>
+ <g clip-path="${paint('clip')}"><rect width="100" height="100" fill="${paint('bg')}"/>
+ ${lena?'<path fill="'+paint('hair')+'" d="M11 72C19 60 7 33 23 17C35 3 52 5 59 9C84 7 87 34 85 50Q84 70 91 74Q87 94 50 91T11 72"/><path d="M18 63Q12 19 43 12" stroke="#e48045" fill="none" stroke-width="3"/>':''}
+ <path fill="${paint('coat')}" d="M8 106Q13 76 49 75T92 106"/>
+ <path d="M40 64V78Q51 94 60 78V64" fill="#e98a61"/>
+ <g transform="rotate(${lena?-6:anton?4:-3} 50 50)">
+ <g fill="#f5a279"><ellipse cx="24" cy="53" rx="6" ry="8"/><ellipse cx="76" cy="53" rx="6" ry="8"/></g>
+ <rect x="24" y="19" width="52" height="56" rx="25" fill="${paint('skin')}"/>
+ <path fill="${paint('hair')}" d="${lena?'M20 55Q10 15 47 11Q83 4 80 55Q71 51 63 28Q54 38 31 38Q31 50 20 55Z':anton?'M24 49Q12 36 21 27Q16 16 34 17Q42 2 55 12Q71 7 73 19Q86 23 76 49L70 42L68 31Q49 39 32 31L29 44Z':'M22 49Q10 35 19 26Q13 23 16 15Q26 21 39 11Q56 1 66 14Q84 14 77 49L70 39L66 29Q46 42 29 34L27 47Z' }"/>
+ <g fill="none" stroke-linecap="round"><path d="M33 44Q38 41 43 43M57 43Q62 41 67 44" stroke="${palette[3]}" stroke-width="${lena?2:3}"/><path d="M50 52L48 57H51" stroke="#d7815a" stroke-width="2"/><path d="M42 61Q50 69 58 61" stroke="#9c4036" stroke-width="2.6"/></g>
+ ${[38,62].map(x=>`<ellipse cx="${x}" cy="51" rx="3.2" ry="4.3" fill="#2a2131"/><circle cx="${x+1}" cy="49" r="1.1" fill="white"/><ellipse cx="${x<50?33:67}" cy="58" rx="5" ry="2.9" fill="#f57763" opacity=".56"/>`).join('')}
+ ${anton?'<g fill="none" stroke="#282137" stroke-width="3.5"><rect x="27" y="44" width="20" height="16" rx="7"/><rect x="53" y="44" width="20" height="16" rx="7"/><path d="M47 49Q50 47 53 49"/></g>':lena?'<path d="M32 50l5 1M68 50l-5 1" stroke="#481c20" stroke-width="3" stroke-linecap="round"/><path d="M42 61Q50 65 58 61Q50 74 42 61" fill="#aa3940"/><g fill="#fff3ce" stroke="#fff6a4"><circle cx="23" cy="61" r="3.6"/><circle cx="77" cy="61" r="3.6"/></g>':''}
+ </g>
+ ${lena?'<path fill="#fff7df" d="M26 81L34 78L38 88H62L66 78L74 81L70 100H30Z"/>':anton?'<path fill="#fff" opacity=".85" d="M33 77L50 88L67 77L60 96H40Z"/>':''}
+ </g><\/svg>`
+}
+const profiles={l:['Лена','Владелица пиццерии'],a:['Антон','Разработчик'],me:['Вы','Команда сайта']}
+function message(el,i){
+ const who=el.dataset.who,[name,role]=profiles[who],txt=el.textContent
+ el.className='bubble '+(who==='a'?'alt':'')
+ el.innerHTML=portrait(who,i)+'<div><strong>'+name+'</strong><small>'+role+'</small><p></p></div>'
+ el.querySelector('p').textContent=txt
+}
+const state={price:"",addr:"",v:2,log:[]},root=$("#stage"),i=Number(root.dataset.step)
+ root.querySelectorAll('[data-who]').forEach(message)
+ if($("#art"))pizza()
+ if(i===1){
+  root.querySelectorAll('[data-key]').forEach(group=>{
+   const key=group.dataset.key
+   for(const b of group.children){
+    b.setAttribute('aria-pressed',b.textContent===state[key])
+    b.onclick=()=>{
+     state[key]=b.textContent
+     for(const x of group.children)x.setAttribute('aria-pressed',x===b)
+     $('output').textContent=''
+    }
+   }
+  })
+  $('.check').onclick=()=>{
+   const o=$('output'),price=state.price==='650 ₽',address=state.addr==='Садовая, 17А'
+   o.className=price&&address?'ok':''
+   o.textContent=!state.price||!state.addr?'Выберите цену и адрес выдачи.':price&&address?'Можно открываться. За пиццу возьмут 650 ₽, а покупатель придёт к новой двери.':!price&&!address?'Вы поставили субботнюю скидку и оставили вчерашний адрес. Сверьтесь с сообщениями Лены.':!price?'Адрес верный. А в какой день начинается скидка?':'Цена верная. Проверьте номер дома, у Лены в сообщении есть ещё одна буква.'
+  }
+ }
+ if($("#versions")){
+ const rows=[['650','17','В четверг заказы выдавали в соседнем доме. Нужен более поздний снимок.'],['650','17А','Это меню подходит для пятницы. Смена адреса уже здесь, а скидки ещё нет.'],['520','17А','Это субботний вариант. Поищите снимок до скидки.']]
+
+ function select(k){
+  state.v=k
+  const [price,address,info]=rows[k]
+  for(const [n,b] of [...$('#versions').children].entries())b.setAttribute('aria-pressed',n===k)
+  $('#snapshot').innerHTML='<div class="doc"><p><code>menu.txt</code></p><pre>Пепперони   '+price+' ₽\nСадовая, '+address+'</pre><p class="'+(k===1?'ok':'')+'">'+info+'</p></div>'
+ }
+ for(const [n,b] of [...$('#versions').children].entries())b.onclick=()=>select(n)
+ select(state.v)
+ }
+ if(i===3){
+ const log=$('pre'),cmd=$('#cmd')
+ log.textContent=state.log.join('\n')
+ $('form').onsubmit=e=>{
+ e.preventDefault()
+ const x=cmd.value.trim().replace(/^\$\s*/,'').replace(/\s+/g,' ')
+ if(!x)return
+ cmd.value=''
+ if(x==='clear')state.log=[]
+ else{
+ const response=x==='cat menu.txt'||x==='cat ./menu.txt'?'Пепперони 650 ₽\nСадовая, 17А':x==='ls'?'menu.txt':x==='pwd'?'~/pizza':x.startsWith('cat ')?'No such file or directory\nПроверьте имя файла через ls.':'Здесь доступны cat menu.txt, ls, pwd и clear.'
+ state.log.push('$ '+x+'\n'+response);state.log=state.log.slice(-5)
+ }
+ log.textContent=state.log.join('\n')
+ log.scrollTop=log.scrollHeight;cmd.focus()
+ }
+ }
+</script></body></html>
