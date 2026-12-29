@@ -56,3 +56,5 @@ form button{color:#90c4ff}
 .node{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 66%,white),var(--c) 65%,color-mix(in srgb,var(--c) 86%,black));box-shadow:0 2px 6px #1b33552b,0 0 0 1px #00000009}
 #action{background:linear-gradient(#087ff3,#006ada);box-shadow:0 2px 4px #0071e321,inset 0 1px #ffffff24}
 @media(prefers-reduced-motion:no-preference){.fresh{stroke-dasharray:1;animation:trace .34s ease-out both}@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+
+#line:focus-visible{outline:none;caret-color:#ff9760}#shell:focus-within{border-color:#ffa67d}

@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s),view=$('#view'),bar=$('#buttons'),msg=$('#message')
 let mode=location.hash.slice(1),i=0
+document.body.dataset.scene=mode
 function button(label,fn,cls=''){let b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;return b}
 function paint(html,text){
  view.innerHTML=html;msg.textContent=text;bar.replaceChildren();view.classList.remove('fresh');void view.offsetHeight;view.classList.add('fresh')
@@ -40,7 +41,7 @@ function render(){
  case 'stash':
  sequence(['Правки','git stash push','git stash pop'],[[row(card('Файл','700 ₽'),card('Коммит','650 ₽')),'Вы ещё не закончили менять цены.'],[row(card('Файл','650 ₽'),card('В запасе','700 ₽')),'Рабочая копия чистая. Можно переключаться.'],[row(card('Файл','700 ₽'),card('В запасе','Пусто')),'Правка применилась без конфликта. Запись удалена из списка stash.']]);break
  case 'remote':
- sequence(['Старт','git fetch','git merge --ff-only origin/main'],[['A','A'],['A','B'],['B','B']].map(([x,y],j)=>[row(card('main',x),card('origin/main',y),card('GitHub','B')),['Коллега отправил B на сервер.','Ссылка на серверную ветку обновилась. Локальная main пока на A.','Теперь main тоже указывает на B.'][j]]));break
+ sequence(['Старт','git fetch','git merge --ff-only origin/main'],[['A','A'],['A','B'],['B','B']].map(([x,y],j)=>[row(card('main',x),card('origin/main',y),card('Сервер','B')),['Коллега отправил B на сервер.','Ссылка на серверную ветку обновилась. Локальная main пока на A.','Теперь main тоже указывает на B.'][j]]));break
  case 'review':
  sequence(['Открыть PR','Правка','Одобрение','Слияние'],['Нашли опечатку в цене.','Автор отправил исправление в ту же ветку.','Ревьюер проверил новую версию.','Изменение попало в main.'].map((t,n)=>[row(card('Ветка',n?'650 ₽':'6500 ₽'),card(n<3?'Проверка':'Готово',['?','…','✓','✓'][n]),card('main',n<3?'600 ₽':'650 ₽')),t]));break
  case 'objects':
@@ -73,7 +74,7 @@ function bisect(lo=0,hi=7){
  }
  if(hi-lo===1)bar.append(button('Сначала',()=>bisect()))
 }
-const list=[['pick','A · Меню'],['fixup','B · Опечатка'],['pick','C · Адрес']]
+const list=[['pick','A · Суббота'],['fixup','B · ой'],['pick','C · Воскресенье']]
 function stack(){
  paint('<div id="stack"></div>','')
  list.forEach(([op,label],j)=>{

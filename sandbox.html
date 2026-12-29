@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пиццерия · Практика Git</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#24242c;font:16px/1.5 system-ui,sans-serif;--accent:#e6411c;--line:#e7e6e4;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+main{max-width:1100px;margin:0 auto;padding:0 26px 32px}button,input{font:inherit;color:inherit}button{background:none;cursor:pointer;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .18s,transform .18s,color .18s}button:active{transform:scale(.975)}button:focus-visible{outline:3px solid #f69360;outline-offset:2px}button:disabled{cursor:default}i{display:inline-flex}button:hover{color:var(--accent)}header,.bar,.logo,.tools,nav,.bar b,.termbar,.termbar b,.product,#refs,.prices,form,#task,.bar>div{display:flex;align-items:center}
+header,.bar,.product{justify-content:space-between}header{height:76px;border-bottom:1px solid var(--line)}.logo{gap:10px;font-size:19px;letter-spacing:-.8px}.logo span{color:var(--accent)}.tools{font-size:14px;gap:8px;font-weight:600}.tools button{border:1px solid var(--line);height:36px;padding:0 12px;border-radius:12px}#reset{width:36px;padding:0}
+nav{gap:9px;margin-top:24px;flex-wrap:wrap}nav button{font-size:13px;padding:6px 13px 6px 8px;border-radius:30px;color:#696972;font-weight:600}nav em{border-radius:50%;width:21px;height:21px;background:#f1f1f4;line-height:21px;font-style:normal;font-size:12px}nav button[aria-current=true]{background:#fff0e8;color:#cf3611}nav button[aria-current=true] em{background:#ed512b;color:#fff}nav .done em{background:#dcf5ea;color:#15734a}
+h1{font-size:clamp(32px,4.6vw,47px);letter-spacing:-.05em;line-height:1.12;margin:18px 0 10px;font-weight:780}#story{font-size:17px;margin:0 0 24px;color:#51515c;max-width:815px;line-height:1.55}code{font: .92em var(--mono);color:#ae3a1f;background:#fff1ea;border-radius:5px;padding:2px 5px}
+.work{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(340px,1fr);gap:16px;grid-template-rows:218px 222px}
+.panel,.terminal{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white;box-shadow:0 4px 12px #49372005,0 1px 2px #49372004}
+.bar,.termbar{font-size:14px;min-height:49px;padding:0 18px;gap:8px}.bar{border-bottom:1px solid #ecebe9}.bar b,.termbar b{gap:8px;letter-spacing:-.25px}.history i{color:#ed5432}.history{position:relative;display:flex;flex-direction:column}#refs{gap:5px;font:600 12px var(--mono)}#refs span{color:#d73b15;background:#fff0e9;padding:5px 10px;border-radius:7px}#refs small{color:#737382}
+#canvas{position:relative;flex:1;min-height:0;background:radial-gradient(#dcdbe2 .85px, transparent 1px) center/16px 16px,#fdfdfd;overflow:auto}#graph,#labels{position:absolute;top:0;left:0;height:100%;width:100%}#labels{pointer-events:none}.node,.tag{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:auto}.node{background:var(--c);border:4px solid white;width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1.5px var(--c),0 3px 6px #362d471e}.node:active{transform:translate(-50%,-50%) scale(.92)}.node:after{content:attr(data-short);position:absolute;top:25px;color:#565668;background:#fdfdfddd;font:12px var(--mono);padding:0 2px}.node:hover,.node.selected{outline:6px solid color-mix(in srgb,var(--c) 18%,transparent)}.node.current{outline:6px solid #ff61322b}.tag{font:600 12px var(--mono);border-radius:7px;padding:4px 8px;background:#fff1ea;color:#c43817;border:1px solid #ffd7c7}.tag.other{background:#ebf1ff;border-color:#d0dcf6;color:#375ca9}
+#detail{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:36px;padding:7px 16px;border-top:1px solid #f0f0f1;color:#565665}#detail strong{font:600 12px var(--mono);color:var(--accent);margin-right:8px}
+.terminal{background:#212129;border:0;color:#f5f4fa;display:flex;flex-direction:column;grid-column:1;box-shadow:0 6px 16px #33243310}.termbar{border-bottom:1px solid #ffffff14;min-height:44px}.termbar span{font:13px var(--mono);color:#b5b4c2;margin-left:4px}.termbar button{margin-left:auto;padding:5px;color:#bbbcc7}.termbar i{color:#ff967c}.termbar button i{color:inherit}#output,form{font:14px/1.55 var(--mono)}#output{padding:11px 18px 7px;overflow:auto;scrollbar-width:thin;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;color:#d0cfdb}#output .cmd{color:white}#output .error{color:#ffae96}#output .plus{color:#88e2be}#output .cmd:before{content:'$ ';color:#ff966f}
+form{margin:4px 12px 12px;border:1px solid #474751;background:#303039;min-height:45px;border-radius:11px;padding:5px 7px 5px 12px;gap:9px}form:focus-within{border-color:#ff956a}label{color:#ff936b;font-weight:bold}input{min-width:0;flex:1;border:none;outline:none;background:none}input::placeholder{color:#bbb9c6}form button{width:33px;height:31px;color:white;background:#fa5831;border-radius:8px}form button:hover{color:white;background:#ff6a44}
+.shop{grid-row:1/3;grid-column:2;display:flex;flex-direction:column}.shop .bar{padding:0 14px;gap:3px}.shop .bar>div{gap:14px}.shop .bar button{height:48px;position:relative;color:#686873;font-size:13px;font-weight:600}.shop button[aria-pressed=true]{color:#24242c}.shop .bar button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;background:#fa5831;left:0;right:0;height:3px;border-radius:2px}#state{font-size:11px;display:flex;gap:5px;align-items:center;color:#595962}#state:before{content:"";width:7px;height:7px;background:var(--dot,#46a570);border-radius:50%}
+#front{flex:1;display:flex;flex-direction:column}.art{background:#fff3dc;position:relative;flex:1;min-height:160px;overflow:hidden}.art:after{content:"";position:absolute;inset:auto 0 0;height:12px;background:conic-gradient(#ec603f 25%,#ffebcc 0 50%,#ec603f 0 75%,#ffebcc 0) 50% 0/24px 24px}.art svg{position:absolute;width:100%;height:100%;inset:0}.product{padding:16px 18px 14px;gap:5px}.product strong{white-space:nowrap;font-size:24px;letter-spacing:-1px;color:#d6421c}.ingredients{font-size:12px;color:#63636d}h2{margin:0;font-size:22px;letter-spacing:-.8px}.prices{margin:0 18px 17px;gap:8px}.prices button,#edit button{flex:1;border:1px solid #dfdee2;border-radius:11px;font-size:14px;font-weight:650;height:40px}.prices button[aria-pressed=true]{color:#d23b11;border-color:#ff714c;background:#fff3ed}#back{padding:18px;flex:1;background:#fffaf4}#file{white-space:pre-wrap;font:15px/1.7 var(--mono);margin:0 0 15px}#edit{display:flex;gap:8px;flex-wrap:wrap}#edit button{padding:0 10px;white-space:nowrap}#edit p{width:100%;margin:8px 0;font-size:14px}
+#task{margin-top:17px;gap:15px;padding:15px 17px;border-radius:17px;background:#fff5ef;color:#422d27;min-height:78px}#progress{color:#cf421f;font-weight:700;white-space:nowrap;font-size:14px}#tip{font-size:15px;flex:1}#action{padding:10px 14px;font-weight:650;font-size:14px;background:white;border:1px solid #ffd2c1;border-radius:11px;max-width:100%;overflow-wrap:anywhere;color:#be3817}#action.command{font:600 13px var(--mono)}
+[hidden]{display:none!important}dialog{width:min(500px,92vw);max-height:85vh;border:0;border-radius:20px;padding:0;color:inherit}dialog::backdrop{background:#15121973}dialog .bar{font-size:18px;min-height:58px}#content{padding:8px 20px 22px}#content p{font-size:15px}#content button{display:flex;text-align:left;padding:9px 0;flex-direction:column;align-items:start;font-size:13px;gap:2px}#content code{font-size:14px}#content .accept{background:#e6411c;color:#fff;padding:10px 14px;border-radius:9px;font-size:15px}
+@keyframes float{50%{transform:translateY(-5px) rotate(1deg)}}@keyframes pop{0%{transform:scale(.7) rotate(-10deg);opacity:.2}65%{transform:scale(1.08)}}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}#pie{transform-origin:center;animation:float 5s ease-in-out infinite}#leaf{animation:float 3.6s ease-in-out infinite;transform-origin:center}.popping{animation:pop .42s ease-out}.fresh{animation:draw .55s ease-out;stroke-dasharray:1}
+@media(max-width:830px){main{padding:0 14px 18px}.work{grid-template-columns:minmax(0,1.3fr) minmax(310px,1fr);gap:10px}.ingredients{font-size:11px}.product{padding:12px}.prices{margin:0 12px 12px}.shop .bar{padding:0 9px}.shop .bar>div{gap:9px}#task{flex-wrap:wrap}#tip{flex-basis:65%}}
+@media(max-width:715px){header{height:60px}.logo{font-size:16px;gap:6px}.logo svg{width:26px}.tools{gap:5px}.tools button{font-size:0;gap:0;padding:0;width:34px}nav{gap:4px;justify-content:space-between;margin-top:16px}nav button{font-size:12px;padding:4px 6px;gap:4px}nav em{display:none}h1{margin:12px 0 6px;font-size:31px}#story{font-size:15px;margin-bottom:15px}.work{display:flex;flex-direction:column;gap:12px}.history{height:195px}.terminal{height:200px}.art{flex:none;height:205px}.product{padding:9px 14px}.prices{margin-bottom:12px}#task{margin-top:10px;gap:8px;padding:12px}#action{width:100%}#line{font-size:16px}.shop .bar{padding:0 12px}.shop .bar>div{gap:14px}.history .bar,.shop .bar{min-height:43px}.shop .bar button{height:42px}.terminal{order:3}.history{order:2}.shop{order:1}.termbar{min-height:37px}.prices button{height:35px}}
+@media(max-width:380px){nav button{font-size:11px;padding:5px 3px}.logo{font-size:14px}.shop .bar>div{gap:7px}#state{font-size:10px}.ingredients{font-size:10px}.product strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+#file span{display:block;padding:2px 6px;border-radius:5px}#file .mine{background:#ffe0d1;color:#a33615}#file .theirs{background:#dfeaff;color:#214788}#file .marker{color:#76717b}
+@media(max-width:715px){.history{height:214px}.art{height:166px}.art svg{height:100%}.shop .bar{min-height:40px}.shop .bar button{height:39px}.ingredients{display:none}.product strong,h2{font-size:19px}#tip{font-size:14px}.terminal{height:184px}}
+#snapshots{display:flex;justify-content:space-between;align-items:center;margin:0 16px;gap:6px;font-size:12px;color:#d0cfd9;padding:9px 0 8px;border-bottom:1px solid #ffffff13}
+#snapshots div{display:flex;align-items:baseline;gap:8px}
+#snapshots b{font:600 13px var(--mono);color:#fff;white-space:nowrap}
+#snapshots .diff b{color:#ffab81}
+#snapshots span{color:#82818e}
+#output{padding-top:6px;padding-bottom:5px;font-size:13px;line-height:1.46}
+#state{font-weight:500}.tag{font-size:11px;padding:2px 7px}
+@media(max-width:900px){#snapshots{margin:0 11px;gap:4px}#snapshots div{gap:4px}#snapshots b{font-size:12px}}
+@media(max-width:715px){.terminal{height:217px}}
+@media(max-width:372px){#snapshots div{flex-direction:column;gap:1px}.terminal{height:231px}}
+#helptext{flex:1;min-width:0}#why{font-size:13px;color:#a23a19;margin-top:4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#da967f}
+#action.command{flex-direction:column;gap:5px;line-height:1.4}
+#action.command small{font:600 12px system-ui;color:#76321e}
+#action.command:hover{border-color:#ef7858}#action.command span{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#content>b{display:block;margin-top:10px}
+#task{scroll-margin-bottom:14px}#refs small{font:12px system-ui}
+@media(min-width:716px){header{height:62px}nav{margin-top:14px}h1{margin:12px 0 6px;font-size:clamp(30px,4vw,40px)}#story{margin-bottom:16px;max-width:900px;font-size:16px}#task{margin-top:13px;padding:12px 16px}#action.command{max-width:39%}}
+@media(max-width:715px){#helptext{flex-basis:70%}#action.command{flex-direction:row;flex-wrap:wrap;column-gap:14px}#task{align-items:flex-start}}
+body{display:grid;min-height:100svh;align-items:center;margin:0;color:#1a1927}
+main{width:100%;max-width:1000px;margin:auto;padding:16px;min-width:0}
+.work{gap:14px;grid-template-rows:201px 196px}
+.panel,.terminal{border-radius:21px}
+.bar,.termbar{min-height:39px}
+.shop .bar button{height:40px}
+#canvas{background:radial-gradient(#7884d629 1px,transparent 1px) center/17px 17px,linear-gradient(115deg,#fff7ec 0%,#fbf8ff 49%,#eeeaff)}
+.node{box-shadow:0 0 0 1px var(--c),0 4px 10px #38226a22}
+.node:after{background:transparent;color:#595270}
+.tag{background:#ff5628;color:white;border:0;padding:3px 8px}
+.tag.other{background:#ebe3ff;color:#6338ba;border:0}
+#detail{padding-block:6px;min-height:33px}
+.terminal{background:linear-gradient(115deg,#19192b,#272044);box-shadow:none}
+.termbar{color:#eeeaff;justify-content:space-between}
+.termbar span{color:#c9b4f9}
+form{background:#ffffff10;border:1px solid #a394d97d;min-height:44px}
+form:focus-within{border-color:#ff9461;box-shadow:0 0 0 2px #ff906320}
+form button{background:linear-gradient(145deg,#ff8a41,#ff4920)}
+#output{padding:8px 16px;font-size:14px;line-height:1.45}
+#snapshots{padding-block:6px}
+.art{background:radial-gradient(ellipse at 45% 36%,#fff4bc,#ffcf80 69%,#ffad65)}
+.art:after{height:9px;background:repeating-linear-gradient(90deg,#ff572d 0 13px,#fff5dc 13px 26px)}
+.prices button[aria-pressed=true],#edit button[aria-pressed=true]{background:#ff5628;color:white;border-color:#ff5628}
+#task{min-height:62px;margin-top:12px;padding:10px 14px;border-radius:17px;background:linear-gradient(100deg,#fff0e4,#f6f0ff);color:#262137}
+#progress{color:#c43c10;font-size:13px}
+#action.command{background:#fff;border-color:#e4dbff;color:#6130bd;box-shadow:0 2px 5px #5137a00a}
+#action.command span{color:#6130bd}
+#action.command:hover{background:#fdfaff;border-color:#b59cf3}
+@media(max-width:715px){
+main{padding:8px;max-width:500px}.work{gap:8px}
+.shop{order:1}.history{order:2;height:184px}.terminal{height:192px}
+#front{display:grid;grid-template-columns:37% 1fr;align-items:center}
+.art{height:118px;grid-row:1/3}.art:after{display:none}
+.art svg{width:128%;left:-14%}.product{padding:6px 9px;gap:3px;flex-wrap:wrap}
+.product h2,.product strong{font-size:16px}.prices{margin:0 8px 8px;gap:4px;display:grid;grid-template-columns:1fr 1fr}
+.prices button{min-height:31px;padding:3px;font-size:12px}
+.shop .bar,.history .bar,.termbar{min-height:33px}
+.shop .bar button{height:33px}
+#task{gap:7px;padding:9px;margin-top:8px;align-items:center}#tip{font-size:14px}
+#action.command{width:100%;padding:8px}#output{font-size:13px}#snapshots{padding:4px 0}
+}
+#refs{display:none}
+#output{flex:none;padding:0 16px;height:60px;margin:auto 0;font:14px/20px var(--mono);scrollbar-width:thin}
+#tip{line-height:1.35}
+#labels .tag[data-branch=weekend]{background:#7142e6;color:white}
+#labels .tag.other[data-branch=main]{background:#ffe0d3;color:#b93203}
+#labels .tag.other[data-branch=weekend]{background:#eee3ff;color:#5420c4}
+#labels .node.current{outline-color:color-mix(in srgb,var(--c) 18%, transparent)}
+@media(max-width:715px){#output{font:13px/18px var(--mono);height:54px;padding:0 12px}#line{font-size:16px}#line::placeholder{font-size:13px}.art svg{width:120%;left:-10%}}
+@media(min-width:716px){
+.work{grid-template-rows:201px 302px}
+#output{height:154px;font:15px/22px var(--mono);padding:0 18px}
+#shell{min-height:50px;margin:5px 14px 14px;padding-inline:12px 7px}
+#line{font-size:16px}
+#shell button{width:37px;height:37px}
+}
+@media(max-width:715px){
+.terminal{height:258px}
+#output{font:14px/20px var(--mono);height:120px}
+}
+@media(max-width:372px){.terminal{height:274px}}
+#exchange,[data-scene="4"] #canvas{display:none}
+[data-scene="4"] #exchange{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;position:relative;flex:1;background:linear-gradient(110deg,#fff2dc,#f4f0ff,#e6f7ff);text-align:center}
+#exchange div{min-width:0;padding:5px;overflow-wrap:anywhere}
+#exchange span{display:block;color:#504679;font:13px var(--mono)}
+#exchange b{font:bold clamp(18px,3vw,26px) system-ui;color:#6432c4}
+#localTip{color:#ce3c09!important}#serverTip{color:#006399!important}
+#parcel{position:absolute;left:calc(50% - 7px);top:48%;width:14px;height:14px;border-radius:50%;background:#7c4dff;box-shadow:0 0 14px #ff9573;opacity:0}
+[data-scene="4"] #action.command{max-width:52%;font-size:13px}
+@media(max-width:715px){[data-scene="4"] #action.command{max-width:100%}#exchange span{font-size:11px}}
+</style>
+<body>
+<main>
+<div class="work">
+<section class="history panel">
+<div class="bar"><b>История</b><div id="refs"></div></div>
+<div id="exchange"><div><span id="localName"></span><b id="localTip"></b></div><div><span id="cacheName"></span><b id="cacheTip"></b></div><div><span>Сервер</span><b id="serverTip"></b></div><i id="parcel"></i></div><div id="canvas"><svg id="graph" role="img" aria-label="Граф коммитов"></svg><div id="labels"></div></div>
+<div id="detail" role="status"></div>
+</section>
+<section class="shop panel">
+<div class="bar"><div role="group" aria-label="Вид файла"><button id="preview">Меню</button><button id="raw">menu.txt</button></div><small id="state"></small></div>
+<div id="front">
+<div class="art" id="art"></div>
+<div class="product"><div><h2>Пепперони</h2></div><strong id="price"></strong></div>
+<div class="prices" id="prices"></div>
+</div>
+<div id="back" hidden><pre id="file"></pre><div id="edit"></div></div>
+</section>
+<section class="terminal">
+<div class="termbar"><b>Терминал</b><span>~/pizza</span></div>
+<div id="snapshots" aria-label="Цена на каждом этапе"></div>
+<div id="output" role="log"></div>
+<form id="shell"><label for="line">$</label><input id="line" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" placeholder="Введите команду Git" maxlength="140" aria-label="Команда Git"><button aria-label="Выполнить команду" title="Выполнить команду"><i data-icon="enter"></i></button></form>
+</section>
+</div>
+<section id="task"><div id="progress"></div><div id="helptext"><div id="tip" aria-live="polite"></div></div><button id="action"></button></section>
+</main>
+<dialog id="modal"><div class="bar"><b id="dialogtitle"></b><button id="close" aria-label="Закрыть"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<script>'use strict';
+const $=s=>document.querySelector(s),el=(tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};
+const icons={
+book:'M12 6Q8 3 2 5V20Q7 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
+reset:'M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10',close:'M5 5L19 19M5 19L19 5',
+term:'M4 6L10 12L4 18M12 18H20',clear:'M3 6H21M9 6V3H15V6M6 7L7 21H17L18 7M10 11V17M14 11V17',
+branch:'M6 3V15M6 15C6 8 18 15 18 8M3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M15 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
+eye:'M2 12Q12 -3 22 12Q12 27 2 12M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
+file:'M5 2H14L19 7V22H5ZM13 2V8H19M8 12H16M8 16H14',
+enter:'M20 5V15H4L10 9M4 15L10 21'};
+function icon(name){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
+function pizza(){
+ let seed=87;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ const dots=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const pt=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
+ function round(r,k){return 'M'+dots(100,i=>pt(r+k*(.6*Math.sin(i*.44)+.4*Math.cos(i*.69)+.14*rand()),i*Math.PI/50).join(',')+' ')+'Z'}
+ function speck(n,r,palette,size){return dots(n,()=>{const [x,y]=pt(Math.sqrt(rand())*r,rand()*6.28);return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(.3+rand()*size)+'" ry="'+(.4+rand()*size*.75)+'" fill="'+palette[Math.floor(rand()*palette.length)]+'"/>'})}
+ function at(id,x,y,a,s=1){return '<use href="#'+id+'" transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"/>'}
+ const crust=round(109,3.2);
+ $('#art').innerHTML=`<svg viewBox="0 0 374 260" aria-label="Пицца пепперони" role="img">
+ <defs>
+ <radialGradient id="bread" cx=".48" cy=".45" r=".55"><stop offset=".65" stop-color="#e77f21"/><stop offset=".83" stop-color="#ffb146"/><stop offset=".91" stop-color="#ffcc73"/><stop offset="1" stop-color="#cc6218"/></radialGradient>
+ <linearGradient id="cheese" x2=".6" y2="1"><stop stop-color="#fff097"/><stop offset="1" stop-color="#ffb73f"/></linearGradient>
+ <linearGradient id="sausage" x2=".5" y2="1"><stop stop-color="#ff7144"/><stop offset="1" stop-color="#cf2213"/></linearGradient>
+ <linearGradient id="basil" x2=".2" y2="1"><stop stop-color="#9abf39"/><stop offset="1" stop-color="#197338"/></linearGradient>
+ <g id="green"><path d="M-18 0Q-3 -22 19 0Q-1 18 -18 0" fill="#65411e" opacity=".26" transform="translate(0 3)"/><path d="M-18 0Q-3 -22 19 0Q-1 18 -18 0" fill="url(#basil)"/><path d="M-18 0Q-3 -22 19 0Q-1 -4 -18 0" fill="#b6d451" opacity=".45"/><path d="M-20 1Q-2 -4 13 0M-6 -1L0 -7M1 -1L7 4" fill="none" stroke="#d7e580" stroke-width="1"/></g>
+ <g id="salami"><circle r="18" cy="3" fill="#ae3c0d" opacity=".45"/><circle r="17" cy="1.8" fill="#992518"/><circle r="17" fill="url(#sausage)" stroke="#bc3216" stroke-width="1.1"/><circle r="15" fill="none" stroke="#fc8044" stroke-width=".7"/>${speck(23,14,['#ffb364','#ff8053','#be351c','#e64221'],1.4)}</g>
+ <filter id="soft" x="-50%" width="200%" y="-100%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+ </defs>
+ <g fill="none" stroke="#eb743f" stroke-width="3.5" stroke-linecap="round"><path d="M47 86l12 7M62 72l7 12M42 106l11 1M308 180l12 2M302 191l10 9"/></g>
+ <ellipse cx="187" cy="203" rx="102" ry="27" fill="#b75517" opacity=".23" filter="url(#soft)"/>
+ <g id="pie"><g transform="translate(187 120) rotate(-12) scale(1.06 .89)">
+ <path d="${crust}" transform="translate(-3 11)" fill="#b9531c"/><path d="${crust}" transform="translate(-1 7)" fill="#da7523"/>
+ <path d="${crust}" fill="url(#bread)"/>
+ ${dots(95,i=>{let [x,y]=pt(96+rand()*10,i*.33);return '<ellipse transform="translate('+x+' '+y+') rotate('+i*19+')" rx="'+(.6+rand()*3)+'" ry="1.25" opacity=".6" fill="'+(i%2?'#aa4917':'#ffe48c')+'"/>'})}
+ <path d="${round(94,4)}" fill="#da4119"/><path d="${round(90,5)}" fill="url(#cheese)"/>
+ ${speck(175,86,['#ff9828','#ffdf6e','#fff5ad','#f27c19'],4)}
+ ${dots(8,i=>'<path transform="rotate('+i*45+')" d="M0 0L0 108" stroke="#ad441b" stroke-width="1.4" opacity=".47"/>')}
+ ${dots(8,i=>at('salami',...pt(71,i*.7854+.39),i*39,1+rand()*.13))}
+ ${dots(4,i=>at('salami',...pt(35,i*1.571+.44),i*57,.96))}
+ ${dots(8,i=>at('green',...pt(53+rand()*13,i*.7854),i*42+20,.55+rand()*.21))}
+ ${at('green',0,-2,120,.82)}${at('green',10,8,31,.6)}
+ </g></g><g id="leaf">${at('green',50,183,-47,1.03)}${at('green',72,189,-18,.64)}${at('green',312,43,144,.87)}${at('green',333,56,37,.53)}</g>
+ <g id="discount" transform="translate(284 62) rotate(11)" visibility="hidden"><path d="${round(33,3)}" fill="#e74c27" stroke="#fff" stroke-width="3"/><text y="6" font-size="17" fill="white" font-weight="800" text-anchor="middle">−20%</text></g></svg>`
+}
+pizza()
+const scenes=[
+ ['Коммит','Новая цена в меню','Сыр подорожал. Нажмите 650 ₽ под пиццей, чтобы изменить цену в файле menu.txt. Потом сохраним эту версию меню в истории проекта.'],
+ ['Ветки','Скидка на выходные','Сегодня пепперони стоит 650 ₽, а завтра будет стоить 520 ₽. Как подготовить субботнее меню, чтобы сегодня покупатели всё ещё видели старую цену?'],
+ ['Слияние','Суббота, пиццерия открылась','Уже суббота, а в основном меню по-прежнему 650 ₽. В ветке weekend цена уже правильная. Давайте перенесём её в main, не редактируя файл ещё раз.'],
+ ['Конфликт','Одна пицца, две цены','А если бы в пятницу коллега успел поднять цену до 700 ₽ в main? А мы уже пообещали покупателям пиццу за 520 ₽ в субботу. Попробуйте объединить ветки и оставить обещанную цену.']
+]
+const actions=[
+ ['git status','Проверить состояние файла и индекса'],
+ ['git diff','Сравнить файл с тем, что уже в индексе'],
+ ['git diff --staged','Посмотреть изменения для следующего коммита'],
+ ['git add menu.txt','Подготовить текущую версию файла к коммиту'],
+ ['git commit -m "Обновить цену"','Создать коммит из содержимого индекса'],
+ ['git log --oneline','Показать историю текущей ветки'],
+ ['git branch','Посмотреть список веток'],
+ ['git switch -c weekend','Создать ветку и перейти в неё'],
+ ['git switch main','Вернуться в основную ветку'],
+ ['git switch weekend','Перейти к подготовленной скидке'],
+ ['git merge weekend','Влить weekend в текущую ветку'],
+ ['git merge --abort','Отменить незавершённое слияние'],
+ ['git restore menu.txt','Вернуть в файл версию из индекса'],
+ ['git restore --staged menu.txt','Взять версию из последнего коммита в индекс'],
+ ['cat menu.txt','Прочитать файл']
+]
+let scene=0,repo,serial,selected,raw=false,history=[],pos=0,finished=new Set(),lastNode=null
+const head=()=>repo.refs[repo.branch],current=()=>repo.commits[head()],money=p=>p+' ₽'
+const menu=p=>'Пепперони\n'+money(p)
+function write(msg,cls=''){let log=$('#output');log.append(el('div',cls,msg));log.scrollTop=log.scrollHeight}
+function create(price,msg,parents=[],lane=0){
+ let id=repo.commits.length;serial++;let hash=(((serial-1)*1357511+0xa61c3e)%16777216).toString(16).padStart(6,'0')
+ repo.commits.push({price,msg,parents,lane,hash,id});lastNode=id;return id
+}
+// No transport or filesystem. Snapshots contain only the commits reachable from a branch.
+function pack(id){
+ const nodes={}
+ for(const k of ancestors(id)){
+  const c=repo.commits[k]
+  nodes[c.hash]={...c,parents:c.parents.map(p=>repo.commits[p].hash)}
+ }
+ return {tip:repo.commits[id].hash,nodes}
+}
+function unpack(snapshot){
+ function add(hash){
+  const found=repo.commits.find(c=>c.hash===hash)
+  if(found)return found.id
+  const c=snapshot.nodes[hash],parents=c.parents.map(add)
+  const id=repo.commits.length
+  repo.commits.push({...c,parents,id})
+  return id
+ }
+ return add(snapshot.tip)
+}
+function initExchange(){
+ repo.lab={server:new Map(),folders:new Map(),copied:false,seen:false,done:false}
+ repo.folder='pizza';repo.lab.folders.set(repo.folder,repo)
+ repo.url=scene===4?'':'pizza.git'
+ repo.upstream=new Set(['main']);repo.tracking=new Map()
+ if(scene!==4){repo.lab.server.set('main',pack(head()));repo.tracking.set('main',head())}
+}
+function remoteCommand(cmd){
+ let m
+ const lab=repo.lab,server=lab.server,branch=repo.branch
+ if(cmd==='git remote -v'||cmd==='git remote'){
+  write(repo.url?(cmd==='git remote'?'origin':'origin  '+repo.url+'  (fetch)\norigin  '+repo.url+'  (push)'):'Нет подключённых репозиториев.');return true
+ }
+ if((m=cmd.match(/^git remote add origin (\S+)$/))){
+  if(repo.url)fail('origin уже существует.')
+  repo.url=m[1];repo.upstream.clear()
+  write('origin подключён в памяти вкладки.','plus');return true
+ }
+ if((m=cmd.match(/^git clone (\S+)(?: ([\w-]+))?$/))){
+  const dir=m[2]||m[1].split('/').pop().replace(/\.git$/,'')
+  if(!repo.url||m[1]!==repo.url||!server.has('main'))fail('Проверьте адрес origin и отправьте main.')
+  if(!dir||lab.folders.has(dir))fail('Укажите новую папку. Например, pizza-anton.')
+  const previous=repo
+  repo={lab,folder:dir,url:previous.url,branch:'main',upstream:new Set(['main']),tracking:new Map(),refs:{},commits:[],merging:null,conflict:false}
+  for(const [name,data] of server)repo.tracking.set(name,unpack(data))
+  repo.refs.main=repo.tracking.get('main');repo.work=repo.index=current().price
+  lab.folders.set(dir,repo);repo=previous
+  write('Создана копия '+dir+'. Перейдите в неё через cd '+dir+'.','plus');fly(-1)
+  return true
+ }
+ if((m=cmd.match(/^cd (?:\.\.\/)?([\w-]+)$/))){
+  const target=lab.folders.get(m[1]);if(!target)fail('Такой учебной папки нет.')
+  repo=target;raw=repo.conflict;selected=null;write('~/'+repo.folder);return true
+ }
+ if((m=cmd.match(/^git branch -r$/))){
+  write([...repo.tracking.keys()].map(n=>'origin/'+n).join('\n')||'Нет удалённых веток.');return true
+ }
+ if((m=cmd.match(/^git (push|fetch|pull)(?: (-u|--set-upstream|--ff-only))?(?: (origin))?(?: (main|weekend))?$/))){
+  const [,op,flag,origin,name]=m,b=name||branch
+  if(!repo.url)fail('Сначала выполните git remote add origin pizza.git')
+  if(name&&!origin||flag&&(op==='fetch'||(op==='push')===(flag==='--ff-only')))fail('Проверьте параметры команды.')
+  if(!origin&&op!=='fetch'&&!repo.upstream.has(b))fail('Укажите ветку. Например, git push -u origin '+b)
+  const old=server.get(b)
+  if(op==='push'){
+   if(!Object.hasOwn(repo.refs,b))fail('Локальной ветки '+b+' нет.')
+   const copy=pack(repo.refs[b])
+   if(old&&!copy.nodes[old.tip])fail('Отправка отклонена. У origin есть новые коммиты. Выполните git fetch origin.')
+   server.set(b,copy);repo.tracking.set(b,repo.refs[b])
+   if(flag)repo.upstream.add(b)
+   if(old?.tip===copy.tip)write('Все изменения уже отправлены.')
+   else{write(b+' → origin/'+b+'  '+copy.tip,'plus');fly(1)}
+   return true
+  }
+  if((name||op==='pull')&&!old)fail('У origin пока нет ветки '+b+'.')
+  for(const [key,snap] of server)if(!name||name===key)repo.tracking.set(key,unpack(snap))
+  if(op==='fetch'){
+   if(repo.folder==='pizza'&&b==='main'&&old&&old.tip!==current().hash)lab.seen=true
+   write('Ссылки обновлены. В файле осталось '+(repo.work===null?'две цены':money(repo.work))+'.','plus');fly(-1);return true
+  }
+  fastForward(b);return true
+ }
+ if((m=cmd.match(/^git merge (?:--ff-only )?origin\/(main|weekend)$/))){fastForward(m[1]);return true}
+ if((m=cmd.match(/^git show origin\/(main|weekend):menu.txt$/))){
+  const c=repo.commits[repo.tracking.get(m[1])];if(!c)fail('Выполните git fetch origin.')
+  write(menu(c.price));return true
+ }
+ return false
+}
+function fastForward(b){
+ const next=repo.tracking.get(b)
+ if(next===undefined)fail('Выполните git fetch origin.')
+ if(ancestors(head()).has(next)){write('Новых изменений нет.');return}
+ if(!ancestors(next).has(head()))fail('История разошлась. Здесь доступна только перемотка вперёд.')
+ clean();repo.refs[repo.branch]=next;repo.work=repo.index=current().price
+ write('В меню теперь '+money(repo.work)+'.','plus');fly(-1)
+}
+function fly(direction){
+ const a=$('#localTip'),b=$('#serverTip')
+ if(!a||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const distance=b.offsetLeft-a.offsetLeft
+ const dot=$('#parcel')
+ dot.getAnimations().forEach(t=>t.cancel())
+ dot.animate([0,.5,1].map((v,i)=>({opacity:i===1?1:0,transform:'translate('+((v-.5)*direction*distance)+'px,'+(i===1?-24:0)+'px) scale('+(i===1?1.25:1)+')'})),{duration:780,easing:'ease-in-out'})
+}
+function drawExchange(){
+ const n=repo.branch,snap=repo.lab.server.get(n),last=repo.commits[repo.tracking.get(n)]
+ $('.termbar span').textContent='~/'+repo.folder
+ if(scene!==4)return
+ $('#localTip').textContent=money(current().price)
+ $('#serverTip').textContent=snap?money(snap.nodes[snap.tip].price):'···'
+ $('#cacheTip').textContent=last?money(last.price):'···'
+ $('#localName').textContent=repo.folder+' / '+n
+ $('#cacheName').textContent='origin/'+n
+ $('#detail').textContent='Только в этой вкладке'
+}
+function exchangeGoal(){
+ const lab=repo.lab,server=lab.server,other=[...lab.folders.keys()][1]
+ if(repo.branch!=='main')return [1,'Вернитесь к основному меню.','git switch main']
+ if(!repo.url)return [1,'Подключите учебный репозиторий.','git remote add origin pizza.git']
+ if(!server.has('main'))return [2,'Отправьте первое меню.','git push -u origin main']
+ if(!other)return [3,'Создайте копию для Антона.','git clone '+repo.url+' pizza-anton']
+ const remote=server.get('main'),price=remote.nodes[remote.tip].price
+ if(price!==520){
+  if(repo.folder==='pizza')return [4,'Перейдите в копию Антона.','cd '+other]
+  if(repo.work!==520)return [5,'Выберите 520 ₽ в меню.','price',520]
+  if(repo.index!==520)return [6,'Подготовьте скидку.','git add menu.txt']
+  if(current().price!==520)return [7,'Сохраните скидку.','git commit -m "Скидка"']
+  return [8,'Отправьте скидку от имени Антона.','git push']
+ }
+ if(repo.folder!=='pizza')return [9,'Вернитесь к себе.','cd ../pizza']
+ if(current().hash===remote.tip)return [0,'Теперь в обеих копиях по 520 ₽.','next']
+ if(repo.commits[repo.tracking.get('main')]?.hash!==remote.tip)return [10,'Проверьте, что отправил Антон.','git fetch origin']
+ return [11,'Обновите своё меню.','git pull --ff-only']
+}
+
+function start(i){
+ document.body.dataset.scene=i;scene=i;serial=0;history=[];pos=0;selected=null;raw=false
+ repo={branch:'main',commits:[],refs:{main:0},merging:null,conflict:false}
+ const a=create(550,'Добавить пепперони')
+ repo.refs.main=create(600,'Обновить меню',[a])
+ if(i>0)repo.refs.main=create(650,'Обновить цену',[1])
+ if(i===2||i===3)repo.refs.weekend=create(520,'Скидка на выходные',[2],1)
+ if(i===3)repo.refs.main=create(700,'Поднять цену до 700 ₽',[2])
+ repo.work=repo.index=current().price
+ $('#output').replaceChildren();$('#line').value=''
+ initExchange();write('git status','cmd');status();render()
+}
+function status(){
+ const r=repo
+ write('Текущая ветка '+r.branch)
+ if(r.conflict){write('Конфликт в menu.txt. Выберите цену и выполните git add menu.txt.','error');return}
+ if(r.merging)write('Осталось завершить слияние коммитом.')
+ if(r.index!==current().price)write('В индексе    menu.txt   '+money(r.index),'plus')
+ if(r.work!==r.index)write('Вне индекса  menu.txt   '+money(r.work),'error')
+ if(!r.merging&&r.work===r.index&&r.index===current().price)write('Изменений нет.')
+}
+function file(){
+ if(repo.conflict&&repo.work===null)return 'Пепперони\n<<<<<<< HEAD\n'+money(current().price)+'\n=======\n'+money(repo.commits[repo.merging.id].price)+'\n>>>>>>> '+repo.merging.name
+ return menu(repo.work)
+}
+function edit(p){
+ if(repo.work===p)return
+ repo.work=p;raw=false;render();$('#price').classList.add('popping');$('#task').scrollIntoView({block:'nearest'})
+}
+function drawMenu(){
+ $('#front').hidden=raw;$('#back').hidden=!raw
+ $('#preview').setAttribute('aria-pressed',!raw);$('#raw').setAttribute('aria-pressed',raw)
+ const dirty=repo.work!==repo.index,staged=repo.index!==current().price
+ const state=$('#state');state.textContent=repo.conflict?'Конфликт':dirty?'Изменён':staged?'В индексе':'В коммите'
+ state.style.setProperty('--dot',repo.conflict?'#e5411c':dirty?'#f3a132':staged?'#6385ce':'#39a77b')
+ $('#file').textContent=file()
+ if(repo.conflict&&repo.work===null){
+  $('#file').replaceChildren(...file().split('\n').map((line,i)=>el('span',i===2?'mine':i===4?'theirs':i===0?'':'marker',line)))
+ }
+ $('#price').textContent=repo.work===null?'?':money(repo.work)
+ $('#price').classList.remove('popping');void $('#price').offsetWidth
+ $('#discount').setAttribute('visibility',repo.work===520&&scene!==3?'visible':'hidden')
+ for(const target of [$('#prices'),$('#edit')]){
+  target.replaceChildren()
+  if(target.id==='edit'&&repo.conflict)target.append(el('p','',repo.work===null?'Выберите цену, которая останется в меню.':'Сохраните выбранный вариант в индексе.'))
+  for(const p of [520,600,650,700]){
+   let btn=el('button','',money(p));btn.setAttribute('aria-pressed',p===repo.work);btn.onclick=()=>edit(p);target.append(btn)
+  }
+ }
+}
+function ancestors(id){let set=new Set();function walk(x){if(!set.has(x)){set.add(x);repo.commits[x].parents.forEach(walk)}}walk(id);return set}
+function drawGraph(){
+ const box=$('#canvas'),svg=$('#graph'),labels=$('#labels')
+ const oldTags=new Map([...labels.querySelectorAll('.tag')].map(t=>[t.textContent,[t.offsetLeft,t.offsetTop]]))
+ const count=repo.commits.length,w=Math.max(box.clientWidth,88+(count-1)*34),h=box.clientHeight
+ const lanes=repo.commits.some(c=>c.lane),pts=repo.commits.map((c,i)=>[44+(w-88)*i/(count-1),lanes?(c.lane?h-36:38):h*.46])
+ svg.style.width=labels.style.width=w+'px';svg.setAttribute('viewBox','0 0 '+w+' '+h)
+ let paths=''
+ const col=l=>l?'#7547ec':'#ff5727'
+ labels.replaceChildren()
+ for(const c of repo.commits){
+  const [x,y]=pts[c.id]
+  for(const p of c.parents){
+   const [px,py]=pts[p],mid=(x+px)/2
+   paths+='<path class="'+(c.id===lastNode?'fresh':'')+'" d="M'+px+' '+py+' C'+mid+' '+py+' '+mid+' '+y+' '+x+' '+y+'" stroke="'+col(c.lane||repo.commits[p].lane)+'" stroke-width="4" fill="none" pathLength="1"/>'
+  }
+  const btn=el('button','node'+(head()===c.id?' current':'')+(selected===c.id?' selected':''))
+  btn.style.cssText='left:'+x+'px;top:'+y+'px;--c:'+col(c.lane);btn.dataset.short=c.hash.slice(0,5)
+  btn.title=c.msg;btn.setAttribute('aria-label',c.msg+' '+c.hash)
+  btn.onclick=()=>{selected=c.id;detail();labels.querySelectorAll('.node').forEach(n=>n.classList.toggle('selected',n===btn))}
+  labels.append(btn)
+  if(lastNode===c.id&&!matchMedia('(prefers-reduced-motion:reduce)').matches)btn.animate([{opacity:0,scale:'.8'},{opacity:1,scale:'1'}],{duration:380})
+ }
+ svg.innerHTML=paths
+ for(const [name,id] of Object.entries(repo.refs)){
+  let [x,y]=pts[id],t=el('span','tag'+(repo.branch===name?'':' other'),name)
+  t.style.left=x+'px';t.style.top=(y-(lanes?25:32))+'px'
+  if(repo.refs.main===repo.refs.weekend){
+   const anchor=Math.min(w-75,Math.max(75,x))
+   t.style.left=(anchor+(name==='weekend'?-27:37))+'px'
+  }
+  t.dataset.branch=name;labels.append(t)
+  const prev=oldTags.get(name)
+  if(prev&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&(prev[0]!==t.offsetLeft||prev[1]!==t.offsetTop)){
+   t.animate([{translate:(prev[0]-t.offsetLeft)+'px '+(prev[1]-t.offsetTop)+'px'},{translate:'0 0'}],{duration:500,easing:'cubic-bezier(.25,.8,.25,1)'})
+  }
+ }
+ if(lastNode!==null)box.scrollLeft=Math.max(0,w-box.clientWidth)
+ lastNode=null
+ $('#refs').replaceChildren(el('span','',repo.branch))
+ detail()
+}
+function detail(){
+ let c=repo.commits[selected??head()]
+ $('#detail').replaceChildren(el('strong','',c.hash),document.createTextNode(c.msg+' · '+money(c.price)))
+}
+function fail(t){throw new Error(t)}
+function clean(){if(repo.merging||repo.work!==repo.index||repo.index!==current().price)fail('Сначала завершите работу с menu.txt или начните сцену заново.')}
+function go(name,make=false){
+ if(!(name==='main'||name==='weekend'))fail('В этой сцене доступны имена main и weekend.')
+ if(make&&name in repo.refs)fail('Ветка уже есть. Перейдите в неё через git switch '+name+'.')
+ if(!make&&!(name in repo.refs))fail('Такой ветки пока нет. Создайте её через git switch -c '+name+'.')
+ if(repo.merging)fail('Сначала завершите слияние.')
+ if(!make&&head()!==repo.refs[name]&&current().price!==repo.commits[repo.refs[name]].price)clean()
+ if(make)repo.refs[name]=head()
+ repo.branch=name
+ write((make?'Создана ветка ':'Текущая ветка ')+name+'.')
+ if(make)write('Обе ветки указывают на коммит '+current().hash+'.')
+ 
+}
+function switchTo(name,make){
+ const previous=current().price
+ go(name,make)
+ if(previous!==current().price){repo.work=repo.index=current().price;write('В меню '+money(repo.work)+'.')}
+}
+function commit(msg){
+ if(!msg?.trim())fail('Добавьте сообщение в кавычках после -m.')
+ if(repo.conflict)fail('Выберите цену и добавьте файл через git add menu.txt.')
+ if(!repo.merging&&repo.index===current().price)fail(repo.work!==repo.index?'В индексе пока старая цена. Выполните git add menu.txt.':'Нет изменений для коммита.')
+ const parents=[head()]
+ if(repo.merging)parents.push(repo.merging.id)
+ repo.refs[repo.branch]=create(repo.index,msg,parents,repo.branch==='main'?0:1)
+ repo.merging=null
+ write('['+repo.branch+' '+current().hash+'] '+msg,'plus')
+ if(repo.work!==repo.index)write('В коммите '+money(repo.index)+', а в файле '+money(repo.work)+'. Чтобы сохранить новую цену, снова выполните git add menu.txt.')
+}
+function merge(name){
+ if(!Object.hasOwn(repo.refs,name))fail('Нет такой ветки. Посмотрите список через git branch.')
+ clean()
+ const from=repo.refs[name],mine=ancestors(head()),theirs=ancestors(from)
+ if(mine.has(from)){write('Все коммиты этой ветки уже здесь.');return}
+ if(theirs.has(head())){
+  repo.refs[repo.branch]=from;repo.work=repo.index=current().price
+  write('Fast-forward. Ветка '+repo.branch+' теперь указывает на '+current().hash+'.','plus');return
+ }
+ const common=[...mine].filter(id=>theirs.has(id)).sort((a,b)=>b-a)[0]
+ const base=repo.commits[common].price,price=repo.commits[from].price
+ repo.merging={name,id:from}
+ if(price!==base&&current().price!==base&&price!==current().price){
+  repo.conflict=true;repo.work=null;raw=true;write('Конфликт в menu.txt. Цена изменилась в обеих ветках.','error');return
+ }
+ if(current().price===base)repo.work=repo.index=price
+ commit('Слияние '+name+' с '+repo.branch)
+}
+function flash(sel){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ $(sel).animate([{transform:'translateY(0)'},{transform:'translateY(-4px)',color:'#24734e'},{transform:'translateY(0)'}],{duration:520})
+}
+function run(text){
+ const t=text.trim()
+ if(!t)return
+ history.push(t);pos=history.length;selected=null;write(t,'cmd')
+ const cmd=t.replace(/\s+/g,' '),r=repo
+ let m
+ try{
+ if(remoteCommand(cmd)){}
+ else if(cmd==='clear')$('#output').replaceChildren()
+ else if(cmd==='help'||cmd==='git help')guide()
+ else if(cmd==='cat menu.txt')write(file())
+ else if(cmd==='ls')write('menu.txt')
+ else if(cmd==='git status')status()
+ else if(/^git diff( --staged| --cached)?( menu\.txt)?$/.test(cmd)){
+  if(r.conflict)write(file())
+  else{const idx=cmd.includes('--'),a=idx?current().price:r.index,b=idx?r.index:r.work
+  if(a!==b){write('− '+money(a),'error');write('+ '+money(b),'plus')}else write('Нет различий.')}
+ }
+ else if(/^git add (menu\.txt|\.|-A)$/.test(cmd)){
+  if(r.work===null)fail('Сначала выберите цену в menu.txt.')
+  r.index=r.work;r.conflict=false;flash('#state');write('В индексе menu.txt с ценой '+money(r.index)+'.','plus')
+ }
+ else if((m=t.match(/^git\s+commit\s+-m\s+(?:"([^"]*)"|'([^']*)'|(\S+))$/)))commit(m[1]??m[2]??m[3])
+ else if(cmd==='git commit'&&r.merging)commit('Объединить цены')
+ else if(/^git commit( |$)/.test(cmd))fail('Укажите сообщение. Например, git commit -m "Обновить цену"')
+ else if(cmd==='git branch')write(Object.keys(r.refs).map(n=>(n===r.branch?'* ':'  ')+n).join('\n'))
+ else if((m=cmd.match(/^git branch (\S+)$/))){
+  if(m[1]!=='weekend'||'weekend' in r.refs)fail('Для новой ветки используйте свободное имя weekend.')
+  r.refs.weekend=head();write('Ветка weekend создана. Вы остались в main.')
+ }
+ else if((m=cmd.match(/^git (?:switch -c|checkout -b) (\S+)$/)))switchTo(m[1],true)
+ else if((m=cmd.match(/^git (?:switch|checkout) (\S+)$/)))switchTo(m[1],false)
+ else if(cmd==='git merge --abort'){
+  if(!r.merging)fail('Нет незавершённого слияния.')
+  r.merging=null;r.work=r.index=current().price;r.conflict=false;raw=false;write('Слияние отменено.')
+ }
+ else if((m=cmd.match(/^git merge (\S+)$/)))merge(m[1])
+ else if(/^git log( --oneline)?$/.test(cmd))write([...ancestors(head())].sort((a,b)=>b-a).map(i=>r.commits[i].hash+' '+r.commits[i].msg).join('\n'))
+ else if(/^git restore( --staged)? (menu\.txt|\.)$/.test(cmd)){
+  if(r.merging)fail('Чтобы отменить слияние, выполните git merge --abort.')
+  if(cmd.includes('--staged'))r.index=current().price;else r.work=r.index;status()
+ }
+ else fail('Такой команды в тренажёре нет. Введите help, чтобы посмотреть доступные варианты.')
+ }catch(e){write(e.message,'error')}
+ render()
+}
+function goal(){
+ if(scene===4)return exchangeGoal()
+ const r=repo,main=r.commits[r.refs.main],other=r.commits[r.refs.weekend],staged=current().price!==r.index,dirty=r.work!==r.index
+ const done=t=>[0,t,'next']
+ const reset=[0,'Вы изменили исходные условия задачи. Можно продолжить опыты или вернуть начальные цены.','reset']
+ const undo=()=>dirty?[0,'В меню остались правки. Чтобы вернуть цену из индекса, отмените последнюю правку файла.','git restore menu.txt']:[0,'В индексе уже есть правка. Уберите её из индекса. Цена в файле пока сохранится.','git restore --staged menu.txt']
+ if(r.merging&&scene!==3)return [0,'Для этой задачи слияние не нужно. Верните состояние до него.','git merge --abort']
+ if(r.conflict&&r.work===null)return [2,'Git нашёл две цены для одной строки. Сверху цена из main, снизу из weekend. Нажмите 520 ₽ под файлом.','price',520]
+ if(scene===1&&!other){
+  if(main.price!==650)return [0,'Цена в main уже изменилась. Начните заново и создайте ветку weekend до первого коммита со скидкой.','reset']
+  return [1,'Оставим основное меню в main. Команда git switch с флагом -c создаст ветку weekend и сразу переключит вас на неё.','git switch -c weekend']
+ }
+ if(scene===1&&(main.price!==650||r.merging))return reset
+ if(r.branch!==(scene===1&&other?.price!==520?'weekend':'main')){
+  if(r.merging)return reset
+  if((dirty||staged)&&main.price!==other?.price)return undo()
+  return [scene===1&&other?.price===520?5:1,scene===1&&other?.price===520?'Скидка сохранена в weekend. Как думаете, какая цена появится в меню, если перейти обратно в main? Проверьте через git switch.':'Перейдите в нужную ветку.','git switch '+(scene===1&&other?.price!==520?'weekend':'main')]
+ }
+ if(scene>=2&&!r.merging){
+  if(ancestors(head()).has(r.refs.weekend)&&main.price===520&&!dirty&&!staged)return done(scene===2?'Метка main догнала weekend. Цена стала 520 ₽. Отдельный коммит слияния не понадобился, ведь в main за это время ничего не меняли.':'Оставили 520 ₽. К новой точке ведут две линии, потому что этот коммит объединил изменения из обеих веток.')
+  if(dirty||staged)return undo()
+  if(ancestors(head()).has(r.refs.weekend))return [0,'Ветки уже объединены, но в меню осталась другая цена. Повторите слияние с начальных условий.','reset']
+  return [1,scene===2?'Сейчас мы в main. После git merge weekend сюда попадут изменения из weekend. Проследите за меткой main.':'На этот раз обе ветки меняли одну строку. Выполните git merge weekend и посмотрите, что покажет Git.','git merge weekend']
+ }
+ let price=scene===0?650:520,offset=scene===0?0:1
+ if(!r.merging&&!dirty&&!staged&&current().price===price){
+
+  if(scene===0)return done('Теперь во всех трёх местах по 650 ₽. Нажмите на предыдущую точку в истории, чтобы увидеть старую цену.')
+ }
+ if(scene===1&&other.price===520&&r.branch==='main'&&!dirty&&!staged)return done('В main по-прежнему 650 ₽. Цена 520 ₽ сохранилась в weekend.')
+ if(r.work!==price){
+  let tip='Сейчас в файле '+money(r.work)+'. Нажмите '+money(price)+' под '+(raw?'файлом.':'пиццей.')
+  if(scene===1&&!dirty&&!staged)tip='Вы в weekend. Пока у обеих веток одна история. Нажмите 520 ₽ под '+(raw?'файлом.':'пиццей.')
+  if(dirty&&r.index===price)tip='В индексе уже '+money(price)+', а в файле '+money(r.work)+'. Чтобы обе цены совпали, выберите '+money(price)+' ещё раз.'
+  return [offset+1,tip,'price',price]
+ }
+ if(r.index!==price||r.conflict){
+   const tip=r.conflict?'В файле осталась одна цена. Выполните git add, чтобы Git запомнил ваш выбор и счёл конфликт решённым.':
+    'В файле уже '+money(r.work)+', в индексе пока '+money(r.index)+'. Команда git add скопирует файл в индекс. Там Git собирает изменения для следующего коммита.'
+   return [offset+2,tip,'git add menu.txt']
+ }
+ return [offset+3,r.merging?'Git принял ваш выбор. Завершите слияние коммитом. Обе версии останутся в истории.':'Теперь в индексе '+money(r.index)+'. Команда git commit сохранит эту версию в истории. В кавычках после -m напишите, что изменилось.',scene===0?'git commit -m "Новая цена"':scene===1?'git commit -m "Скидка"':'git commit -m "Цена на субботу"']
+}
+function insert(cmd){
+ $('#line').value=cmd;$('#line').focus({preventScroll:true});updateAction();$('#shell').scrollIntoView({block:'nearest'});$('#task').scrollIntoView({block:'nearest'})
+}
+function snapshot(){
+ const strip=$('#snapshots')
+ const before=[...strip.querySelectorAll('b')].map(n=>n.textContent)
+ strip.replaceChildren()
+ const values=[repo.work,repo.conflict?null:repo.index,current().price]
+ ;['Файл','Индекс','Коммит'].forEach((name,i)=>{
+   const v=values[i],text=v===null?'?':money(v)
+   const item=el('div',i<2&&v!==values[i+1]?'diff':'',name)
+   const value=el('b','',text)
+   if(i)strip.append(el('span','','→'))
+   item.append(value);strip.append(item)
+   if(before[i]&&before[i]!==text&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     value.animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'translateY(-3px)',color:'#8ce5b7'},{transform:'translateY(0)'}],{duration:520})
+   }
+ })
+}
+function updateAction(){
+ const cmd=goal()[2],btn=$('#action')
+ if(!/^(git|cd) /.test(cmd))return
+ const ready=$('#line').value.trim()===cmd
+ const label=ready?'Выполнить ↵':'Вставить в терминал'
+ btn.replaceChildren(el('span','',cmd));btn.setAttribute('aria-label',label+' '+cmd)
+ btn.title=label
+ btn.onclick=()=>ready?$('#shell').requestSubmit():insert(cmd)
+}
+$('#line').oninput=updateAction
+function render(){
+ snapshot()
+ drawMenu();if(scene!==4)drawGraph();drawExchange()
+ const [step,tip,act,value]=goal(),total=[3,5,1,4,11][scene]
+ if(act==='next')finished.add(scene);else finished.delete(scene)
+ $('#progress').textContent=step?step+' из '+total:act==='next'?'Готово':'Подсказка'
+ const hints={
+ 'git switch -c weekend':'Создайте ветку для скидки.',
+ 'git switch weekend':'Перейдите в ветку со скидкой.',
+ 'git switch main':'Вернитесь в main и проверьте цену.',
+ 'git merge weekend':scene===3?'Попробуйте объединить две версии меню.':'Перенесите скидку в main.',
+ 'git add menu.txt':repo.conflict?'Подтвердите выбранную цену.':'Добавьте меню в индекс.'
+ }
+ $('#tip').textContent=scene===4?tip:act==='next'?['Цена 650 ₽ сохранена.','В main осталось 650 ₽, в weekend сохранилось 520 ₽.','Теперь в обеих ветках 520 ₽.','Конфликт решён. В меню 520 ₽.'][scene]:act==='price'?'Выберите '+money(value)+' в меню.':act.startsWith('git commit')?'Сохраните цену '+money(repo.index)+' в истории.':hints[act]||tip
+ const btn=$('#action')
+ btn.className='';btn.removeAttribute('title');btn.removeAttribute('aria-label')
+ btn.hidden=act==='price'&&innerWidth>715
+ if(act==='price'){btn.textContent='К меню';btn.onclick=()=>{const target=$(raw?'#edit button':'#prices button');target.scrollIntoView({block:'center'});target.focus();flash(raw?'#edit':'#prices')}}
+ else if(act==='next'){btn.textContent=scene===4?'Ещё раз':'Дальше →';btn.onclick=()=>scene===3?start(3):navigate(scene+1)}
+ else if(act==='reset'){btn.textContent='Сначала';btn.onclick=reset}
+ else{btn.className='command';updateAction()}
+ document.querySelectorAll('nav button').forEach((n,i)=>{n.setAttribute('aria-current',scene===i);n.classList.toggle('done',finished.has(i)&&i!==scene);n.firstChild.textContent=finished.has(i)&&i!==scene?'✓':i+1})
+}
+const saved=new Map()
+function navigate(i){
+ if(i===scene)return
+ saved.set(scene,{repo,history,serial,raw,log:$('#output').innerHTML,input:$('#line').value})
+ const prev=saved.get(i);start(i)
+ if(prev){repo=prev.repo;serial=prev.serial;history=prev.history;pos=history.length;raw=prev.raw;$('#output').innerHTML=prev.log;$('#line').value=prev.input;render();$('#output').scrollTop=$('#output').scrollHeight}
+}
+function dialog(title){$('#dialogtitle').textContent=title;$('#content').replaceChildren();$('#modal').showModal();return $('#content')}
+function guide(){
+ const box=dialog('Команды Git')
+ box.append(el('p','','Выберите команду, чтобы подставить её в терминал. В тренажёре один файл menu.txt и две возможные ветки, main и weekend.'))
+ for(const [cmd,info] of [...actions,['git push','Отправить коммиты'],['git fetch origin','Обновить ссылки'],['git pull --ff-only','Получить и применить изменения'],['git remote -v','Показать адрес']]){
+  const b=el('button');b.append(el('code','',cmd),el('span','',info));b.onclick=()=>{$('#modal').close();insert(cmd)};box.append(b)
+ }
+}
+function reset(){
+ const box=dialog('Начать сцену заново?')
+ box.append(el('p','','Изменения в этой сцене будут потеряны. Остальные сцены сохранятся.'))
+ let b=el('button','accept','Начать заново')
+ b.onclick=()=>{$('#modal').close();finished.delete(scene);saved.delete(scene);start(scene)}
+ box.append(b)
+}
+$('#line').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();pos=Math.max(0,Math.min(history.length,pos+(e.key==='ArrowUp'?-1:1)));e.target.value=history[pos]??'';updateAction()}}
+$('#shell').onsubmit=e=>{e.preventDefault();const t=$('#line').value;$('#line').value='';run(t);if(innerWidth<=715){$('#line').blur();const a=goal()[2];if(a==='price')$(raw?'#edit':'#prices').scrollIntoView({block:'center'});else $('#task').scrollIntoView({block:'nearest'})}else $('#line').focus({preventScroll:true})}
+$('#preview').onclick=()=>{raw=false;drawMenu()}
+$('#raw').onclick=()=>{raw=true;drawMenu()}
+$('#close').onclick=()=>$('#modal').close()
+const initial=['commit','branch','merge','conflict','remote'].indexOf(location.hash.slice(1))
+start(initial<0?1:initial)
+new ResizeObserver(()=>{if(scene!==4)drawGraph();$('#action').hidden=goal()[2]==='price'&&innerWidth>715}).observe($('#canvas'))</script>
+</body></html>

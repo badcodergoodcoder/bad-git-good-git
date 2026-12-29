@@ -23,3 +23,9 @@
 [Плохой программист, хороший программист](https://t.me/badcodergoodcoder) · [VK](https://vk.ru/club244602508)
 
 Фото [Линуса Торвальдса](https://commons.wikimedia.org/wiki/File:Linus_Torvalds_(cropped).jpg) · автор неизвестен · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · файл с Wikimedia Commons без дополнительных изменений.
+
+## Вторая точка
+
+[Скачать стартовый проект](opening/vetka.zip) · [Проверить работу страницы](https://badcodergoodcoder.github.io/bad-git-good-git/opening/) · [Тренажёр двух копий](https://badcodergoodcoder.github.io/bad-git-good-git/sandbox.html#remote)
+
+На Садовой пиццу можно забрать в десять, на Речной только в одиннадцать. Выберите время, переключите адрес и посмотрите, какое обещание получит гость. Для домашнего опыта откройте `index.html` из распакованного архива.
