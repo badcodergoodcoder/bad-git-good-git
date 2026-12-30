@@ -1,5 +1,11 @@
 #!/bin/sh
 set -eu
-grep -Fq 'address: "Садовая, 17А", opens: 10' locations.js || { echo "Сверьте Садовую"; exit 1; }
-grep -Fq 'address: "Речная, 8", opens: 11' locations.js || { echo "Сверьте Речную"; exit 1; }
-echo "Обе строки на месте"
+cd "$(dirname "$0")"
+# The exercise edits only the values of the two rows in the starter file.
+actual=$(tr -d '[:space:]' <locations.js)
+actual=${actual%;}
+case "$actual" in
+ 'constlocations=[{name:"Садовая",address:"Садовая,17А",opens:10},{name:"Речная",address:"Речная,8",opens:11}]'|'constlocations=[{name:"Садовая",address:"Садовая,17А",opens:10},{name:"Речная",address:"Речная,8",opens:11},]') ;;
+ *) echo 'Проверьте обе строки, порядок полей и запятую. Сохраните формат исходного файла.'; exit 1;;
+esac
+echo 'Структура совпала. В index.html нажмите «Проверить выдачу» и сверьте шесть заказов.'

@@ -26,6 +26,19 @@
 
 ## Вторая точка
 
-[Скачать стартовый проект](opening/vetka.zip) · [Проверить работу страницы](https://badcodergoodcoder.github.io/bad-git-good-git/opening/) · [Тренажёр двух копий](https://badcodergoodcoder.github.io/bad-git-good-git/sandbox.html#remote)
+[Скачать стартовый проект](opening/vetka-v2.zip) · [Проверить работу страницы](https://badcodergoodcoder.github.io/bad-git-good-git/opening/) · [Тренажёр двух копий](https://badcodergoodcoder.github.io/bad-git-good-git/sandbox.html#remote)
 
 На Садовой пиццу можно забрать в десять, на Речной только в одиннадцать. Выберите время, переключите адрес и посмотрите, какое обещание получит гость. Для домашнего опыта откройте `index.html` из распакованного архива.
+
+## Самостоятельные смены
+
+Внутри каждого архива есть задание, стартовый скрипт, проверка и отдельные подсказки. Нужен Git от 2.28 и терминал с sh. На Windows подойдёт Git Bash. Распакуйте каждую смену в новую папку. Все репозитории создаются локально.
+
+| Смена | Что нужно сдать |
+|---|---|
+| [Утренняя касса](shifts/counter.zip) | Записать согласованную цену и оставить черновик в папке |
+| [Два кассира](shifts/two.zip) | Получить изменения коллеги после отказа при отправке |
+| [Пятница перед открытием](shifts/friday.zip) | Выпустить новый адрес без субботней скидки |
+| [Ночной тариф](shifts/night.zip) | Вернуть удалённую работу по чеку |
+
+[Редактор конфликта](https://badcodergoodcoder.github.io/bad-git-good-git/shifts/index.html?id=3.3#3.3) · [План rebase](https://badcodergoodcoder.github.io/bad-git-good-git/shifts/index.html?id=5.3#5.3) · [Три копии меню](https://badcodergoodcoder.github.io/bad-git-good-git/shifts/index.html?id=2.1#2.1)

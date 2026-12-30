@@ -78,6 +78,33 @@ $('form').onsubmit=e=>{
  if(cmd==='clear'){log.replaceChildren()}
  else if(cmd==='help'){put(Object.keys(s.tools).join('  ·  '),'info')}
  else if(s.cmd&&[s.cmd,...s.aliases].map(norm).includes(cmd)){
+ if(key==='5.3'&&at===1&&!input.dataset.plan){
+ const editor=document.createElement('div')
+ editor.style.cssText='display:grid;gap:4px;grid-template-columns:auto 1fr;align-items:center'
+ const picks=['Новая цена','ой','Часы'].map(title=>{
+ let select=document.createElement('select')
+ select.style.cssText='font:inherit;border-radius:6px;padding:3px'
+ select.setAttribute('aria-label',title)
+ for(let v of ['pick','fixup','drop'])select.add(new Option(v,v))
+ let label=document.createElement('span');label.textContent=title;editor.append(select,label)
+ return select
+ })
+ log.append(editor);log.scrollTop=log.scrollHeight
+ const apply=document.createElement('button');apply.type='button';apply.textContent='Применить'
+ const form=input.form;form.hidden=true;form.style.display='none';form.after(apply)
+ hint.disabled=true
+ $('#goal').textContent='Сохраните цену вместе с поправкой «ой». Часы оставьте отдельной записью.'
+ apply.onclick=()=>{
+ const [a,b,c]=picks.map(x=>x.value)
+ if(a!=='pick'||b!=='fixup'||c!=='pick'){
+ $('#goal').textContent=a!=='pick'?'Первая запись должна остаться. Перед ней нечего исправлять.':c!=='pick'?'Часы нужно сохранить отдельно.':b==='drop'?'Удаление потеряет исправление цены.':'Поправка всё ещё в отдельном коммите.'
+ return
+ }
+ editor.remove();apply.remove();hint.disabled=false;form.hidden=false;form.style.display=''
+ input.dataset.plan='yes';input.value=cmd;form.requestSubmit();delete input.dataset.plan
+ }
+ return
+ }
  if(s.output)put(s.output);else if(s.cmd.startsWith('git show')||s.cmd.startsWith('git diff')||s.cmd==='git remote -v')put('∅','info')
  at++
  if(at<lab.steps.length-1)put(s.why,'ok')
