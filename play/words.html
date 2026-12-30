@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Словарь «Ветки»</title>
+<style>
+body{margin:0 auto;max-width:860px;background:white;color:#27243e;font:16px/1.45 system-ui}
+div{background:linear-gradient(110deg,#fff1e6,#f3f1ff);padding:12px 16px;border-radius:18px}select{border:1px solid #eedddd;font:600 16px monospace;color:#b5320c;background:white;padding:7px;border-radius:9px;width:100%}p{margin:9px 0}code{color:#50369e;overflow-wrap:anywhere}
+</style><div><select aria-label="Термин"></select><section aria-live="polite"><p></p><code></code></section></div>
+<script>
+const list={
+'Индекс':['Вы подготовили цену 520 и снова изменили файл. Какая цена попадёт в обычный коммит? Та, которую вы положили в индекс последним git add.','git diff --staged'],
+'HEAD':['Где вы сейчас? Обычно HEAD указывает на текущую ветку. Если открыть старый коммит напрямую, HEAD будет указывать на него.','git show --stat HEAD'],
+'origin':['Короткое имя удалённого репозитория. У Антона и у вас оно может вести по разным адресам. Сверьте их.','git remote -v'],
+'origin/main':['Последняя известная вам версия main на origin. Антон мог уже отправить новую правку. Обновите сведения о ветках.','git fetch origin'],
+'upstream':['Ветка, с которой Git сравнивает вашу локальную ветку. У main это часто origin/main. Посмотрите имя в квадратных скобках.','git branch -vv'],
+'Ветка':['Имя, по которому Git находит коммит. Когда вы делаете коммит в текущей ветке, это имя переходит к новой записи.','git branch -v'],
+'Коммит':['Снимок проекта вместе с автором, сообщением и связью с предыдущими снимками. Посмотрите последнюю запись.','git log -1'],
+'Рабочая папка':['Файлы, которые открываете в редакторе. Чтобы увидеть, чем отслеживаемые файлы отличаются от индекса, выполните команду ниже.','git diff'],
+'reflog':['Местный журнал перемещений. Поможет найти коммит, с которого вы недавно ушли. У Антона на компьютере свой журнал.','git reflog'],
+'Тег':['Имя для конкретной точки истории. Ветка может уйти вперёд, а по тегу вы всегда найдёте этот выпуск.','git tag --list'],
+'Конфликт':['Git оставил выбор за вами. Посмотрите, какие файлы ждут решения и какая операция сейчас идёт.','git status']
+}
+const s=document.querySelector('select')
+for(const k of Object.keys(list))s.add(new Option(k,k))
+if(Object.hasOwn(list,location.hash.slice(1)))s.value=location.hash.slice(1)
+s.onchange=()=>{const [a,b]=list[s.value];document.querySelector('p').textContent=a;document.querySelector('code').textContent=b}
+s.onchange()
+</script></html>

@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>Ветка · Мастерская</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.4 system-ui;margin:0 auto;color:#22213c;max-width:920px;height:min(100svh,630px);display:grid;grid-template-rows:auto 1fr;gap:10px;padding:2px}
+article{background:linear-gradient(105deg,#fff3ea,#f2f1ff);border-radius:18px;padding:14px;min-width:0}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+section div{background:white;border-radius:12px;padding:9px;min-width:0;color:#625975;font-size:14px}
+strong{display:block;color:#342381;font-size:19px}section div:first-child strong,b{color:#be3516}header,form,footer{display:flex;align-items:center;gap:8px}header{justify-content:space-between;flex-wrap:wrap}button,select{cursor:pointer;font:inherit;border:1px solid #ddd7ec;border-radius:12px;background:white;padding:7px 11px;color:#352861}
+main{display:flex;flex-direction:column;background:#1f2034;color:#f5f3ff;border-radius:18px;padding:12px;min-height:0;min-width:0;font:15px/1.5 monospace}
+#log{flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px}
+form{border-radius:10px;padding:5px 5px 5px 11px;background:#333449;color:#ff9975}
+form:focus-within{box-shadow:inset 0 -2px #ff8356}
+input{min-width:0;flex:1;color:white;font:16px monospace;outline:none;border:none;background:none}
+input::placeholder{color:#c8c6da}form button{background:#cb3913;border:0;color:white}
+svg{width:100%;height:78px;display:block}
+@keyframes arrive{from{opacity:.35;transform:translateY(4px)}}@media(prefers-reduced-motion:no-preference){strong,#log div:last-child,svg{animation:arrive .28s ease-out}}
+@media(max-width:520px){section{grid-template-columns:1fr 1fr}section div{padding:5px 9px}article{padding:9px}button{font-size:14px}main{padding:9px}svg{height:66px}}
+</style>
+<article id="board"></article><main><div id="log" role="log" tabindex="0"></div><form><label for="line">$</label><input id="line" aria-label="Команда" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Команда или help"><button>Ввод</button></form></main>
+<script src="lab.js"></script></html>
