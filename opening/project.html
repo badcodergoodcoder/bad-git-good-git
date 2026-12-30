@@ -1,0 +1,37 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ветка · Самовывоз</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#28213b;background:#fff8ee;font:16px/1.35 system-ui}main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px;max-width:920px;margin:auto;align-items:center}h1{font-size:26px;letter-spacing:-1px;margin:0}b{color:#c13b1c}label{display:block;margin:12px 0 5px}select{padding:9px;border-radius:10px;background:white;border:1px solid #ddd;font:inherit;width:100%}section{position:relative;background:white;border-radius:18px;padding:19px 18px;box-shadow:0 6px 18px #8f512214;overflow:hidden}section:before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(90deg,#ed542b 0 13px,#ffe0bd 13px 26px)}p{margin:8px 0}output{display:block;font-weight:bold;padding-top:10px;border-top:2px dashed #ebddce}small{color:#746679}button{border:0;font:bold 15px system-ui;margin:8px 0 0;background:#243752;color:white;border-radius:12px;padding:9px 13px}@keyframes stamp{from{opacity:.3;transform:translateY(5px) rotate(-1deg)}}.new{animation:stamp .32s ease-out}@media(max-width:550px){main{grid-template-columns:1fr;padding:12px;gap:10px}h1{font-size:21px}label{display:inline-block;margin:7px 0 0;width:36%}select{width:61%;font-size:14px;padding:6px}section{padding:14px}body{font-size:14px}}@media(prefers-reduced-motion:reduce){.new{animation:none}}
+</style><main><div><h1>Ветка <b>·</b> Самовывоз</h1><label for="point">Пиццерия</label> <select id="point"></select>
+<label for="hour">К скольким</label> <select id="hour"></select></div>
+<section aria-live="polite"><small>Заказ № 17</small><p>Пепперони · 650 ₽</p><p id="address"></p><output></output></section></main>
+<script src="locations.js"></script><script>
+const point=document.querySelector('#point'),hour=document.querySelector('#hour'),ticket=document.querySelector('section')
+locations.forEach((l,i)=>point.add(new Option(l.name,i)))
+for(let i=9;i<=18;i++)hour.add(new Option(i+':00',i))
+hour.value='10'
+function render(){
+ const l=locations[point.value]
+ document.querySelector('#address').textContent=l.address
+ document.querySelector('output').textContent=Number(hour.value)<l.opens?'Откроемся в '+l.opens+':00':'Заберите в '+hour.value+':00'
+ ticket.classList.remove('new');void ticket.offsetWidth;ticket.classList.add('new')
+}
+point.onchange=hour.onchange=render;render()
+</script>
+<div style="grid-column:1/-1"><button type="button" style="border:0;border-radius:12px;background:#c63b18;color:white;padding:12px 18px;font:600 16px system-ui;cursor:pointer" id="test">Проверить выдачу</button><p id="feedback" role="status"></p></div>
+<script>
+document.querySelector('#test').onclick=()=>{
+ const p=document.querySelector('#point'), h=document.querySelector('#hour'), out=document.querySelector('#feedback')
+ const orig=[p.value,h.value], errors=[]
+ if(p.options.length!==2){out.textContent='В списке должно быть две точки. Проверьте locations.js.';return}
+ for(const [i,name,address,opens] of [[0,'Садовая','Садовая, 17А',10],[1,'Речная','Речная, 8',11]]){
+   for(const j of [9,10,11]){
+     p.selectedIndex=i;p.dispatchEvent(new Event('change'))
+     h.value=String(j);h.dispatchEvent(new Event('change'))
+     const expected=j<opens?'Откроемся в '+opens+':00':'Заберите в '+j+':00'
+     if(p.options[i].text!==name||document.querySelector('#address').textContent!==address||document.querySelector('output').textContent!==expected)errors.push(name+' в '+j+'. Ждём «'+address+'» и «'+expected+'».')
+   }
+ }
+ p.value=orig[0];h.value=orig[1];h.dispatchEvent(new Event('change'))
+ out.textContent=errors.length?errors.join(' '):'6 из 6. В десять выдаёт только Садовая, в одиннадцать уже обе точки.'
+}
+</script></html>

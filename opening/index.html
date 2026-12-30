@@ -16,22 +16,4 @@ function render(){
  ticket.classList.remove('new');void ticket.offsetWidth;ticket.classList.add('new')
 }
 point.onchange=hour.onchange=render;render()
-</script>
-<div style="grid-column:1/-1"><button type="button" style="border:0;border-radius:12px;background:#c63b18;color:white;padding:12px 18px;font:600 16px system-ui;cursor:pointer" id="test">Проверить выдачу</button><p id="feedback" role="status"></p></div>
-<script>
-document.querySelector('#test').onclick=()=>{
- const p=document.querySelector('#point'), h=document.querySelector('#hour'), out=document.querySelector('#feedback')
- const orig=[p.value,h.value], errors=[]
- if(p.options.length!==2){out.textContent='В списке должно быть две точки. Проверьте locations.js.';return}
- for(const [i,name,address,opens] of [[0,'Садовая','Садовая, 17А',10],[1,'Речная','Речная, 8',11]]){
-   for(const j of [9,10,11]){
-     p.selectedIndex=i;p.dispatchEvent(new Event('change'))
-     h.value=String(j);h.dispatchEvent(new Event('change'))
-     const expected=j<opens?'Откроемся в '+opens+':00':'Заберите в '+j+':00'
-     if(p.options[i].text!==name||document.querySelector('#address').textContent!==address||document.querySelector('output').textContent!==expected)errors.push(name+' в '+j+'. Ждём «'+address+'» и «'+expected+'».')
-   }
- }
- p.value=orig[0];h.value=orig[1];h.dispatchEvent(new Event('change'))
- out.textContent=errors.length?errors.join(' '):'6 из 6. В десять выдаёт только Садовая, в одиннадцать уже обе точки.'
-}
 </script></html>
