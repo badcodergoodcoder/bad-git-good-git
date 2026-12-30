@@ -66,6 +66,12 @@ html,body{overflow:clip}
 @media(max-width:600px){#stage[data-step] .chat .bubble>div{padding:5px 9px}.bubble small{font-size:11px}}
 @media(prefers-reduced-motion:no-preference){.bubble svg{animation:nod 1.2s ease-out}.bubble>div{animation:arrive .45s both}.bubble p{animation:arrive .36s .16s both}}
 @keyframes arrive{from{opacity:.1;transform:translateX(-3px)}}@keyframes nod{0%,100%{transform:rotate(0)}40%{transform:rotate(-7deg)}70%{transform:rotate(3deg)}}
+</style><style>
+.chat:has(.bubble:nth-child(2)){gap:7px;align-content:center}
+.chat:has(.bubble:nth-child(2)) .bubble>div{padding:6px 13px}
+.bubble[data-who=me]{justify-self:end;flex-direction:row-reverse}
+.bubble[data-who=me]>div{border-radius:18px 5px 18px 18px}
+@media(prefers-reduced-motion:reduce){.chat *{animation:none!important}}
 </style></head><body><div id="stage" data-step="0"><div class="chat"></div></div><script>
 const $=s=>document.querySelector(s)
 function portrait(who,i){
@@ -128,14 +134,17 @@ function message(el,i){
 }
 const state={price:"",addr:"",v:2,log:[]},root=$("#stage"),i=Number(root.dataset.step)
  const lines={"1": ["l", "Нашла ещё одну папку с меню. Она называется «Старое». Внутри файл «Новое». Вам переслать?", ""], "2": ["l", "Посмотри, пожалуйста, как будет выглядеть 700. Только я ещё не решила, оставим ли столько.", ""], "3": ["a", "Ты поменял цену на 650? Я открываю файл, а там 700.", ""], "4": ["k", "Я в подписи написала «журналы». Через месяц кто вспомнит, что это были журналы кассы?", ""], "5": ["l", "На витрине уже висит плакат с ценой 520. Оставляем её.", ""], "6": ["a", "Скинь, пожалуйста, ссылку на репозиторий. Я нашёл ошибку в адресе доставки.", ""], "7": ["a", "Дворов там тоже два. Напиши, пожалуйста, что вход рядом с аптекой.", "на проверке"], "8": ["l", "Хочу поставить у входа второй экран. Давайте пока покажем на обоих одно меню.", ""], "9": ["l", "На листовках номер правильный, а на сайте в конце две восьмёрки. Люди звонят в шиномонтаж.", ""], "10": ["a", "Я точно видел твою кнопку самовывоза. Даже успел нажать. Почему теперь и кнопки нет, и ветки нет?", ""], "11": ["l", "Сайт можем поменять хоть сейчас. А на кассах обновления ставят раз в месяц. Завтра приедет мастер. Что ему отдать?", ""], "12": ["a", "Нарисовал новый логотип. В письмах он уже появился. Почему на сайте старый?", ""], "13": ["l", "Завтра открываем вторую точку. В десять привезут печь. Пожалуйста, сделайте так, чтобы к десяти никто не приехал за пиццей.", "пятница, 18:40"], "14": ["a", "С адресом разобрался. А теперь я оставлю время 10 и просто поменяю пиццерию. Чек пересчитается?", ""], "15": ["l", "Первый заказ на Речной забрали. На Садовой к этому времени успели выдать уже девять. Спасибо!", "суббота, 11:04"], "16": ["a", "У меня есть минута. Можешь показать, что именно мы поменяли перед открытием?", ""]}
-const [who,body,info]=lines[location.hash.slice(1)]||lines["1"]
-if(info)profiles[who][1]=info
-const bubble=document.createElement('div')
-bubble.dataset.who=who
-bubble.textContent=body
-root.querySelector('.chat').append(bubble)
-message(bubble,0)
-
+const threads={"17": [["l", "Пробила пепперони на кассе. С меня взяли 650 ₽. На сайте 520 ₽.", "Суббота, до открытия 10 минут"], ["a", "С утра я менял только адрес на чеке. А когда загрузили новый каталог?", ""], ["l", "Минут пять назад. Сейчас проверю вторую кассу.", ""]], "18": [["l", "Пробила пиццу с чаем. Вышло 610 ₽, на чеке Садовая, 17А.", "Вторая касса"], ["l", "Открываю двери. Спасибо, ребята!", ""]], "19": [["l", "Гость прислал фото чека. Спрашивает, у нас теперь каждую пятницу такая скидка?", ""], ["l", "Открыла сайт. Там обычная цена.", ""]], "20": [["me", "Антон, откуда в menu.txt взялись 6500 ₽? Мы же меняли только вход. Если это опечатка, верни, пожалуйста, 650 отдельным коммитом в этой ветке.", "Ревью"]], "21": [["me", "В menu.txt чай подешевел с 90 до 9 ₽. Лена согласовала новую цену? Если это опечатка, верни, пожалуйста, 90 ₽ в этой ветке.", "Ревью"]], "22": [["a", "Только что звонил мастер. Говорит, на кассе стоит пятничная версия.", ""], ["me", "В пятницу мы собрали пять версий. Какая у него?", ""]]}
+const key=location.hash.slice(1)||new URLSearchParams(location.search).get('line')
+const conversation=threads[key]||[lines[key]||lines["1"]]
+for(const [idx,[who,body,info]] of conversation.entries()){
+ const bubble=document.createElement('div')
+ bubble.dataset.who=who
+ bubble.textContent=body
+ root.querySelector('.chat').append(bubble)
+ message(bubble,idx)
+ if(info)bubble.querySelector('small').textContent=info
+}
 function fitChat(){
  const chat=root.querySelector('.chat')
  chat.classList.remove('compact','tight')
