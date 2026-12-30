@@ -21,9 +21,10 @@ if(key==='2.1'||key==='1.4'){
  if(picks.length===2){
  let [a,b]=picks.sort(),v=[head,stage,file]
  scene.replaceChildren();el(scene,'pre',(a===1?'git diff':b===1?'git diff --staged':'git diff HEAD')+'\n- Пепперони '+v[a]+'\n+ Пепперони '+v[b])
- say('Слева по схеме более ранняя копия в этой задаче. Выберите следующую пару.')
+ say('Сравните ещё одну пару.')
  }else say('Теперь выберите вторую копию.')
  }))
+ el(scene,'pre','600 → 650 → 700')
  say('Какие две цены хотите сравнить?')
  }else{
  btn('git commit',()=>{let same=head===stage;head=stage;paint();say(same?'Индекс совпадает с HEAD. Записывать нечего.':'Сохранено '+head+' ₽. В рабочем файле '+file+' ₽.',!same)})
@@ -33,15 +34,16 @@ if(key==='2.1'||key==='1.4'){
  }
 }else if(key==='3.3'){
  cards([['main','650 · самовывоз'],['evening','520 · доставка']])
+ $('main').classList.add('editor');say('Уберите метки и оставьте три строки.')
  let box=el(scene,'textarea');box.setAttribute('aria-label','menu.txt')
  box.value='<<<<<<< HEAD\nПицца 650\nСамовывоз\n=======\nПицца 520\nДоставка\n>>>>>>> evening'
  btn('Проверить меню',()=>{
  let x=box.value.trim().split(/\n/).map(t=>t.trim()).filter(Boolean)
  if(/<<<<<<<|=======|>>>>>>>/.test(box.value))return say('Остались служебные строки конфликта.')
- if(x.filter(t=>t==='Пицца 520').length!==1)return say('Лена согласовала одну строку «Пицца 520».')
+ if(x.filter(t=>t==='Пицца 520').length!==1)return say('Нужна одна строка «Пицца 520».')
  if(!x.includes('Самовывоз')||!x.includes('Доставка'))return say('Проверьте оба способа получения заказа.')
- if(x.length!==3)return say('В файле остались лишние строки. Проверьте старую цену.')
- say('Готово. Оба способа на месте. Теперь можно подготовить файл к коммиту.',true)
+ if(x.length!==3)return say('Уберите лишние строки.')
+ say('Оба способа на месте. Файл готов к коммиту.',true)
  },nav,'primary')
 }else if(key==='5.3'){
  let items=['Цена','Время','Исправить цену'].map(t=>({t,op:'pick'}))

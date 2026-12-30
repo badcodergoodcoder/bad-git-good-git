@@ -22,7 +22,8 @@ body{padding:5px 3px}#stage{display:flow-root}.chat,.box{margin:0}.compare+.box{
 .social h2{font-size:24px;margin:0 0 8px}.social a{animation:none;margin:3px 5px;padding:8px 16px;color:#232536}.social a:hover{transform:translateY(-2px)}.wing{width:calc(50% - 160px);position:absolute;top:0;bottom:0;height:100%;left:0;z-index:-1}.wing.right{left:auto;right:0;transform:scaleX(-1)}.wing .parcel{animation:bob 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}.right .parcel{animation-delay:-2s}
 @keyframes bob{50%{transform:translateY(-6px) rotate(7deg)}}
 @media(max-width:660px){.wing{display:none}.social h2{font-size:21px}.social a{font-size:15px;padding:8px 12px}.bubble>div{font-size:14px;padding:6px 9px}.bubble small{font-size:11px}.bubble strong{font-size:13px}.bubble svg{min-width:36px;width:36px}.paper{font-size:14px}output{display:block;margin:7px 0 0;max-width:none;font-size:14px}.choices{gap:5px}.choices button{padding:7px;font-size:13px}.box{padding:10px}.doc{font-size:14px}}
-</style></head><body><div id="stage" data-step="1"><div class="compare"><div class="paper"><small>Вчера</small><div>Пепперони</div><strong>650 ₽</strong><br>Садовая, 17</div><div class="paper"><small>Сегодня утром</small><div>Пепперони</div><strong>520 ₽</strong><br>Садовая, 17А</div></div><div class="box"><strong>Пятничное меню</strong><div class="choices" data-key="price"><button>520 ₽</button><button>650 ₽</button></div><div class="choices" data-key="addr"><button>Садовая, 17</button><button>Садовая, 17А</button></div><button class="check">Проверить</button><output aria-live="polite"></output></div></div><script>
+@media(max-width:600px){output{font-size:13px;line-height:1.25}}
+</style></head><body><div id="stage" data-step="1"><div class="compare"><div class="paper"><small>Вчера</small><div>Пепперони</div><strong>650 ₽</strong><br>Садовая, 17</div><div class="paper"><small>Сегодня утром</small><div>Пепперони</div><strong>520 ₽</strong><br>Садовая, 17А</div></div><div class="box"><strong>Пятничное меню</strong><div class="choices" data-key="price"><button>520 ₽</button><button>650 ₽</button></div><div class="choices" data-key="addr"><button>Садовая, 17</button><button>Садовая, 17А</button></div><button class="check">Проверить</button><output aria-live="polite">Выберите цену и адрес.</output></div></div><script>
 const $=s=>document.querySelector(s)
 const state={price:"",addr:"",v:2,log:[]},root=$("#stage"),i=Number(root.dataset.step)
  if(i===1){
@@ -33,14 +34,14 @@ const state={price:"",addr:"",v:2,log:[]},root=$("#stage"),i=Number(root.dataset
     b.onclick=()=>{
      state[key]=b.textContent
      for(const x of group.children)x.setAttribute('aria-pressed',x===b)
-     $('output').textContent=''
+     $('output').textContent=state.price&&state.addr?'Проверьте выбор.':state.price?'Осталось выбрать адрес.':'Осталось выбрать цену.'
     }
    }
   })
   $('.check').onclick=()=>{
    const o=$('output'),price=state.price==='650 ₽',address=state.addr==='Садовая, 17А'
    o.className=price&&address?'ok':''
-   o.textContent=!state.price||!state.addr?'Выберите цену и адрес выдачи.':price&&address?'Можно открываться. За пиццу возьмут 650 ₽, а покупатель придёт к новой двери.':!price&&!address?'Вы поставили субботнюю скидку и оставили вчерашний адрес. Сверьтесь с сообщениями Лены.':!price?'Адрес верный. А в какой день начинается скидка?':'Цена верная. Проверьте номер дома, у Лены в сообщении есть ещё одна буква.'
+   o.textContent=!state.price||!state.addr?'Выберите цену и адрес выдачи.':price&&address?'Всё верно. Пицца за 650 ₽, дом 17А.':!price&&!address?'Проверьте и адрес, и день скидки.':!price?'Адрес верный. Когда скидка?':'Цена верная. Сверьте дом.'
   }
  }
 </script></body></html>

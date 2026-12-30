@@ -1,0 +1,45 @@
+body{margin:0}
+main{width:100%;grid-template-columns:minmax(0,1fr);align-content:stretch;gap:8px}
+main:not(.measure){min-height:100svh}
+main:not(.editor){grid-template-rows:auto 1fr auto auto}
+#scene{display:grid;align-content:center;min-width:0}
+#scene:empty,section:empty,output:empty{display:none}
+section:empty+#scene{grid-row:1/3}
+section article:only-child{display:flex;align-items:center;justify-content:space-between;padding:7px 12px}
+section article:only-child b{font-size:15px}
+pre{display:flex;align-items:center;min-height:100%;padding:8px 12px}
+article{padding:8px 10px}
+output{text-align:center;text-wrap:pretty;align-self:center}
+textarea{display:block;height:calc(8lh + 22px);line-height:1.35;min-height:0;flex:none}
+.editor{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto}
+.editor section,.editor #scene{grid-column:1/-1}
+.editor #scene{align-content:stretch}
+.editor textarea{height:100%;min-height:calc(8lh + 22px)}
+.editor output{grid-area:3/1;text-align:left;padding-left:4px}
+.editor nav{grid-area:3/2;align-items:center}
+.editor small{display:inline-block;margin-right:8px}
+.editor b{display:inline;font-size:16px}
+@media(max-width:650px){
+ main{gap:6px;padding:8px}
+ article{padding:6px}
+ .editor small,.editor b{display:block}
+ .editor b{font-size:14px}
+ .editor output{font-size:13px}
+ .editor button{font-size:13px;padding:7px 9px}
+ .editor textarea{font-size:15px}
+ output{font-size:14px}
+}
+@media(max-width:520px){
+ .editor{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto}
+ .editor nav{grid-area:4/1}
+ .editor output{text-align:center;padding:0}
+ .editor button{width:100%}
+ pre{padding:7px}
+}
+@media(min-width:551px){.row{min-height:45px}}
+main:has(#scene:empty){grid-template-rows:1fr auto auto}
+main:has(#scene:empty) article{display:grid;align-content:center}
+main:has(#scene:empty) nav{grid-row:2}
+main:not(.editor) #scene:not(:empty){align-content:stretch}
+#scene pre{display:block;align-self:center;min-height:0}
+@media(min-width:651px){.editor textarea{font-size:16px}}

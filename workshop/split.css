@@ -72,3 +72,9 @@ footer{min-height:56px}
 #visual{height:155px}
 [data-scene="0"] #visual{height:96px}
 footer{min-height:80px}#shell button{font-size:13px}}
+main{min-height:100svh;grid-template-rows:auto 1fr auto}
+#console,[data-scene="0"] #console{height:auto;min-height:184px;align-self:stretch;grid-template-rows:minmax(0,1fr) auto}
+@media(max-width:810px){
+ main{grid-template-rows:auto auto 1fr auto}
+ #console,[data-scene="0"] #console{min-height:150px}
+}
