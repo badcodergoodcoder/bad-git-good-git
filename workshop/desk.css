@@ -14,3 +14,6 @@
 @media(max-width:680px){.mini{width:22%}strong{font-size:16px}small{font-size:12px}footer{font-size:14px}#board{padding:8px 3px}button{font-size:13px;padding:9px}section{padding:11px;font-size:14px}form,footer{gap:6px}.stages article{padding:4px 1px}}
 @media(max-width:460px){.mini{display:none}footer{display:grid;grid-template-columns:1fr auto}#hint{padding:8px 5px;font-size:12px}main{gap:7px}input::placeholder{font-size:13px}#goal{font-size:13px}strong{font-size:15px}}
 main{grid-template-columns:minmax(0,1fr)}section,form,#goal,.top,#log{min-width:0}section{grid-template-columns:minmax(0,1fr)}
+@keyframes transfer{from{transform:translate(var(--x),var(--y))}}
+@media(prefers-reduced-motion:no-preference){.fly>g{animation:transfer .6s cubic-bezier(.22,.85,.3,1) both}.mini .fly circle{animation:none}}
+@media(max-width:460px){.mini{display:block;width:23%;height:36px}#board:has(article:nth-of-type(3)) .mini{width:19%}#board:has(.mini) small{font-size:11px}}
