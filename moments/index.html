@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ветка</title>
+<style>
+body{margin:0;font:16px/1.35 system-ui;color:#242537}main{display:grid;place-content:center;height:100svh}
+svg{display:block;width:min(100vw,790px);height:100svh;overflow:visible}
+text{font:600 15px system-ui;fill:#26263e;text-anchor:middle}text.note{font:14px monospace}
+path,line{stroke-linecap:round;stroke-linejoin:round}
+.in,.rise,.roll,.print,.draw,.fly,.shut,.scan,.stamp{animation:in .55s var(--d,0s) both cubic-bezier(.21,.69,.26,1.12);transform-box:fill-box;transform-origin:center}
+.rise{animation-name:rise}.roll{animation-name:roll}.print{animation:print 1.7s .2s both}.draw{stroke-dasharray:1;animation:draw 1.4s var(--d,0s) both}.fly{animation:fly 1s var(--d,0s) both}.shut{animation:shut .8s 2s both;transform-origin:top}.scan{animation:scan 2s .1s both}.stamp{animation:stamp .5s 1.95s both}
+@keyframes in{from{opacity:0;transform:scale(.8)}}@keyframes rise{from{opacity:0;transform:translateY(15px)}}@keyframes roll{from{opacity:0;transform:rotate(-28deg) scale(.5)}}@keyframes print{from{transform:translateY(-155px)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes fly{from{transform:translateX(-125px);opacity:0}}@keyframes shut{to{transform:scaleY(0)}}@keyframes scan{0%{transform:translateX(-126px)}50%{transform:translateX(60px)}100%{transform:translateX(0)}}@keyframes stamp{from{opacity:0;transform:scale(1.65) rotate(-20deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.shut{display:none}}
+</style>
+<main></main><script src="art.js"></script></html>
