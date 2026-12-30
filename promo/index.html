@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ветка · Плохой Git, хороший Git</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#251f33}main{height:100svh;width:100%;overflow:hidden;display:grid;place-items:center;border-radius:21px}
+svg{width:100%;height:100%;display:block;min-height:0;max-width:870px}
+text{font-weight:650;fill:#282335}
+.hero{background:radial-gradient(ellipse at 80% 68%,#57243a 0,transparent 51%),radial-gradient(ellipse at 29% 27%,#312652,transparent 60%),#100e23}
+.demo{background:linear-gradient(130deg,#fff3e7,#f4f2ff)}
+.town{background:linear-gradient(#fff,#fff6e9 85%,white)}
+.floating,.swing,.spin,.blink,.ride,.tag,.steam,.bead,.lit,.dot{transform-box:fill-box;transform-origin:center;animation:float 4s infinite alternate ease-in-out}
+.swing{animation:swing 3.3s infinite alternate ease-in-out}.spin{animation:spin 40s linear infinite}.blink{animation:blink 6s infinite}.ride{animation:ride 9s infinite ease-in-out}.steam{animation:steam 2.6s infinite}.bead{animation:bead 5s infinite ease-in-out}.lit{animation:lit 9s infinite}.dot{animation:light 1.7s infinite alternate}
+@keyframes float{to{transform:translateY(-8px) rotate(2deg)}}
+@keyframes swing{to{transform:translateY(8px) rotate(-5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,40%,100%{opacity:1}48%,92%{opacity:0}}
+@keyframes ride{0%,12%{transform:translateX(0)}49%,66%{transform:translateX(126px)}100%{transform:translateX(0)}}
+@keyframes steam{from{transform:translateY(3px);opacity:0}35%{opacity:.85}to{transform:translateY(-21px) scale(1.4);opacity:0}}
+@keyframes bead{0%,12%{transform:translateX(0)}55%,80%{transform:translateX(212px)}100%{transform:translateX(0)}}
+@keyframes lit{0%,43%,99%{opacity:.26}50%,90%{opacity:1}}
+@keyframes light{to{opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><main></main><script src="scene.js"></script></html>
